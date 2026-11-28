@@ -14,7 +14,8 @@ NER_MODEL = os.environ.get("PII_NER_MODEL", "en_core_web_lg")
 NAME_TOK = r"(?:[A-Z][a-zA-Z']+(?![\w])|[A-Z]\.)"           # whole words only: "PAN ABCDE1234F" is not a name
 NAME = rf"{NAME_TOK}(?:\s+{NAME_TOK}){{0,3}}"
 HONORIFIC = re.compile(rf"\b(?:Mr|Mrs|Ms|Smt|Shri|Sri|Dr|Fr|Kumari|Km)\.?\s+({NAME})")
-ROLE = re.compile(rf"(?i:\b(?:customer|borrower|applicant|co-applicant|co-borrower|guarantor))(?:\s+(?:is|was|named))?"
+ROLE = re.compile(rf"(?i:\b(?:customer|borrower|applicant|co-applicant|co-borrower|guarantor|buyer|seller|purchaser|"
+                  rf"vendor|owner))(?:\s+(?:is|was|named))?"
                   rf"(?:\s+(?:a|an|the)\b[^,.]*?)?\s+({NAME})")
 ROLE_NAME_FIELD = re.compile(r"(?i)\b(?:customer|borrower|applicant)?\s*name\s*[:\-]\s*([a-z][a-z']+(?:\s+[a-z][a-z']+){0,3})")
 SUBJECT = re.compile(rf"\b(?:Can|Is|Does|Will|Should|Could)\s+({NAME_TOK}(?:\s+{NAME_TOK}){{1,3}})(?:'s)?\s+(?:get|take|apply|"
@@ -28,6 +29,13 @@ NOT_NAME = {"emi", "emis", "foir", "ltv", "kyc", "noc", "lap", "nps", "cibil", "
             "sankranti", "maruti", "suzuki", "tata", "mahindra", "hyundai", "kia", "honda", "toyota", "skoda",
             "volkswagen", "renault", "nissan", "bmw", "mercedes", "audi", "jeep", "citroen", "byd", "seltos",
             "creta", "nexon", "swift", "xuv700"}
+# Week 8 S3 (1B live eval): spaCy tags a capitalised role word at the start of a sentence as PERSON ("Buyer says the
+# family will live there" -> "<PERSON> says ..."). A role word names no one: it is trimmed off the front of a span, and
+# a span of role words only is dropped. A name after it is still masked ("Buyer Priya Nair" -> "Buyer <PERSON>").
+ROLE_WORDS = {"buyer", "buyers", "seller", "sellers", "purchaser", "purchasers", "vendor", "vendors", "owner", "owners",
+              "landlord", "tenant", "builder", "developer", "valuer", "customer", "borrower", "applicant",
+              "co-applicant", "co-borrower", "guarantor", "officer", "family"}
+LEAD_ROLE = re.compile(r"^(?:(?:%s)\b[\s,]*)+" % "|".join(sorted(ROLE_WORDS, key=len, reverse=True)), re.I)
 FOLLOW_NOT_NAME = re.compile(r"^\s+(?:branch|office|road|nagar|market|bank|colony|society)\b", re.I)
 
 @lru_cache
@@ -49,6 +57,9 @@ def name_spans(text):
         spans += [(m.start(1), m.end(1)) for m in rx.finditer(text)]
     out = []
     for s, e in spans:
+        lead = LEAD_ROLE.match(text[s:e])                      # "Buyer" / "Seller Ramesh" -> drop the role word
+        if lead:
+            s += lead.end()
         while e > s and text[e - 1] in ".,'": e -= 1           # "D'Souza." -> keep the name only
         if text[e - 2:e] == "'s": e -= 2                       # "Pooja Reddy's" -> the name
         if _ok_name(text, s, e):

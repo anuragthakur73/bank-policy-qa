@@ -91,6 +91,20 @@ def test_person_and_address_tokens():
     assert "Ramesh" not in m and "411045" not in m and "Baner" not in m and "Max LTV?" in m
     assert set(found) == {"PERSON", "ADDRESS"}
 
+@pytest.mark.parametrize("q", [   # Week 8 S3: 1B's officer notes (golden F18/F20); a role word names no one
+    "Seller mentioned that part of the ground floor could be let to a shop later. Buyer says the family will live "
+    "there and has not decided about the shop.",
+    "Buyer will live in the flat with family. Housing society is registered. Salary account with us for 6 years.",
+    "Seller says the NOC is pending. Purchaser has paid the token. Vendor agreed. Owner lives abroad.",
+])
+def test_role_words_are_not_names(q):
+    assert mask(q) == (q, [])
+
+def test_name_after_a_role_word_still_masked():
+    m, found = mask("Seller Ramesh Patil says the NOC is pending. Buyer Priya Nair will live there.")
+    assert "Ramesh" not in m and "Patil" not in m and "Priya" not in m and "Nair" not in m, m
+    assert m.startswith("Seller <PERSON>") and "Buyer <PERSON>" in m and found == ["PERSON", "PERSON"]
+
 def test_city_alone_is_not_an_address():
     assert mask("Is the LTV different for a flat in Mumbai versus a flat in Pune?")[1] == []
 
