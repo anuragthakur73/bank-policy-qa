@@ -7,7 +7,9 @@ Project 1B (loan-file pre-check) checks a file with code, not with the model, fo
 (design v0.3, section 4). For that it needs, from 1A:
 1. The exact rule in force on the file's date, by rule ID: e.g. DB-HL-030 (deviations). Loan file F11 (tenure 31
    years) is "Not Eligible" on 15 Dec 2026, when v1.0.0 allows no tenure deviation, and "Eligible – Deviation
-   Approval Required" on 15 Jan 2027, when v1.1.0 allows up to 2 years. A search can rank the wrong version or miss
+   Approval Required" on 15 Jan 2027, when v1.1.0 allows up to 2 years. *(2 Dec 2026: Anurag removed the tenure
+   deviation from v1.1, so F11 is Not Eligible on both dates; the example still shows why a code check reads the
+   version in force: v1.1 changed other DB-HL-030 limits, e.g. income and loan amount.)* A search can rank the wrong version or miss
    the rule; a code check must never depend on ranking.
 2. The rule's machine-readable values (`params`), section and bank-discretion flag.
 3. Masking for the officer's free-text notes before any model call (1B never sees a model without masking).

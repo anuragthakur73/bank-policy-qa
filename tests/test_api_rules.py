@@ -26,7 +26,8 @@ def test_f11_two_dates_two_versions_of_db_hl_030(client):
     assert (dec["policy_version"], jan["policy_version"]) == ("1.0.0", "1.1.0")
     assert dec["params"]["allowed"] != jan["params"]["allowed"]
     assert "tenure_years" not in dec["params"]["allowed"]                 # F11 15 Dec: tenure +1 not deviable
-    assert jan["params"]["allowed"]["tenure_years"] == 2                  # F11 15 Jan: deviable, up to 2 years
+    assert "tenure_years" not in jan["params"]["allowed"]                 # F11 15 Jan: not deviable either (Anurag, 2 Dec)
+    assert "DB-HL-012" in jan["params"]["prohibited_rule_ids"]
     assert dec["params"]["max_deviations_per_loan"] == jan["params"]["max_deviations_per_loan"] == 2
     assert "DB-HL-009" in jan["params"]["prohibited_rule_ids"]            # LTV never deviable
     assert dec["id"] == "DEMO-BANK-HOME-LOAN-POLICY:DB-HL-030@1.0.0" and dec["effective_to"] == "2026-12-31"
