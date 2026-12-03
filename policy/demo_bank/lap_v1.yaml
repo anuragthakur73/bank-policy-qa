@@ -69,7 +69,8 @@ rules:
       fully repaid by age 65 for salaried applicants without pension and by age 70 for
       self-employed applicants and pension-earning applicants. When the applicant's son,
       daughter, father, mother or spouse is a co-applicant whose income is used, the age at
-      maturity is that of the youngest of them and the applicant; any other co-applicant whose
+      maturity is that of the youngest of them and the applicant. A relative's age is used only
+      when his or her own income meets the minimum in DB-LAP-004. Any other co-applicant whose
       income is used must also repay within his or her own limit. Pension-earning has the same meaning as in the
       home loan policy: an applicant who receives a pension or annuity, a defined-benefit
       pension scheme member, or any NPS subscriber.
@@ -77,12 +78,13 @@ rules:
       min_entry_age: 21
       max_age_at_maturity: {salaried_non_pension: 65, salaried_pension: 70, self_employed: 70}
       age_basis: youngest_family_earner
+      age_basis_min_income_rule: DB-LAP-004
       family_relationships: [son, daughter, parent, spouse]
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [SBI-LAP-S1, ICICI-LAP-S3, synthetic]
     review: ok
-    review_note: "Reviewed 24 Nov 2026: accepted as drafted. Anurag 4 Dec 2026 (1B banker file B08): the youngest of the applicant and earning co-applicants who are a son, daughter, father, mother or spouse (husband or wife), as home loan v1.1 and car."
+    review_note: "Reviewed 24 Nov 2026: accepted as drafted. Anurag 4 Dec 2026 (1B banker file B08): the youngest of the applicant and earning co-applicants who are a son, daughter, father, mother or spouse (husband or wife), as home loan v1.1 and car. Anurag 4 Dec 2026: the younger relative's own income must meet the same minimum as the applicant's (DB-LAP-004), otherwise that person's age is not used; Claude's reading: income only, no deviation, not combined with another person's income."
 
   - rule_id: DB-LAP-004
     section: eligibility

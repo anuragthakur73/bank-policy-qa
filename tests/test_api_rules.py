@@ -144,3 +144,7 @@ def test_age_at_maturity_basis_follows_b08(client):
     assert "age_basis" not in rule(client, "DB-HL-004", "2026-12-15").json()["rule"]["params"]
     lap = rule(client, "DB-LAP-003", "2027-01-15").json()["rule"]["params"]   # LAP follows (Anurag, 4 Dec)
     assert lap["age_basis"] == "youngest_family_earner" and lap["family_relationships"] == fam
+    for p, income_rule in ((hl, "DB-HL-005"), (vl, "DB-VL-004"), (lap, "DB-LAP-004")):   # same minimum income (Anurag, 4 Dec)
+        assert p["age_basis_min_income_rule"] == income_rule
+    for rid, income_rule in (("DB-HL-004", "DB-HL-005"), ("DB-VL-003", "DB-VL-004"), ("DB-LAP-003", "DB-LAP-004")):
+        assert income_rule in rule(client, rid, "2027-01-15").json()["rule"]["text"]

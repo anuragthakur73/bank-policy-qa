@@ -93,7 +93,8 @@ rules:
       employer certificate naming the pension scheme, with the PRAN statement for NPS. When the
       applicant's son, daughter, father, mother or spouse is a co-applicant whose income is
       counted, the age at maturity is that of the youngest of them and the applicant, against
-      that person's own limit; any other co-applicant whose income is counted must also repay
+      that person's own limit. A relative's age is used only when his or her own income meets the
+      minimum in DB-HL-005. Any other co-applicant whose income is counted must also repay
       within his or her own limit.
     params:
       min_entry_age: 21
@@ -101,12 +102,13 @@ rules:
       pension_earning: [receiving_pension_or_annuity, defined_benefit_employee, nps_subscriber]
       min_co_applicant_age: 18
       age_basis: youngest_family_earner
+      age_basis_min_income_rule: DB-HL-005
       family_relationships: [son, daughter, parent, spouse]
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [SBI-S2, ICICI-S3, ICICI-S6, ICICI-S8, synthetic]
     review: ok
-    review_note: "v1.1: I04 - defines pension-earning; NPS counts for government/PSU employees and current annuitants, not private-sector NPS-only (synthetic choice). Reviewed 24 Nov 2026: changed - every NPS subscriber counts as pension-earning Anurag 4 Dec 2026 (1B banker file B08): maturity age on the youngest of the applicant and earning co-applicants who are a son, daughter, father, mother or spouse; other earning co-applicants tested on their own age."
+    review_note: "v1.1: I04 - defines pension-earning; NPS counts for government/PSU employees and current annuitants, not private-sector NPS-only (synthetic choice). Reviewed 24 Nov 2026: changed - every NPS subscriber counts as pension-earning. Anurag 4 Dec 2026 (1B banker file B08): maturity age on the youngest of the applicant and earning co-applicants who are a son, daughter, father, mother or spouse; other earning co-applicants tested on their own age. Anurag 4 Dec 2026: the younger relative's own income must meet the same minimum as the applicant's (DB-HL-005), otherwise that person's age is not used; Claude's reading: income only, no deviation, not combined with another person's income."
 
   - rule_id: DB-HL-005
     section: eligibility
