@@ -142,3 +142,5 @@ def test_age_at_maturity_basis_follows_b08(client):
     assert hl["age_basis"] == vl["age_basis"] == "youngest_family_earner"
     assert hl["family_relationships"] == vl["family_relationships"] == fam
     assert "age_basis" not in rule(client, "DB-HL-004", "2026-12-15").json()["rule"]["params"]
+    lap = rule(client, "DB-LAP-003", "2027-01-15").json()["rule"]["params"]   # LAP follows (Anurag, 4 Dec)
+    assert lap["age_basis"] == "youngest_family_earner" and lap["family_relationships"] == fam

@@ -67,19 +67,22 @@ rules:
     rule: >-
       The applicant must be at least 21 years old on the date of sanction. The loan must be
       fully repaid by age 65 for salaried applicants without pension and by age 70 for
-      self-employed applicants and pension-earning applicants, counting the age of the oldest
-      earning co-applicant whose income is used. Pension-earning has the same meaning as in the
+      self-employed applicants and pension-earning applicants. When the applicant's son,
+      daughter, father, mother or spouse is a co-applicant whose income is used, the age at
+      maturity is that of the youngest of them and the applicant; any other co-applicant whose
+      income is used must also repay within his or her own limit. Pension-earning has the same meaning as in the
       home loan policy: an applicant who receives a pension or annuity, a defined-benefit
       pension scheme member, or any NPS subscriber.
     params:
       min_entry_age: 21
       max_age_at_maturity: {salaried_non_pension: 65, salaried_pension: 70, self_employed: 70}
-      age_basis: oldest_earning_co_applicant
+      age_basis: youngest_family_earner
+      family_relationships: [son, daughter, parent, spouse]
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [SBI-LAP-S1, ICICI-LAP-S3, synthetic]
     review: ok
-    review_note: "Reviewed 24 Nov 2026: accepted as drafted"
+    review_note: "Reviewed 24 Nov 2026: accepted as drafted. Anurag 4 Dec 2026 (1B banker file B08): the youngest of the applicant and earning co-applicants who are a son, daughter, father, mother or spouse (husband or wife), as home loan v1.1 and car."
 
   - rule_id: DB-LAP-004
     section: eligibility
