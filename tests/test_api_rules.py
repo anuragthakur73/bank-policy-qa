@@ -28,6 +28,8 @@ def test_f11_two_dates_two_versions_of_db_hl_030(client):
     assert "tenure_years" not in dec["params"]["allowed"]                 # F11 15 Dec: tenure +1 not deviable
     assert "tenure_years" not in jan["params"]["allowed"]                 # F11 15 Jan: not deviable either (Anurag, 2 Dec)
     assert "DB-HL-012" in jan["params"]["prohibited_rule_ids"]
+    assert jan["params"]["allowed"]["itr_years_short"] == 1               # B03: 1 year of ITR deviable (Anurag, 3 Dec)
+    assert "itr_years_short" not in dec["params"]["allowed"]              # not in v1.0
     assert dec["params"]["max_deviations_per_loan"] == jan["params"]["max_deviations_per_loan"] == 2
     assert "DB-HL-009" in jan["params"]["prohibited_rule_ids"]            # LTV never deviable
     assert dec["id"] == "DEMO-BANK-HOME-LOAN-POLICY:DB-HL-030@1.0.0" and dec["effective_to"] == "2026-12-31"
