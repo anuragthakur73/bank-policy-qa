@@ -90,17 +90,23 @@ rules:
       scheme after retirement: a defined-benefit pension (government, public sector
       undertaking or bank), or the National Pension System (NPS), for any NPS
       subscriber, government or private sector. Proof: pension payment order, or an
-      employer certificate naming the pension scheme, with the PRAN statement for NPS.
+      employer certificate naming the pension scheme, with the PRAN statement for NPS. When the
+      applicant's son, daughter, father, mother or spouse is a co-applicant whose income is
+      counted, the age at maturity is that of the youngest of them and the applicant, against
+      that person's own limit; any other co-applicant whose income is counted must also repay
+      within his or her own limit.
     params:
       min_entry_age: 21
       max_age_at_maturity: {salaried_non_pension: 65, salaried_pension: 70, self_employed: 70}
       pension_earning: [receiving_pension_or_annuity, defined_benefit_employee, nps_subscriber]
       min_co_applicant_age: 18
+      age_basis: youngest_family_earner
+      family_relationships: [son, daughter, parent, spouse]
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [SBI-S2, ICICI-S3, ICICI-S6, ICICI-S8, synthetic]
     review: ok
-    review_note: "v1.1: I04 - defines pension-earning; NPS counts for government/PSU employees and current annuitants, not private-sector NPS-only (synthetic choice). Reviewed 24 Nov 2026: changed - every NPS subscriber counts as pension-earning"
+    review_note: "v1.1: I04 - defines pension-earning; NPS counts for government/PSU employees and current annuitants, not private-sector NPS-only (synthetic choice). Reviewed 24 Nov 2026: changed - every NPS subscriber counts as pension-earning Anurag 4 Dec 2026 (1B banker file B08): maturity age on the youngest of the applicant and earning co-applicants who are a son, daughter, father, mother or spouse; other earning co-applicants tested on their own age."
 
   - rule_id: DB-HL-005
     section: eligibility

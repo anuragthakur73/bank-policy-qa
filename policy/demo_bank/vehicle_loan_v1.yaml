@@ -67,19 +67,23 @@ rules:
     rule: >-
       The applicant must be at least 21 years old on the date of sanction. The car loan must be
       fully repaid by age 65 for salaried applicants and by age 70 for self-employed
-      applicants, counting the age of the oldest earning co-applicant whose income is used.
+      applicants. When the applicant's son, daughter, father, mother or spouse is a
+      co-applicant whose income is used, the age at maturity is that of the youngest of them
+      and the applicant; any other co-applicant whose income is used must also repay within
+      his or her own limit.
       Unlike the home loan, a salaried applicant who will receive a pension does not get a
       later maturity age for a car loan.
     params:
       min_entry_age: 21
       max_age_at_maturity: {salaried: 65, self_employed: 70}
       pension_extension: false
-      age_basis: oldest_earning_co_applicant
+      age_basis: youngest_family_earner
+      family_relationships: [son, daughter, parent, spouse]
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [SBI-VL-S1, HDFC-VL-S1, synthetic]
     review: ok
-    review_note: "Anurag 27 Nov 2026: salaried 65, self-employed 70 (between HDFC 60/65 and SBI 70)"
+    review_note: "Anurag 27 Nov 2026: salaried 65, self-employed 70 (between HDFC 60/65 and SBI 70). Anurag 2 Dec 2026: oldest earning co-applicant, own limit. Anurag 4 Dec 2026 (1B banker file B08): replaced - the youngest of the applicant and earning co-applicants who are a son, daughter, father, mother or spouse; other earning co-applicants on their own age (same as home loan v1.1)."
 
   - rule_id: DB-VL-004
     section: eligibility

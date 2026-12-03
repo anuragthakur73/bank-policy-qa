@@ -132,3 +132,13 @@ def test_lap_deviations_follow_the_home_loan_decisions(client):
     r = rule(client, "DB-LAP-019", "2027-01-15").json()["rule"]
     assert r["params"]["allowed"]["itr_years_short"] == 1 and "tenure_years" not in r["params"]["allowed"]
     assert "DB-LAP-009" in r["params"]["prohibited_rule_ids"] and "second year's return" in r["text"]
+
+def test_age_at_maturity_basis_follows_b08(client):
+    """Anurag 4 Dec (1B banker file B08): the youngest of the applicant and earning family co-applicants (home loan
+    v1.1, car v1.0); home loan v1.0 (approved) unchanged."""
+    fam = ["son", "daughter", "parent", "spouse"]
+    hl = rule(client, "DB-HL-004", "2027-01-15").json()["rule"]["params"]
+    vl = rule(client, "DB-VL-003", "2027-01-15").json()["rule"]["params"]
+    assert hl["age_basis"] == vl["age_basis"] == "youngest_family_earner"
+    assert hl["family_relationships"] == vl["family_relationships"] == fam
+    assert "age_basis" not in rule(client, "DB-HL-004", "2026-12-15").json()["rule"]["params"]
