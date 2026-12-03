@@ -126,3 +126,9 @@ def test_retrieve_chunks_carry_params_and_rule_section(monkeypatch):
 def test_openapi_lists_new_paths(client):
     paths = client.get("/openapi.json").json()["paths"]
     assert {"/v1/rules", "/v1/rules/{rule_id}", "/v1/mask"} <= set(paths)
+
+def test_lap_deviations_follow_the_home_loan_decisions(client):
+    """Anurag: tenure not deviable (2 Dec); 1 year of ITR deviable after asking for the second (4 Dec, banker file B03)."""
+    r = rule(client, "DB-LAP-019", "2027-01-15").json()["rule"]
+    assert r["params"]["allowed"]["itr_years_short"] == 1 and "tenure_years" not in r["params"]["allowed"]
+    assert "DB-LAP-009" in r["params"]["prohibited_rule_ids"] and "second year's return" in r["text"]
