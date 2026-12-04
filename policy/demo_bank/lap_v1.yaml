@@ -107,15 +107,15 @@ rules:
     section: eligibility
     title: Credit score
     rule: >-
-      The minimum credit bureau score is 720. Applicants with no credit history are not
-      eligible for LAP. Scores from 700 to 719 need a deviation approval (DB-LAP-019). Scores
-      below 700 are declined.
-    params: {min_score: 720, ntc_allowed: false, deviation_floor: 700}
+      The minimum credit bureau score is 700; no deviation approval is needed for any score of
+      700 or above. Scores below 700 are declined, and no deviation is allowed on the score.
+      Applicants with no credit history are not eligible for LAP.
+    params: {min_score: 700, ntc_allowed: false}
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [synthetic]
     review: ok
-    review_note: "Reviewed 24 Nov 2026: accepted as drafted"
+    review_note: "Reviewed 24 Nov 2026: accepted as drafted. Anurag 4 Dec 2026 (1B golden-file review, F42): a score of 700 and above is acceptable with no deviation (was 720, with 700-719 a deviation); below 700 declined, no deviation."
 
   # ---------------- AMOUNT AND LTV ----------------
   - rule_id: DB-LAP-006
@@ -191,17 +191,17 @@ rules:
     rule: >-
       All LAP loans are floating rate, linked to the RBI policy repo rate. The rate is the repo
       rate plus a spread fixed at sanction by credit score: 800 and above, 3.40%; 750 to 799,
-      3.65%; 720 to 749, 3.90%. A loan secured by a commercial property pays 0.25% more. The
+      3.65%; 720 to 749, 3.90%; 700 to 719, 4.15%. A loan secured by a commercial property pays 0.25% more. The
       spread is fixed for the life of the loan; only the repo rate moves.
     params:
       benchmark: repo
-      spread_by_score: [{min: 800, spread: 0.034}, {min: 750, spread: 0.0365}, {min: 720, spread: 0.039}]
+      spread_by_score: [{min: 800, spread: 0.034}, {min: 750, spread: 0.0365}, {min: 720, spread: 0.039}, {min: 700, spread: 0.0415}]
       commercial_property_add_on: 0.0025
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [synthetic]
     review: ok
-    review_note: "Reviewed 24 Nov 2026: accepted as drafted"
+    review_note: "Reviewed 24 Nov 2026: accepted as drafted. Anurag 4 Dec 2026: band 700-719 added at 4.15% when the minimum score became 700 (DB-LAP-005)."
 
   - rule_id: DB-LAP-011
     section: pricing
@@ -363,23 +363,24 @@ rules:
     rule: >-
       The Regional Credit Head may approve these deviations, recording the reason and the
       mitigating strength: maturity age up to 2 years beyond DB-LAP-003; FOIR up to 5 percentage
-      points above DB-LAP-008; credit score from 700 to 719; income up to 10% below the minimum in
+      points above DB-LAP-008; income up to 10% below the minimum in
       DB-LAP-004; loan amount up to 10% above the maximum in DB-LAP-006; for a self-employed
       applicant, income tax returns for 1 year instead of the 2 in DB-LAP-004, when the customer
       cannot produce the second year's return. No more than two deviations are allowed in one loan. No deviation is permitted on LTV (DB-LAP-007), the
-      maximum tenure (DB-LAP-009), prohibited purposes (DB-LAP-001), excluded properties
-      (DB-LAP-015), prepayment (DB-LAP-013), penal charges (DB-LAP-014) or the KFS (DB-LAP-018).
+      maximum tenure (DB-LAP-009), the credit score (DB-LAP-005), prohibited purposes (DB-LAP-001),
+      excluded properties (DB-LAP-015), prepayment (DB-LAP-013), penal charges (DB-LAP-014) or the
+      KFS (DB-LAP-018).
     params:
       approver: regional_credit_head
       max_deviations: 2
-      allowed: {age_years: 2, foir_pp: 5, score_floor: 700, income_below_min_pct: 10,
+      allowed: {age_years: 2, foir_pp: 5, income_below_min_pct: 10,
                 amount_above_max_pct: 10, itr_years_short: 1}
-      prohibited_rule_ids: [DB-LAP-001, DB-LAP-007, DB-LAP-009, DB-LAP-013, DB-LAP-014, DB-LAP-015, DB-LAP-018]
+      prohibited_rule_ids: [DB-LAP-001, DB-LAP-005, DB-LAP-007, DB-LAP-009, DB-LAP-013, DB-LAP-014, DB-LAP-015, DB-LAP-018]
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [synthetic]
     review: ok
-    review_note: "Reviewed 24 Nov 2026: accepted as drafted. Anurag 28 Nov 2026: income, loan amount and tenure (and, for home loan, residual life) made deviable by the Regional Credit Head; limits as proposed by Claude and accepted (income 10% below minimum, amount 10% above maximum, tenure 2 years); same structure as home loan, LAP keeps its own score band. Anurag 2 Dec 2026: tenure NOT deviable, as for home loan (1B golden-file review) - removed, DB-LAP-009 added to the no-deviation list; recorded as the bank's choice (see home_loan_v1_1 DB-HL-030 note). Anurag 4 Dec 2026: ITR for 1 year instead of 2 deviable for a self-employed applicant, as for home loan v1.1 (1B banker file B03) - the officer first asks for the second year's ITR."
+    review_note: "Reviewed 24 Nov 2026: accepted as drafted. Anurag 28 Nov 2026: income, loan amount and tenure (and, for home loan, residual life) made deviable by the Regional Credit Head; limits as proposed by Claude and accepted (income 10% below minimum, amount 10% above maximum, tenure 2 years); same structure as home loan, LAP keeps its own score band. Anurag 2 Dec 2026: tenure NOT deviable, as for home loan (1B golden-file review) - removed, DB-LAP-009 added to the no-deviation list; recorded as the bank's choice (see home_loan_v1_1 DB-HL-030 note). Anurag 4 Dec 2026: ITR for 1 year instead of 2 deviable for a self-employed applicant, as for home loan v1.1 (1B banker file B03) - the officer first asks for the second year's ITR. Anurag 4 Dec 2026 (F42): no score deviation; the minimum is 700 (DB-LAP-005)."
 
   - rule_id: DB-LAP-020
     section: governance
@@ -398,3 +399,26 @@ rules:
     design_basis: [synthetic]
     review: ok
     review_note: "Reviewed 24 Nov 2026: accepted as drafted"
+
+  - rule_id: DB-LAP-021
+    section: process
+    title: Documents required
+    rule: >-
+      All applicants: application with photograph, KYC (identity, address, date of birth, PAN),
+      6 months' bank statements of all accounts, and statements of existing loans. Salaried:
+      last 3 months' salary slips and Form 16 or ITR for 2 years. Self-employed: ITR, balance
+      sheet and profit and loss account for 2 years (CA-certified), business-existence proof, and
+      professional qualification certificate where applicable; where the customer cannot produce
+      the second year's ITR, the deviation in DB-LAP-019 applies instead. Pension-earning
+      applicant who draws a pension: pension proof (pension payment order or employer
+      certificate). Every owner of the property who is not an applicant: KYC, as a co-applicant
+      (DB-LAP-002). Purpose: the signed end-use undertaking (DB-LAP-001); on a takeover, the
+      existing lender's loan statement and its list of the property documents it holds.
+      Property: title chain, sanctioned building plan, occupancy or completion certificate,
+      latest encumbrance certificate (DB-LAP-015), and the latest property tax receipt. Rent counted for eligibility (DB-LAP-008):
+      the registered lease and bank statements showing the rent credited for the last 6 months.
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [synthetic]
+    review: ok
+    review_note: "Reviewed by Anurag 4 Dec 2026: approved with three additions - latest property tax receipt; on a takeover, the existing lender's list of documents held; pension proof for a pensioner. Drafted by Claude 4 Dec 2026 at Anurag's request (1B Week 9 S2: LAP had no document checklist, so the pre-check could list no pending LAP documents). Based on home loan DB-HL-024 plus the documents other LAP rules name (end-use undertaking DB-LAP-001, ITR DB-LAP-004, lease and rent credits DB-LAP-008, plan and OC DB-LAP-015); the LAP study (docs/studies/lap_sbi_icici.md) gives no checklist beyond SBI's end-use undertaking. Sale agreement and payment receipts left out: LAP mortgages a property the applicant already owns."
