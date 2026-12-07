@@ -37,7 +37,7 @@ ROLE_WORDS = {"buyer", "buyers", "seller", "sellers", "purchaser", "purchasers",
               "co-applicant", "co-borrower", "guarantor", "officer", "family"}
 LEAD_ROLE = re.compile(r"^(?:(?:%s)\b[\s,]*)+" % "|".join(sorted(ROLE_WORDS, key=len, reverse=True)), re.I)
 FOLLOW_NOT_NAME = re.compile(r"^\s+(?:branch|office|road|nagar|market|bank|colony|society)\b", re.I)
-# 7 Dec 2026 (1B banker file B09, live): a bare first name with no cue before it - "Raju has applied for a lap ..." -
+# 7 Dec 2026 (1B banker file B09, live): a bare first name with no cue before it - "Pintu has applied for a lap ..." -
 # was not masked: spaCy did not tag it and every rule above needs a cue (honorific, role word, initials, a question).
 # Officers' notes often open this way. Rule: one to three capitalised words directly before a verb only a person does
 # (applied, approached, wants, earns, owns, is self-employed ...), with up to two helper words between ("has", "also").
@@ -60,7 +60,7 @@ ORG_WORDS = {"motors", "ltd", "limited", "pvt", "industries", "enterprises", "tr
              "corporation", "corp", "company", "group", "builders", "developers", "infra", "realty", "associates"}
 
 def _notes_subject_spans(text):
-    """The NOTES_SUBJECT rule: leading common words are dropped ("Today Raju has applied" -> "Raju")."""
+    """The NOTES_SUBJECT rule: leading common words are dropped ("Today Pintu has applied" -> "Pintu")."""
     out = []
     for m in NOTES_SUBJECT.finditer(text):
         s, e = m.start(1), m.end(1)

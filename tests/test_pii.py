@@ -128,13 +128,13 @@ def test_locality_rule_leaves_these_alone(q):
     assert "ADDRESS" not in mask(q)[1]
 
 # --- 7 Dec 2026 (1B banker file B09, live): a bare first name opening officer's notes ------------------------------
-B09 = ("Raju has applied for a lap against his residential house, his individual documents such as KYC and income "
+B09 = ("Pintu has applied for a lap against his residential house, his individual documents such as KYC and income "
        "documents are alright and also the title documents but the house is on agricultural land and have no sanction "
        "plan, property tax, occupancy and other related docs.")
 
 @pytest.mark.parametrize("q,name,kept", [
-    (B09, "Raju", "the house is on agricultural land"),            # the live miss: sent to the model unmasked
-    ("Today Raju has applied for a LAP.", "Raju", "Today"),
+    (B09, "Pintu", "the house is on agricultural land"),            # the live miss: sent to the model unmasked
+    ("Today Pintu has applied for a LAP.", "Pintu", "Today"),
     ("The house is old. Meena wants a top-up and earns Rs 60,000.", "Meena", "Rs 60,000"),
     ("Sunita is self-employed and runs a boutique.", "Sunita", "self-employed"),
     ("Ramesh Patil owns two flats in the society.", "Ramesh Patil", "two flats"),

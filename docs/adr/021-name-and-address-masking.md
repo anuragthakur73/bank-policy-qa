@@ -64,15 +64,17 @@ a fresh set of ~10 is the next independent check.
 - A missed name still leaks; the screen keeps telling staff not to enter customer details.
 
 ## 7 Dec 2026: a bare first name in officer's notes (found by 1B banker file B09, live)
-1B's banker file B09 (written by Anurag) opened its notes with "Raju has applied for a lap against his residential
-house ...". The live run sent the notes to the model unmasked (recorded entities: none): spaCy did not tag "Raju", and
+1B's banker file B09 (written by Anurag) opened its notes with a bare first name: "<first name> has applied for a lap
+against his residential house ...". (The name is not kept here or in the tests; "Pintu", a stand-in that spaCy also
+misses, takes its place.) The live run sent the notes to the model unmasked (recorded entities: none): spaCy did not
+tag the name, and
 every name rule needed a cue before the name (honorific, role word, initials, a question). None of the 117 name-set
 rows or 1B's 47 golden files has a bare first name opening a sentence. **Rule added (`NOTES_SUBJECT`):** one to three
 capitalised words directly before a verb only a person does (applied, approached, wants, earns, owns, is
-self-employed ...), with up to two helper words between ("has", "also"); leading common words are dropped ("Today Raju"
--> "Raju"); a span with a brand or company word is dropped whole ("Tata Motors runs ..."); pronouns, role words,
+self-employed ...), with up to two helper words between ("has", "also"); leading common words are dropped ("Today Pintu"
+-> "Pintu"); a span with a brand or company word is dropped whole ("Tata Motors runs ..."); pronouns, role words,
 lending terms and common nouns are never names ("He", "Customer", "Business", "Property"). Evidence: the B09 sentence
 and four more masked; ten look-alikes left alone; the name set (tuning, held-out, Anurag's) and the golden questions
 unchanged; of 1B's notes files only B09's masking changes (1B's recordings stay valid; B09 is re-recorded). Planted
-fault: without the rule the B09 sentence comes back unmasked. Still not covered: a lowercase name ("raju has applied")
-and a name with no person verb after it ("Raju, 42, self-employed").
+fault: without the rule the B09 sentence comes back unmasked. Still not covered: a lowercase name ("pintu has applied")
+and a name with no person verb after it ("Pintu, 42, self-employed").
