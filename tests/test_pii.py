@@ -126,3 +126,32 @@ def test_anurag_set_localities_option_a():   # Week 6 S4b: localities tied to th
                                "The customer is from Rs 40 lakh bracket?"])
 def test_locality_rule_leaves_these_alone(q):
     assert "ADDRESS" not in mask(q)[1]
+
+# --- 7 Dec 2026 (1B banker file B09, live): a bare first name opening officer's notes ------------------------------
+B09 = ("Raju has applied for a lap against his residential house, his individual documents such as KYC and income "
+       "documents are alright and also the title documents but the house is on agricultural land and have no sanction "
+       "plan, property tax, occupancy and other related docs.")
+
+@pytest.mark.parametrize("q,name,kept", [
+    (B09, "Raju", "the house is on agricultural land"),            # the live miss: sent to the model unmasked
+    ("Today Raju has applied for a LAP.", "Raju", "Today"),
+    ("The house is old. Meena wants a top-up and earns Rs 60,000.", "Meena", "Rs 60,000"),
+    ("Sunita is self-employed and runs a boutique.", "Sunita", "self-employed"),
+    ("Ramesh Patil owns two flats in the society.", "Ramesh Patil", "two flats"),
+])
+def test_bare_first_name_before_a_person_verb_is_masked(q, name, kept):
+    m, found = mask(q)
+    assert name not in m and "PERSON" in found and kept in m, m
+
+@pytest.mark.parametrize("q", ["He has applied for a LAP.", "Customer has applied for a LAP.",
+                               "Business runs well; income has grown.", "Property is on agricultural land.",
+                               "Applicant wants Rs 40 lakh.", "The family owns two flats.",
+                               "Salary is credited to the account.", "Builder has applied for OC.",
+                               "Tata Motors runs a plant nearby.", "Max tenure is 15 years."])
+def test_person_verb_rule_leaves_these_alone(q):
+    assert mask(q) == (q, [])
+
+def test_planted_fault_without_the_rule_b09_leaks_the_name(monkeypatch):
+    from app import pii_ner
+    monkeypatch.setattr(pii_ner, "_notes_subject_spans", lambda text: [])
+    assert mask(B09) == (B09, [])                                 # what 1A sent on 7 Dec: the tests above would fail

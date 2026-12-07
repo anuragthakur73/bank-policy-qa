@@ -37,6 +37,41 @@ ROLE_WORDS = {"buyer", "buyers", "seller", "sellers", "purchaser", "purchasers",
               "co-applicant", "co-borrower", "guarantor", "officer", "family"}
 LEAD_ROLE = re.compile(r"^(?:(?:%s)\b[\s,]*)+" % "|".join(sorted(ROLE_WORDS, key=len, reverse=True)), re.I)
 FOLLOW_NOT_NAME = re.compile(r"^\s+(?:branch|office|road|nagar|market|bank|colony|society)\b", re.I)
+# 7 Dec 2026 (1B banker file B09, live): a bare first name with no cue before it - "Raju has applied for a lap ..." -
+# was not masked: spaCy did not tag it and every rule above needs a cue (honorific, role word, initials, a question).
+# Officers' notes often open this way. Rule: one to three capitalised words directly before a verb only a person does
+# (applied, approached, wants, earns, owns, is self-employed ...), with up to two helper words between ("has", "also").
+# Common words that can start such a sentence ("He", "Customer", "Business", "Today") are not names; see NOT_SUBJECT.
+PERSON_VERB = (r"applied|applies|approached|visited|requested|came|comes|wants|wanted|needs|needed|plans|planned|"
+               r"intends|intended|says|said|told|informed|submitted|works|worked|runs|ran|earns|earned|owns|owned|"
+               r"bought|purchased|lives|lived|stays|stayed|retired|retires|joined|resigned|"
+               r"is\s+(?:self-employed|salaried|employed|working|retired|married|unmarried|a\s+(?:doctor|teacher|trader|"
+               r"farmer|contractor|businessman|shopkeeper|salaried|self-employed|pensioner))")
+NOTES_SUBJECT = re.compile(rf"\b({NAME_TOK}(?:\s+{NAME_TOK}){{0,2}})\s+(?:(?:has|had|have|was|will|would|also|already|"
+                           rf"recently|now|then)\s+){{0,2}}(?:{PERSON_VERB})\b")
+NOT_SUBJECT = {"he", "she", "they", "it", "we", "i", "you", "who", "everyone", "someone", "nobody", "one", "both", "each",
+               "this", "that", "these", "those", "the", "a", "an", "and", "but", "so", "then", "also", "today",
+               "yesterday", "recently", "now", "later", "earlier", "here", "there", "property", "house", "flat", "land",
+               "plot", "business", "salary", "income", "file", "case", "company", "firm", "shop", "building", "party",
+               "client", "wife", "husband", "son", "daughter", "father", "mother", "brother", "sister", "spouse", "parents",
+               "employer", "manager", "notes", "nri", "pensioner", "farmer", "trader", "doctor", "teacher", "contractor"}
+NOT_SUBJECT |= ROLE_WORDS | NOT_NAME
+ORG_WORDS = {"motors", "ltd", "limited", "pvt", "industries", "enterprises", "traders", "finance", "financial", "bank",
+             "corporation", "corp", "company", "group", "builders", "developers", "infra", "realty", "associates"}
+
+def _notes_subject_spans(text):
+    """The NOTES_SUBJECT rule: leading common words are dropped ("Today Raju has applied" -> "Raju")."""
+    out = []
+    for m in NOTES_SUBJECT.finditer(text):
+        s, e = m.start(1), m.end(1)
+        toks = list(re.finditer(r"\S+", text[s:e]))
+        if any(t.group().lower().strip(".,") in NOT_NAME | ORG_WORDS for t in toks):
+            continue                                           # a brand or a company ("Tata Motors runs ..."): no name
+        while toks and toks[0].group().lower().strip(".,") in NOT_SUBJECT:
+            toks.pop(0)
+        if toks:
+            out.append((s + toks[0].start(), e))
+    return out
 
 @lru_cache
 def _nlp():
@@ -55,6 +90,7 @@ def name_spans(text):
     spans = [(x.start_char, x.end_char) for x in _nlp()(text).ents if x.label_ == "PERSON"]
     for rx in (HONORIFIC, ROLE, ROLE_NAME_FIELD, INITIALS, SUBJECT):
         spans += [(m.start(1), m.end(1)) for m in rx.finditer(text)]
+    spans += _notes_subject_spans(text)                       # 7 Dec 2026: a bare first name in officer's notes
     out = []
     for s, e in spans:
         lead = LEAD_ROLE.match(text[s:e])                      # "Buyer" / "Seller Ramesh" -> drop the role word
