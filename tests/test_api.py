@@ -2,6 +2,7 @@
 import datetime as dt
 import pytest
 from fastapi.testclient import TestClient
+from app import readiness
 import app.api as api
 import app.search as search_mod
 
@@ -33,6 +34,8 @@ def client(monkeypatch):
     audit = []
     monkeypatch.setattr(api, "_audit", audit.append)            # never write test records to logs/audit.jsonl
     monkeypatch.delenv("KILL_SWITCH", raising=False)
+    for k in readiness.REQUIRED:                                # 8 Dec: set up, unless a test removes one
+        monkeypatch.setenv(k, "test-value")
     c = TestClient(api.app); c.calls, c.audit = calls, audit
     return c
 
@@ -104,3 +107,43 @@ def test_answer_clarify_mode(client, monkeypatch):            # S4, ADR-018
 def test_retrieve_rbi_only(client):
     b = client.post("/v1/retrieve", json={"query": "Penal interest on overdue EMI?", "product": "rbi_only"}).json()
     assert client.calls[-1]["layers"] == ("rbi",) and all(c["source_type"] == "rbi" for c in b["chunks"])
+
+
+# ---- 8 Dec 2026 (1B Week 9 S4 carry-over): not set up -> 503 with a reason, not a bare 500
+def test_answer_is_503_with_the_missing_setting_named_and_no_model_call(client, monkeypatch):
+    import app.generate as gen
+    monkeypatch.delenv("OPENAI_API_KEY"); monkeypatch.setenv("QDRANT_URL", "  ")
+    monkeypatch.setattr(gen, "answer", lambda *a, **k: pytest.fail("no model call when a setting is missing"))
+    r = client.post("/v1/answer", json={"query": "Max LTV for a home loan of Rs 50 lakh?"})
+    assert r.status_code == 503
+    d = r.json()["detail"]
+    assert "OPENAI_API_KEY, QDRANT_URL" in d and "Nothing was sent to a model" in d and "test-value" not in d
+    assert client.audit[-1]["mode"] == "unavailable" and "question" not in client.audit[-1]
+    h = client.get("/v1/health").json()
+    assert h["answer_ready"] is False and h["answer_missing_settings"] == ["OPENAI_API_KEY", "QDRANT_URL"]
+
+def test_kill_switch_still_answers_search_only_without_keys(client, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY"); monkeypatch.setenv("KILL_SWITCH", "1")
+    assert client.post("/v1/answer", json={"query": "Max LTV for a home loan?"}).json()["mode"] == "search_only"
+
+@pytest.mark.parametrize("err,words", [
+    (KeyError("QDRANT_API_KEY"), "missing setting QDRANT_API_KEY"),
+    (type("AuthenticationError", (Exception,), {"__module__": "anthropic._exceptions"})("401"), "anthropic API key was rejected"),
+    (RuntimeError("Collection `rbi_clauses` not found"), "search index is missing"),
+    (ValueError("Collection demo_bank_policy does not exist"), "python -m ingest.index_policy"),
+])
+def test_answer_failures_that_mean_not_set_up_are_503(client, monkeypatch, err, words):
+    import app.generate as gen
+    def boom(*a, **k):
+        raise err
+    monkeypatch.setattr(gen, "answer", boom)
+    r = client.post("/v1/answer", json={"query": "Max LTV for a home loan of Rs 50 lakh?"})
+    assert r.status_code == 503 and words in r.json()["detail"]
+
+def test_any_other_answer_failure_stays_a_500(client, monkeypatch):
+    import app.generate as gen
+    def boom(*a, **k):
+        raise ZeroDivisionError("a real bug")
+    monkeypatch.setattr(gen, "answer", boom)
+    c = TestClient(api.app, raise_server_exceptions=False)
+    assert c.post("/v1/answer", json={"query": "Max LTV for a home loan of Rs 50 lakh?"}).status_code == 500

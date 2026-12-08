@@ -60,3 +60,20 @@ changed later the same day (bb0502b).*
   as written; 1B links to it).
 
 Tests: `tests/test_api_rules.py` (19, offline; search is made to fail if called).
+
+## Addendum (8 Dec 2026, 1B Week 9 S4 carry-over): `/v1/answer` → 503 with a reason when 1A is not set up
+Before, a missing key or a missing search index made `/v1/answer` fail with a bare 500 (a `KeyError` on the setting,
+or the provider's error), and the caller could not tell "1A is not set up" from "1A has a bug". `app/readiness.py`:
+- Before any search or model call, the four settings `.env.example` lists (ANTHROPIC_API_KEY, OPENAI_API_KEY,
+  QDRANT_URL, QDRANT_API_KEY) are checked **by name**; any missing or blank → 503 naming them and what each is for,
+  and "Nothing was sent to a model". Values are never read into a message, a log or a response.
+- During the answer, a failure that means "not set up" → 503 with the reason: a setting `KeyError`, a provider's
+  `AuthenticationError` / `PermissionDeniedError` (key rejected), a Qdrant collection not found (index missing, with the
+  two `ingest` commands). **Any other error stays a 500** — a real bug is not dressed up as a setup problem.
+- The kill switch still wins: search-only mode needs no answer keys.
+- `/v1/health` adds `answer_ready` and `answer_missing_settings` (names only; no network call). Contract: fields added,
+  none removed.
+- Audit: a 503 is logged with mode `unavailable` and the reason, without the question (nothing was answered).
+1B treats any failure as "officer to confirm" (fails closed), so no 1B result changes; 1B now keeps 1A's 503 reason.
+Tests: `tests/test_api.py` (+7: missing settings named and no model call, health, kill switch without keys, four
+"not set up" failures → 503, any other failure → 500). Planted fault (the settings check removed) → 1 red.

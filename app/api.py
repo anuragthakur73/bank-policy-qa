@@ -2,7 +2,8 @@
 # The service Project 1B and Project 2 call. Endpoints:
 #   GET  /v1/health    contract version, kill switch state, policy versions on disk
 #   POST /v1/retrieve  rules + RBI clauses for a question, product and as-on date (no Claude call; ~$0.00001)
-#   POST /v1/answer    cited answer; with the kill switch on, returns the retrieval only (search-only mode)
+#   POST /v1/answer    cited answer; with the kill switch on, returns the retrieval only (search-only mode); 503 with a
+#                      reason when a key or the search index is missing (8 Dec 2026, app/readiness.py)
 #   GET  /v1/rules, GET /v1/rules/{rule_id}   rules in force on a date, with params, from the policy files - never
 #                      search (Week 7 S2, ADR-022). For 1B's code checks.
 #   POST /v1/mask      ADR-015 + ADR-021 masking for a caller's free text (1B masks loan-file notes before any model)
@@ -17,6 +18,7 @@ from app import policy_versions as pv, rules as rules_mod
 from app.retrieve import CONTRACT_VERSION
 from app.search import search
 from app.pii import mask
+from app import readiness
 
 API_VERSION = "v1"
 Product = Literal["home_loan", "lap", "vehicle_loan", "rbi_only"]   # rbi_only: the reply to a clarifying question
@@ -215,7 +217,9 @@ def _retrieve(req: Query, top_k=5, k_policy=3, sources=("policy", "rbi")):
 # ---------- endpoints
 @app.get("/v1/health")
 def health():
+    miss = readiness.missing_settings()                 # 8 Dec (1B S4): names only, never values; no network call
     return {"status": "ok", "api": API_VERSION, "contract": CONTRACT_VERSION, "kill_switch": kill_switch_on(),
+            "answer_ready": not miss, "answer_missing_settings": miss,
             "policies": {p: [{"version": v["version"], "status": v["status"],
                               "effective_from": v["effective_from"], "effective_to": v["effective_to"]}
                              for v in vs] for p, vs in pv.registry().items()}}
@@ -233,7 +237,16 @@ def retrieve_endpoint(req: RetrieveRequest):
                             policy_status=found["policy_status"], notices=found["notices"], chunks=chunks,
                             timings_ms=timings, pii_masked=found["pii_masked"])
 
-@app.post("/v1/answer", response_model=AnswerResponse)
+def _unavailable(reason: str, req: Query):
+    """503 with the reason (8 Dec 2026, 1B Week 9 S4): 1A is not set up, as opposed to a bug (500)."""
+    _audit({"request_id": str(uuid.uuid4()), "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
+            "caller": "api", "endpoint": "answer", "mode": "unavailable", "reason": reason, "contract": CONTRACT_VERSION,
+            "as_on": req.as_on, "product": req.product})              # the question is not logged: nothing was answered
+    raise HTTPException(503, reason)
+
+@app.post("/v1/answer", response_model=AnswerResponse,
+          responses={503: {"description": "Answer generation not set up (a setting, a rejected key or the search "
+                                          "index missing); the detail says which. Nothing was answered."}})
 def answer_endpoint(req: Query):
     t0 = time.perf_counter()
     if kill_switch_on():
@@ -249,8 +262,16 @@ def answer_endpoint(req: Query):
                               product_source=found["product_source"], chunks=chunks, cost_usd=0.0,
                               pii_masked=found["pii_masked"],
                               latency_ms=int((time.perf_counter() - t0) * 1000))
+    if (why := readiness.not_ready()):                # before any search or model call
+        _unavailable(why, req)
     from app.generate import answer
-    text, cites, rec = answer(req.query, caller="api", product=req.product, as_on=req.as_on)
+    try:
+        text, cites, rec = answer(req.query, caller="api", product=req.product, as_on=req.as_on)
+    except Exception as e:                            # only "not set up" becomes a 503; any other error stays a 500
+        why = readiness.unavailable_reason(e)
+        if why is None:
+            raise
+        _unavailable(why, req)
     if rec.get("mode") == "clarify":
         return AnswerResponse(api=API_VERSION, contract=CONTRACT_VERSION, request_id=rec["request_id"], mode="clarify",
                               answer=text, refused=False, citations=[], notices=[],
