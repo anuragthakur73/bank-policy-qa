@@ -1,11 +1,12 @@
-# Demo Bank (fictional) - Loan Against Property (LAP) Policy v1.0.0 (DRAFT)
+# Demo Bank (fictional) - Loan Against Property (LAP) Policy v1.0.0 (APPROVED; in force from 1 Jan 2027)
+# Approved by Anurag on 10 Dec 2026 (1B Week 10: officers' re-test - the draft warning undermined trust in the pre-check).
 # SYNTHETIC. Designed from the public SBI and ICICI Bank LAP study (docs/studies/lap_sbi_icici.md, 24 Nov 2026)
 # and RBI Master Directions. Not based on any bank's internal circulars.
 bank: Demo Bank (fictional)
 product: lap
 policy_version: "1.0.0"
 effective_from: 2027-01-01
-status: draft
+status: approved
 synthetic: true
 rbi_corpus_version:
   CF: "RBI (Commercial Banks - Credit Facilities) Directions, 2025 - updated as on 2026-10-01"

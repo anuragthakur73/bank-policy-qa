@@ -28,9 +28,18 @@ def test_changes_ahead():
 def test_notices():
     pre, post = pv.notices(("home_loan", "lap"), D(2026, 11, 25), [])
     assert pre[0].startswith("Demo Bank's Home Loan policy is not in force on 25 Nov 2026 (v1.0.0 takes effect on 1 Dec 2026)")
-    assert "(draft v1.0.0 is due to take effect on 1 Jan 2027)" in pre[1] and post == []
+    assert "(v1.0.0 takes effect on 1 Jan 2027)" in pre[1] and post == []     # LAP v1.0 approved 10 Dec 2026
     pre, post = pv.notices(("home_loan",), D(2026, 12, 15), ["DB-HL-004", "DB-HL-006"])
-    assert pre == [] and post == ["Note: DB-HL-004 is due to change on 1 Jan 2027 (policy v1.1.0, draft); see the staff circular."]
+    assert pre == [] and post == ["Note: DB-HL-004 changes on 1 Jan 2027 (policy v1.1.0); see the staff circular."]
+
+def test_notices_for_a_draft(monkeypatch):
+    # every Demo Bank version is approved since 10 Dec 2026; the draft wording stays tested on a version marked draft
+    for v in pv.registry()["lap"] + pv.registry()["home_loan"][1:]:
+        monkeypatch.setitem(v, "status", "draft")
+    pre, _ = pv.notices(("lap",), D(2026, 11, 25), [])
+    assert "(draft v1.0.0 is due to take effect on 1 Jan 2027)" in pre[0]
+    _, post = pv.notices(("home_loan",), D(2026, 12, 15), ["DB-HL-004"])
+    assert post == ["Note: DB-HL-004 is due to change on 1 Jan 2027 (policy v1.1.0, draft); see the staff circular."]
 
 def test_policy_filter():
     f = policy_filter("lap", D(2027, 1, 2))

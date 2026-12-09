@@ -33,7 +33,7 @@ def test_f11_two_dates_two_versions_of_db_hl_030(client):
     assert dec["params"]["max_deviations_per_loan"] == jan["params"]["max_deviations_per_loan"] == 2
     assert "DB-HL-009" in jan["params"]["prohibited_rule_ids"]            # LTV never deviable
     assert dec["id"] == "DEMO-BANK-HOME-LOAN-POLICY:DB-HL-030@1.0.0" and dec["effective_to"] == "2026-12-31"
-    assert jan["policy_status"] == "draft" and jan["effective_to"] is None
+    assert jan["policy_status"] == "approved" and jan["effective_to"] is None
 
 @pytest.mark.parametrize("day,ver", [("2026-12-01", "1.0.0"), ("2026-12-31", "1.0.0"), ("2027-01-01", "1.1.0")])
 def test_version_switches_on_the_effective_date(client, day, ver):
@@ -63,7 +63,7 @@ def test_before_product_starts(client):
     b = client.get("/v1/rules", params={"product": "lap", "as_on": "2026-12-15"}).json()
     assert b["rules"] == [] and b["in_force"]["in_force"] is None
     assert b["notices"] == ["Demo Bank's Loan Against Property (LAP) policy is not in force on 15 Dec 2026 "
-                            "(v1.0.0, draft, starts 1 Jan 2027)."]
+                            "(v1.0.0, approved, starts 1 Jan 2027)."]
     r = rule(client, "DB-LAP-001", "2026-12-15")
     assert r.status_code == 404 and "not in force on 15 Dec 2026" in r.json()["detail"]
     assert rule(client, "DB-HL-001", "2026-11-30").status_code == 404

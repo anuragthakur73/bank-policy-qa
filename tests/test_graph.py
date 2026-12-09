@@ -123,7 +123,7 @@ def test_linked_rule_gets_its_change_notice_but_is_not_counted_as_cited(fake):
     fake([("70 under DB-HL-004; LTV per DB-HL-009.", ref)])
     text, _, rec = gen._answer_plain(**args)
     assert rec["cited_rules"] == ["DB-HL-009"] and rec["linked_rules"] == ["DB-HL-004"] and rec["linked_rbi"] == []
-    assert any(n.startswith("Note: DB-HL-004 is due to change on 1 Jan 2027") for n in rec["notices"])
+    assert any(n.startswith("Note: DB-HL-004 changes on 1 Jan 2027") for n in rec["notices"])   # v1.1 approved 10 Dec
     assert text.endswith(rec["notices"][-1])
     fake([("70 under DB-HL-004; LTV per DB-HL-009.", [])])     # same answer, no link -> no note for DB-HL-004
     _, _, rec = gen._answer_plain(**args)

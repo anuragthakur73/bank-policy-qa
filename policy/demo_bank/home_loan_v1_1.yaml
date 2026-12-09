@@ -1,4 +1,5 @@
-# Demo Bank (fictional) - Home Loan Policy v1.1.0 (DRAFT)
+# Demo Bank (fictional) - Home Loan Policy v1.1.0 (APPROVED; in force from 1 Jan 2027)
+# Approved by Anurag on 10 Dec 2026 (1B Week 10: officers' re-test - the draft warning undermined trust in the pre-check).
 # SYNTHETIC. Designed from public SBI and ICICI Bank home-loan studies (23 Nov 2026)
 # and RBI Master Directions. Not based on any bank's internal circulars.
 # v1.1 (24 Nov 2026): rules from real loan-officer questions I02, I04-I07 + conflict-check coverage pass.
@@ -7,7 +8,7 @@ bank: Demo Bank (fictional)
 product: home_loan
 policy_version: "1.1.0"
 effective_from: 2027-01-01
-status: draft
+status: approved
 synthetic: true
 rbi_corpus_version:
   CF: "RBI (Commercial Banks - Credit Facilities) Directions, 2025 - updated as on 2026-10-01"

@@ -6,7 +6,7 @@ R = {r["rule_id"]: r for r in VL["rules"]}
 txt = lambda rid: " ".join(R[rid]["rule"].split())
 
 def test_header_and_ids():
-    assert VL["product"] == "vehicle_loan" and VL["synthetic"] is True and VL["status"] == "draft"
+    assert VL["product"] == "vehicle_loan" and VL["synthetic"] is True and VL["status"] == "approved"
     ids = [r["rule_id"] for r in VL["rules"]]
     assert len(ids) == len(set(ids)) and all(re.fullmatch(r"DB-VL-\d{3}", i) for i in ids)
 
