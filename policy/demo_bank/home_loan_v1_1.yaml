@@ -252,7 +252,7 @@ rules:
     design_basis: [synthetic]
     review: ok
     review_note: "v1.1: new - I02 (combined vs separate LTV for composite loans). Reviewed 24 Nov 2026: kept, incl. plot-part cap"
-    conflict_override: {reason: "Votes split complies/unclear across runs; RBI LTV (CF 111) is applied to the total cost and the plot-part cap only adds a limit", approved_by: null, date: 2026-11-24}
+    conflict_override: {reason: "Votes split complies/unclear across runs; RBI LTV (CF 111) is applied to the total cost and the plot-part cap only adds a limit", approved_by: Anurag, date: 2026-12-10}
   - rule_id: DB-HL-012
     section: amount_ltv
     title: Maximum tenure
