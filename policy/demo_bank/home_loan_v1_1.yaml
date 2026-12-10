@@ -313,7 +313,7 @@ rules:
     design_basis: [ICICI-S5, SBI-S18]
     review: ok
     review_note: "Changed after conflict-v1 flag: added immediate notice of EMI/tenure increase and quarterly statement (RBC 349); conflict-v2: added disclosure of option charges (RBC 349(4)); conflict-v3: prepayment at any time, not only at reset (RBC 349(3)(ii)). v1.1 (24 Nov 2026, approved by Anurag): fallback to higher EMI added when the tenure cap binds, after the LAP conflict check flagged the same cap"
-    conflict_override: {reason: "Tenure extension capped by max tenure and age limit is a credit decision; RBC 349 sets no cap beyond 349(5) but does not forbid one; a higher EMI is always available. Check is unstable on this wording (3/3 complies on 24 Nov 2026 22:28, 2/3 looser at 23:52); same cap passes on DB-LAP-011", approved_by: null, date: 2026-11-24}
+    conflict_override: {reason: "Tenure extension capped by max tenure and age limit is a credit decision; RBC 349 sets no cap beyond 349(5) but does not forbid one; a higher EMI is always available. Check is unstable on this wording (3/3 complies on 24 Nov 2026 22:28, 2/3 looser at 23:52); same cap passes on DB-LAP-011", approved_by: Anurag, date: 2026-12-10}
   # ---------------- CHARGES ----------------
   - rule_id: DB-HL-015
     section: charges
