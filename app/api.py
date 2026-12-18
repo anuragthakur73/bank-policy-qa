@@ -20,6 +20,7 @@ from app import policy_versions as pv, rules as rules_mod
 from app.retrieve import CONTRACT_VERSION
 from app.search import search
 from app.pii import mask
+from app import pii_ner
 from app import readiness
 from app import service_auth
 
@@ -33,6 +34,25 @@ app = FastAPI(title="Bank Policy Q&A - retrieval service", version=f"{API_VERSIO
 
 service_auth.check_config()                 # hosted: no start without a service token (18 Dec 2026)
 app.middleware("http")(service_auth.middleware)
+
+def preload_masking(env=os.environ):
+    """Hosted (ONEA_PRELOAD_MASKING=1, set in the Dockerfile): load the masking recognisers and the NER model before the
+    port opens, so no caller's /v1/mask pays for it (18 Dec 2026: on Fly the first mask after a start outlasted 1B's 30 s
+    wait). A failure is logged, not fatal: /v1/mask still fails closed with 503."""
+    if env.get("ONEA_PRELOAD_MASKING") != "1":
+        return None
+    import logging
+    t0 = time.perf_counter()
+    try:
+        mask("Preload: Rahul Sharma, 12 MG Road, Pune; test@example.com")
+    except Exception as e:
+        logging.getLogger("uvicorn.error").error("masking preload failed: %s", type(e).__name__)
+        return None
+    took = time.perf_counter() - t0
+    logging.getLogger("uvicorn.error").warning("masking ready in %.1f s", took)
+    return took
+
+app.router.on_startup.append(preload_masking)
 
 from app.killswitch import kill_switch_on   # moved to its own module in Week 5 S3; still importable from here
 
@@ -226,6 +246,7 @@ def health():
     miss = readiness.missing_settings()                 # 8 Dec (1B S4): names only, never values; no network call
     return {"status": "ok", "api": API_VERSION, "contract": CONTRACT_VERSION, "kill_switch": kill_switch_on(),
             "service_token": "required" if service_auth.on() else "off",
+            "masking_loaded": pii_ner._nlp.cache_info().currsize > 0,
             "answer_ready": not miss, "answer_missing_settings": miss,
             "policies": {p: [{"version": v["version"], "status": v["status"],
                               "effective_from": v["effective_from"], "effective_to": v["effective_to"]}

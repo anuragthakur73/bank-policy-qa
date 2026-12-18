@@ -64,3 +64,28 @@ def test_hosted_1a_does_not_start_without_a_token():
     assert r.returncode != 0 and "refusing to start" in r.stderr
     env[service_auth.TOKEN] = TOKEN
     assert subprocess.run([sys.executable, "-c", "import app.api"], cwd=root, env=env).returncode == 0
+
+# ----------------------------------------------------------------- masking loaded at start (cold-start fix, 18 Dec 2026)
+def test_preload_only_when_asked(monkeypatch):
+    import app.api as api
+    calls = []
+    monkeypatch.setattr(api, "mask", lambda t: calls.append(t) or (t, []))
+    assert api.preload_masking({}) is None and calls == []
+    assert api.preload_masking({"ONEA_PRELOAD_MASKING": "1"}) >= 0 and len(calls) == 1
+
+def test_preload_failure_is_logged_not_fatal(monkeypatch, caplog):
+    import app.api as api
+    def boom(t):
+        raise OSError("model missing")
+    monkeypatch.setattr(api, "mask", boom)
+    assert api.preload_masking({"ONEA_PRELOAD_MASKING": "1"}) is None
+    assert "masking preload failed: OSError" in caplog.text
+
+def test_preload_runs_at_startup_and_health_says_loaded(monkeypatch):
+    import app.api as api
+    monkeypatch.setenv("ONEA_PRELOAD_MASKING", "1")
+    monkeypatch.delenv(service_auth.TOKEN, raising=False)
+    api.pii_ner._nlp.cache_clear()                           # other tests may have loaded it in this process
+    assert TestClient(api.app).get("/v1/health").json()["masking_loaded"] is False     # no startup handlers run
+    with TestClient(api.app) as client:                       # the context manager runs the startup handlers
+        assert client.get("/v1/health").json()["masking_loaded"] is True
