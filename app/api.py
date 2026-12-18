@@ -7,6 +7,8 @@
 #   GET  /v1/rules, GET /v1/rules/{rule_id}   rules in force on a date, with params, from the policy files - never
 #                      search (Week 7 S2, ADR-022). For 1B's code checks.
 #   POST /v1/mask      ADR-015 + ADR-021 masking for a caller's free text (1B masks loan-file notes before any model)
+# Service token (18 Dec 2026, app/service_auth.py): with ONEA_SERVICE_TOKEN set, every route but /v1/health and the
+# OpenAPI pages needs  Authorization: Bearer <token>.  Hosted on Fly.io it is required (Dockerfile) and 1A is private.
 # Kill switch (RBI draft model-risk guidance: ability to stop the model): env KILL_SWITCH=1, or a file named
 # KILL_SWITCH in the working folder - the file works without a restart.
 # Contract rule (as in app/retrieve.py): add fields, never rename or remove them. Breaking change -> /v2.
@@ -19,6 +21,7 @@ from app.retrieve import CONTRACT_VERSION
 from app.search import search
 from app.pii import mask
 from app import readiness
+from app import service_auth
 
 API_VERSION = "v1"
 Product = Literal["home_loan", "lap", "vehicle_loan", "rbi_only"]   # rbi_only: the reply to a clarifying question
@@ -27,6 +30,9 @@ Source = Literal["policy", "rbi"]
 app = FastAPI(title="Bank Policy Q&A - retrieval service", version=f"{API_VERSION} (contract {CONTRACT_VERSION})",
               description="Demo Bank (fictional, synthetic) policy rules and RBI Master Direction clauses, filtered by "
                           "product and by the policy version in force on an as-on date. Not legal advice.")
+
+service_auth.check_config()                 # hosted: no start without a service token (18 Dec 2026)
+app.middleware("http")(service_auth.middleware)
 
 from app.killswitch import kill_switch_on   # moved to its own module in Week 5 S3; still importable from here
 
@@ -219,6 +225,7 @@ def _retrieve(req: Query, top_k=5, k_policy=3, sources=("policy", "rbi")):
 def health():
     miss = readiness.missing_settings()                 # 8 Dec (1B S4): names only, never values; no network call
     return {"status": "ok", "api": API_VERSION, "contract": CONTRACT_VERSION, "kill_switch": kill_switch_on(),
+            "service_token": "required" if service_auth.on() else "off",
             "answer_ready": not miss, "answer_missing_settings": miss,
             "policies": {p: [{"version": v["version"], "status": v["status"],
                               "effective_from": v["effective_from"], "effective_to": v["effective_to"]}
