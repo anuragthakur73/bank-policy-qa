@@ -12,3 +12,5 @@ tests
 .env
 KILL_SWITCH
 *.patch
+Claude outputs
+project-1b-branch-interview-results.xlsx
