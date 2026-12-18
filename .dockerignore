@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+**/__pycache__
+.pytest_cache
+logs
+data/raw
+data/parsed
+notes
+eval/cache
+tests
+.env
+KILL_SWITCH
+*.patch
