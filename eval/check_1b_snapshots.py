@@ -1,4 +1,5 @@
-# run: python -m eval.check_1b_snapshots --precheck ../loan-precheck      (Week 8 S2, ADR-024; CI: 1b-snapshots.yml)
+# run: python -m eval.check_1b_snapshots --precheck ../origination-precheck   (Week 8 S2, ADR-024; CI: 1b-snapshots.yml)
+# (the repo was loan-precheck until 20 Dec 2026; without --precheck, either folder name next to this one is found)
 # Does Project 1B (loan-precheck) still check loan files against the rules THIS repo serves?
 # 1B checks files offline against saved copies of GET /v1/rules (loan-precheck/rules_snapshot/). If a policy file
 # here changes and 1B's copies are not refreshed, 1B gives wrong results (e.g. F12 shown as a deviation instead of
@@ -23,7 +24,7 @@ def load_1b_check(precheck: pathlib.Path):
     """1B's scripts/snapshot_rules.py (stdlib only), loaded by path: one definition of drift for both repos."""
     p = precheck / "scripts" / "snapshot_rules.py"
     if not p.is_file():
-        raise FileNotFoundError(f"{p} not found: is --precheck a loan-precheck checkout?")
+        raise FileNotFoundError(f"{p} not found: is --precheck an origination-precheck (loan-precheck) checkout?")
     spec = importlib.util.spec_from_file_location("precheck_snapshot_rules", p)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -33,7 +34,8 @@ def load_1b_check(precheck: pathlib.Path):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--precheck", default="../loan-precheck", help="path to a loan-precheck checkout")
+    default = next((d for d in ("../origination-precheck", "../loan-precheck") if pathlib.Path(d).is_dir()), "../origination-precheck")
+    ap.add_argument("--precheck", default=default, help="path to an origination-precheck (formerly loan-precheck) checkout")
     a = ap.parse_args(argv)
     root = pathlib.Path(a.precheck).resolve()
     try:

@@ -153,7 +153,7 @@ Use it:
 streamlit run ui/streamlit_app.py           # the staff screen
 uvicorn app.api:app --port 8000             # the /v1 API; OpenAPI docs at http://127.0.0.1:8000/docs
 python -m pytest -q                         # offline tests, no API keys needed (CI adds --disable-socket)
-python -m eval.check_1b_snapshots            # 1B's saved rules (../loan-precheck) == this repo's /v1/rules? (CI: 1B snapshots)
+python -m eval.check_1b_snapshots --precheck ../origination-precheck   # 1B's saved rules == this repo's /v1/rules? (CI: 1B snapshots)
 python -m eval.run_eval                     # golden set, product given (about 8 min, about $0.09)
 $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_CONTEXT
 ```

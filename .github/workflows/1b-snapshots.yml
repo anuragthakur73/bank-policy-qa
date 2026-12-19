@@ -26,10 +26,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check out loan-precheck (public, read only)
+      - name: Check out origination-precheck, formerly loan-precheck (public, read only)
         uses: actions/checkout@v7
         with:
-          repository: anuragthakur73/loan-precheck
+          repository: anuragthakur73/origination-precheck
           ref: main
           path: _1b
           persist-credentials: false

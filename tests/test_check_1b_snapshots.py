@@ -49,12 +49,12 @@ def test_not_a_1b_checkout_exits_2(tmp_path, capsys):
     assert "no check()" in capsys.readouterr().out
 
 def _real_1b():
-    for c in (os.environ.get("PRECHECK_REPO"), ROOT.parent / "loan-precheck"):
+    for c in (os.environ.get("PRECHECK_REPO"), ROOT.parent / "origination-precheck", ROOT.parent / "loan-precheck"):
         if c and (pathlib.Path(c) / "scripts" / "snapshot_rules.py").is_file():
             return pathlib.Path(c)
     return None
 
-@pytest.mark.skipif(_real_1b() is None, reason="no loan-precheck checkout next to this repo (PRECHECK_REPO)")
+@pytest.mark.skipif(_real_1b() is None, reason="no origination-precheck (or loan-precheck) checkout next to this repo (PRECHECK_REPO)")
 def test_real_1b_snapshots_match_this_repo():
     mod = C.load_1b_check(_real_1b())
     if not hasattr(mod, "check"):
