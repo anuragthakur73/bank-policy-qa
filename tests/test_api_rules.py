@@ -33,7 +33,7 @@ def test_f11_two_dates_two_versions_of_db_hl_030(client):
     assert dec["params"]["max_deviations_per_loan"] == jan["params"]["max_deviations_per_loan"] == 2
     assert "DB-HL-009" in jan["params"]["prohibited_rule_ids"]            # LTV never deviable
     assert dec["id"] == "DEMO-BANK-HOME-LOAN-POLICY:DB-HL-030@1.0.0" and dec["effective_to"] == "2026-12-31"
-    assert jan["policy_status"] == "approved" and jan["effective_to"] is None
+    assert jan["policy_status"] == "approved" and jan["effective_to"] == "2027-03-31"      # v1.2 from 1 Apr 2027
 
 @pytest.mark.parametrize("day,ver", [("2026-12-01", "1.0.0"), ("2026-12-31", "1.0.0"), ("2027-01-01", "1.1.0")])
 def test_version_switches_on_the_effective_date(client, day, ver):
@@ -74,7 +74,7 @@ def test_rule_missing_from_the_version_in_force(client):
                       - set(r["rule_id"] for r in rules.in_force("home_loan", __import__("datetime").date(2026, 12, 15))[1]))
     assert only_new                                                       # v1.1 added rules
     r = rule(client, only_new[0], "2026-12-15")
-    assert r.status_code == 404 and r.json()["detail"].endswith("(it is in v1.1.0)")
+    assert r.status_code == 404 and r.json()["detail"].endswith("(it is in v1.1.0, v1.2.0)")
     assert rule(client, "DB-HL-999", "2027-01-15").status_code == 404
 
 @pytest.mark.parametrize("path,params", [

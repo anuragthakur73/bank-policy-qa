@@ -7,13 +7,15 @@ D = dt.date
 
 def test_registry_dates():
     hl = pv.registry()["home_loan"]
-    assert [v["version"] for v in hl] == ["1.0.0", "1.1.0"]
-    assert hl[0]["effective_to"] == D(2026, 12, 31) and hl[1]["effective_to"] is None
+    assert [v["version"] for v in hl] == ["1.0.0", "1.1.0", "1.2.0"]
+    assert hl[0]["effective_to"] == D(2026, 12, 31) and hl[1]["effective_to"] == D(2027, 3, 31)
+    assert hl[2]["effective_from"] == D(2027, 4, 1) and hl[2]["effective_to"] is None
     assert pv.registry()["lap"][0]["effective_from"] == D(2027, 1, 1)
 
 @pytest.mark.parametrize("product,day,exp", [
     ("home_loan", D(2026, 11, 30), None), ("home_loan", D(2026, 12, 1), "1.0.0"),
     ("home_loan", D(2026, 12, 31), "1.0.0"), ("home_loan", D(2027, 1, 1), "1.1.0"),
+    ("home_loan", D(2027, 3, 31), "1.1.0"), ("home_loan", D(2027, 4, 1), "1.2.0"),
     ("lap", D(2026, 12, 31), None), ("lap", D(2027, 1, 1), "1.0.0")])
 def test_in_force_boundaries(product, day, exp):
     v = pv.in_force(product, day)

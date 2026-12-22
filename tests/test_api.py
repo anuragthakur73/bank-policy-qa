@@ -42,7 +42,7 @@ def client(monkeypatch):
 def test_health_and_openapi(client):
     h = client.get("/v1/health").json()
     assert h["api"] == "v1" and h["contract"] == api.CONTRACT_VERSION and h["kill_switch"] is False
-    assert [v["version"] for v in h["policies"]["home_loan"]] == ["1.0.0", "1.1.0"]
+    assert [v["version"] for v in h["policies"]["home_loan"]] == ["1.0.0", "1.1.0", "1.2.0"]
     assert {"/v1/retrieve", "/v1/answer", "/v1/health"} <= set(client.get("/openapi.json").json()["paths"])
 
 def test_retrieve_contract(client):
