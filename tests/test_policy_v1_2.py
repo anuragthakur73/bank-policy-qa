@@ -43,7 +43,11 @@ def test_anurags_decisions():
     assert R["DB-HL-038"]["params"]["lookback_months"] == 36
     assert R["DB-HL-039"]["params"]["bank_statement_only_emis_counted"] is False and "is not counted" in t("DB-HL-039")
     assert R["DB-HL-040"]["params"]["tolerance_inr"] == 0 and "no exceptions" in t("DB-HL-040")
-    assert R["DB-HL-041"]["params"]["itr_years"] == 2 and "average" in t("DB-HL-041")
+    # Anurag 25 Dec 2026: latest return; the 3-year average when income varies by more than 30% year on year
+    assert R["DB-HL-041"]["params"] == {"itr_years": 2, "basis": "latest_year", "yoy_variation_pct": 30,
+                                        "variation_basis": "average_total_income", "variation_itr_years": 3, "months": 12,
+                                        "one_year_deviation_basis": "single_year"}
+    assert "latest income tax return" in t("DB-HL-041") and "more than 30% above or below" in t("DB-HL-041")
     for rid in ("DB-HL-035", "DB-HL-037", "DB-HL-038"):
         assert R[rid]["params"]["deviable"] is False and "No deviation is permitted" in t(rid), rid
 

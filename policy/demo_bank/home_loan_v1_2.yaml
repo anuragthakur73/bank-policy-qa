@@ -769,13 +769,16 @@ rules:
     section: appraisal
     title: Net monthly income of a self-employed applicant
     rule: >-
-      For a self-employed applicant, net monthly income is the average of the total income
-      in the last 2 income tax returns, divided by 12. When the deviation for 1 year's
-      return instead of 2 (DB-HL-030) is approved, that one year's total income divided by
-      12 is used.
-    params: {itr_years: 2, basis: average_total_income, months: 12, one_year_deviation_basis: single_year}
+      For a self-employed applicant, net monthly income is the total income in the latest
+      income tax return, divided by 12. When that income is more than 30% above or below the
+      previous year's, the average of the total income in the last 3 income tax returns,
+      divided by 12, is used instead; without a third return the case is referred. When the
+      deviation for 1 year's return instead of 2 (DB-HL-030) is approved, that one year's
+      total income divided by 12 is used.
+    params: {itr_years: 2, basis: latest_year, yoy_variation_pct: 30, variation_basis: average_total_income,
+             variation_itr_years: 3, months: 12, one_year_deviation_basis: single_year}
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [synthetic]
     review: ok
-    review_note: "v1.2: Anurag 22 Dec 2026: 2-year average. The 1-year case follows from DB-HL-030 (Claude's draft in the reviewed doc)"
+    review_note: "v1.2: Anurag 25 Dec 2026: latest return, or the 3-year average when income varies by more than 30% year on year, no cap (was: 22 Dec 2026, 2-year average). Either direction and the referral without a third return are Claude's reading. The 1-year case follows from DB-HL-030 (Claude's draft in the reviewed doc)"
