@@ -186,6 +186,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 | [022](docs/adr/022-v1-rules-and-mask.md) | `/v1` for 1B: rules by ID and date from the policy files (never search), params on chunks, `/v1/mask` | accepted |
 | [023](docs/adr/023-ci-offline-tests.md) | CI on every push: complete lock file, Python 3.12, tests blocked from the network | accepted |
 | [024](docs/adr/024-1b-snapshot-drift-ci.md) | CI job: fail when Project 1B's saved rules no longer match this repo's `/v1/rules` | accepted |
+| [025](docs/adr/025-business-loan-draft.md) | Draft business-loan rules: served by `/v1/rules`, kept out of answers and the index | proposed |
 
 ## What went wrong, and what it taught
 

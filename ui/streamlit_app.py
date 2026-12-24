@@ -26,7 +26,7 @@ def save_feedback(request_id: str, rating: str, comment: str = ""):
 
 st.set_page_config(page_title="Bank Policy Q&A", page_icon="📘")
 st.title("Bank Policy Q&A — preview")
-starts = ", ".join(f'{p.replace("_", " ")} from {pv.fmt(vs[0]["effective_from"])}' for p, vs in pv.registry().items())
+starts = ", ".join(f'{p.replace("_", " ")} from {pv.fmt(vs[0]["effective_from"])}' for p, vs in pv.registry().items() if p in PRODUCTS.values())
 st.caption(f"Answers from **Demo Bank** policy (a fictional bank; synthetic rules; {starts}) and RBI (Commercial "
            "Banks) Credit Facilities and Responsible Business Conduct Directions, 2025, updated as on 1 Oct 2026. "
            "Check the cited rule and clause before acting. Not legal advice. Do not enter customer details: "

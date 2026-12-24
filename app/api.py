@@ -320,7 +320,7 @@ def answer_endpoint(req: Query):
                           latency_ms=rec["latency_ms"])
 
 # ---------- ADR-022 (Week 7 S2): rules by date, masking - for Project 1B
-ProductParam = Literal["home_loan", "lap", "vehicle_loan"]
+ProductParam = Literal["home_loan", "lap", "vehicle_loan", "business_loan"]   # business_loan: a draft (ADR-025)
 
 def _not_in_force(product: str, as_on: datetime.date) -> str:
     nxt = pv.next_version(product, as_on)
@@ -344,7 +344,7 @@ def rules_endpoint(product: ProductParam,
 
 @app.get("/v1/rules/{rule_id}", response_model=RuleResponse, summary="One rule, version chosen by date",
          responses={404: {"description": "Unknown rule ID, no version in force, or rule not in that version"}})
-def rule_endpoint(rule_id: str = Path(pattern=r"^DB-(HL|LAP|VL)-\d{3}$", examples=["DB-HL-030"]),
+def rule_endpoint(rule_id: str = Path(pattern=r"^DB-(HL|LAP|VL|BL)-\d{3}$", examples=["DB-HL-030"]),
                   as_on: datetime.date | None = Q(None, description="Date the rule must hold on. Default: today")):
     """One rule as in force on the date: the version is chosen by date, never by search."""
     as_on = as_on or datetime.date.today()
