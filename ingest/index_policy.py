@@ -1,4 +1,4 @@
-# run: python -m ingest.index_policy          (indexes EVERY version in policy/demo_bank; ADR-010)
+# run: python -m ingest.index_policy          (every version of the products questions are answered on; ADR-010, ADR-025)
 #      python -m ingest.index_policy FILE...  (only these files; end dates still come from all versions on disk)
 # Embeds every Demo Bank policy rule into Qdrant collection "policy_v1" (ADR-005).
 # Pass ALL policy files in one run: the collection is recreated each time.
@@ -14,6 +14,7 @@ from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
 from qdrant_client.http import models as qm
 from app import policy_versions as pv
+from app.product import PRODUCTS
 
 COLLECTION = "policy_v1"
 RBI_COLLECTION = "clauses_v1"
@@ -23,7 +24,7 @@ def jsonable(x):
     return json.loads(json.dumps(x, default=str))
 
 docs, ids, pending = [], [], []
-paths = sys.argv[1:] or [v["path"] for vs in pv.registry().values() for v in vs]
+paths = sys.argv[1:] or [v["path"] for p, vs in pv.registry().items() if p in PRODUCTS for v in vs]
 for path in paths:
     pol = yaml.safe_load(open(path, encoding="utf-8"))
     assert pol.get("synthetic") is True, f"{path}: only synthetic Demo Bank policies may be indexed"

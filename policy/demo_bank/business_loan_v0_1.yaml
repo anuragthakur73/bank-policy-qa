@@ -1,0 +1,263 @@
+# Demo Bank (fictional) - Business Loan Policy v0.1.0 (DRAFT; never in force)
+# SYNTHETIC. Limits are Claude's starting values from published bank policies (design_basis), NOT confirmed by Anurag.
+# 25 Dec 2026: Anurag asked to go ahead with the plan; the limits stay needs_review until each one is confirmed.
+# To change a limit: edit it in both `rule` and `params` below (tests/test_policy_business.py checks they agree).
+# Served by /v1/rules only. Not a Q&A product (app/product.py PRODUCTS) and not indexed while it is a draft (ADR-025).
+bank: Demo Bank (fictional)
+product: business_loan
+policy_version: "0.1.0"
+effective_from: 2027-04-01        # a placeholder: the draft must not be used for a decision, whatever the date
+status: draft
+synthetic: true
+rbi_corpus_version:
+  MSME: "RBI Master Direction - Lending to MSME Sector, as amended 9 Feb 2026 (RBI/2025-26/206)"
+design_basis:
+  - {id: RULEBOOK, title: "Sample credit rulebook v0.1, 25 Dec 2026", url: "https://claude.ai/artifact/8XRr97H8isPZVRQSkVHSVJ"}
+  - {id: IOB-MSME, title: "Indian Overseas Bank MSME policy 2025-26, sections 4.3, 4.6, 4.12", url: "https://www.iob.bank.in/documents/d/guest/msme-policy-circular-2025-26"}
+  - {id: INDIAN-MSME, title: "Indian Bank MSME policy 2025-26, pages 140-141", url: "https://indianbank.bank.in/documents/d/guest/2025-26_msme-policy-with-turnaround-time"}
+  - {id: RBI-2020, title: "RBI financial parameters for COVID-related restructuring, 2020 (not for new lending)", url: "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11961&Mode=0"}
+  - {id: SIDBI-DSCR, title: "SIDBI guide to DSCR (indicative)", url: "https://www.sidbi.in/blog/dscr-cma-report-msme-loan"}
+  - {id: RBI-MSME-FAQ, title: "RBI MSME FAQ, updated 29 Jul 2025", url: "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=84"}
+  - {id: RBI-MSME-2026, title: "RBI MSME (Amendment) Directions, 2026, 9 Feb 2026", url: "https://www.rbi.org.in/Scripts/FS_Notification.aspx?Id=13290"}
+
+rules:
+
+  - rule_id: DB-BL-001
+    section: eligibility
+    title: Borrowers and loans covered
+    rule: >-
+      This policy covers term loans and working capital limits to Indian non-financial businesses:
+      sole proprietors, partnership firms, LLPs and companies. Banks, NBFCs and other financial
+      businesses are not covered. No maximum loan amount has been set.
+    params: {borrowers: [sole_proprietor, partnership_firm, llp, company], loan_types: [term_loan, working_capital], financial_businesses: false, max_amount_inr: null}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. Loan types and the maximum amount are open questions. Sole proprietors are built first"
+
+  - rule_id: DB-BL-002
+    section: process
+    title: Documents needed
+    rule: >-
+      The income tax return, balance sheet, profit and loss account and computation of income are
+      needed for each of the last 2 years, with the units of every statement (rupees, thousands or
+      lakh) confirmed. If any of these is missing or unreadable, the case is referred for missing
+      evidence. A borrower on presumptive taxation (ITR-4) without a full balance sheet and profit
+      and loss account is referred for missing evidence; figures are never estimated.
+    params: {documents: [itr, balance_sheet, profit_and_loss, computation], years: 2, units_confirmed: true, on_fail: refer, cause: missing_evidence}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. Checks D1 and D8 of the sample rulebook"
+
+  - rule_id: DB-BL-003
+    section: process
+    title: Checks that the documents agree
+    rule: >-
+      The case is referred when the documents do not agree: the officer does not confirm that
+      every document is of the same borrower; the financial year and assessment year do not match;
+      total assets differ from total liabilities plus capital by more than rounding; the net
+      profit in the accounts and the starting profit in the computation differ by more than 1%;
+      turnover in the return and the accounts differs by more than 1%; or a difference between
+      book and tax depreciation is not explained in the computation.
+    params: {same_borrower_confirmed: true, years_match: true, balance_sheet_balances: true, net_profit_tolerance_pct: 1, turnover_tolerance_pct: 1, depreciation_difference_explained: true, on_fail: refer, cause: documents_disagree}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. Checks D2 to D7. Only yes or no is stored for the same borrower, never the name or PAN"
+
+  - rule_id: DB-BL-004
+    section: eligibility
+    title: Hard stops
+    rule: >-
+      A business loan is declined when tangible net worth is zero or negative; when there was a
+      net loss in both of the last 2 years; when the borrower or a guarantor is currently a
+      non-performing asset (NPA) or on a wilful defaulter list; or when a person has confirmed
+      that a document is forged or belongs to someone else. The NPA and defaulter checks need a
+      credit bureau report and a list search; until an officer records both, the case is referred
+      for missing evidence.
+    params: {min_tangible_net_worth_exclusive_inr: 0, net_loss_years: 2, npa: decline, wilful_defaulter: decline, confirmed_forged: decline, on_fail: decline, not_recorded: refer}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. H1 to H4 of the sample rulebook. No bureau score limit is set"
+
+  - rule_id: DB-BL-005
+    section: financials
+    title: Current ratio
+    rule: >-
+      The current ratio is current assets divided by current liabilities; current liabilities
+      include cash credit and term loan instalments due within 12 months. A ratio of 1.25 or more
+      meets policy; from 1.00 to below 1.25 the case is referred; below 1.00 it is declined.
+    params: {ratio: current_ratio, op: '>=', meets: 1.25, refer: 1.00, on_fail: decline}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, INDIAN-MSME, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. R1. IOB accepts 1.25 for small units; Indian Bank uses 1.00 to 1.10"
+
+  - rule_id: DB-BL-006
+    section: financials
+    title: Debt service coverage ratio (DSCR)
+    rule: >-
+      DSCR, counting the new loan, is net profit plus depreciation plus term loan interest,
+      divided by one year's principal and interest on all term loans including the new one. For a
+      sole proprietor or partnership firm, drawings are first deducted from net profit. It does
+      not apply when there is no term loan, old or new. If the repayment schedule is missing, the
+      case is referred for missing evidence. A DSCR of 1.50 or more meets policy; from 1.20 to
+      below 1.50 the case is referred; below 1.20 it is declined.
+    params: {ratio: dscr, op: '>=', meets: 1.50, refer: 1.20, on_fail: decline, deduct_drawings_for: [sole_proprietor, partnership_firm]}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, SIDBI-DSCR, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. R2. IOB accepts a 1.5 average with a 1.2 minimum. A proprietor's profit is before personal income tax, so that tax counts only if the drawings include it"
+
+  - rule_id: DB-BL-007
+    section: financials
+    title: Interest coverage
+    rule: >-
+      Interest coverage is EBITDA minus depreciation, divided by total interest including the
+      first year's interest on the new loan. EBITDA is profit before tax plus interest and
+      depreciation, without one-off income. It does not apply when there is no interest. Coverage
+      of 1.70 or more meets policy; from 1.25 to below 1.70 the case is referred; below 1.25 it is
+      declined.
+    params: {ratio: interest_coverage, op: '>=', meets: 1.70, refer: 1.25, on_fail: decline}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RBI-2020, INDIAN-MSME, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. R3. RBI's 2020 restructuring framework used 1.70 for wholesale trade; Indian Bank uses 1.10 to 1.50"
+
+  - rule_id: DB-BL-008
+    section: financials
+    title: Total outside liabilities to tangible net worth
+    rule: >-
+      This ratio is all liabilities except net worth, plus the new loan, divided by tangible net
+      worth. Tangible net worth is capital and reserves minus intangible assets and accumulated
+      losses; loans from promoters count as debt unless formally subordinated. A ratio up to 3.00
+      meets policy; above 3.00 and up to 4.00 the case is referred; above 4.00 it is declined.
+    params: {ratio: tol_tnw, op: '<=', meets: 3.00, refer: 4.00, on_fail: decline}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, INDIAN-MSME, SIDBI-DSCR, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. R4. IOB's maximum is 4; Indian Bank allows 5 to 6"
+
+  - rule_id: DB-BL-009
+    section: financials
+    title: Term debt to tangible net worth
+    rule: >-
+      This ratio is all long-term loans, including the part due within 12 months and the new term
+      loan but not cash credit, divided by tangible net worth. A ratio up to 2.00 meets policy;
+      above 2.00 and up to 4.00 the case is referred; above 4.00 it is declined.
+    params: {ratio: term_debt_tnw, op: '<=', meets: 2.00, refer: 4.00, on_fail: decline}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, INDIAN-MSME, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. R5. IOB's maximum is 2; Indian Bank allows 4 to 5"
+
+  - rule_id: DB-BL-010
+    section: financials
+    title: Total debt to EBITDA
+    rule: >-
+      This ratio is term debt, cash credit and other borrowings, plus the new loan, divided by
+      EBITDA. A ratio up to 4.00 meets policy; above 4.00, or when EBITDA is zero or negative, the
+      case is referred. This ratio never declines a case by itself.
+    params: {ratio: debt_ebitda, op: '<=', meets: 4.00, refer: null, on_fail: refer}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. R6. Claude's proposal, no published basis"
+
+  - rule_id: DB-BL-011
+    section: financials
+    title: Debtor days
+    rule: >-
+      Debtor days are gross trade debtors divided by sales, times 365. Up to 90 days meets policy;
+      above 90 days the case is referred. Debtor days never decline a case by themselves.
+    params: {ratio: debtor_days, op: '<=', meets: 90, refer: null, on_fail: refer}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. R7. IOB's normal limit for book debts is 120 days; 90 is Claude's proposal"
+
+  - rule_id: DB-BL-012
+    section: financials
+    title: Change in sales
+    rule: >-
+      The change in sales is this year's sales against last year's, as a percentage. No fall meets
+      policy; any fall refers the case, and a fall of more than 10% is flagged to the officer. A
+      fall in sales never declines a case by itself.
+    params: {ratio: sales_change_pct, op: '>=', meets: 0, refer: null, on_fail: refer, flag_below: -10}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. R8. Claude's proposal, no published basis"
+
+  - rule_id: DB-BL-013
+    section: amount_ltv
+    title: Suggested working capital limit
+    rule: >-
+      The suggested working capital limit is the lower of two figures. The turnover method gives
+      20% of accepted annual turnover and is used for limits up to Rs 5 crore. Drawing power is
+      80% of paid stock (stock minus trade creditors, never below zero) plus 75% of debtors not
+      older than 90 days. It is a suggestion for the officer and does not change the outcome.
+    params: {turnover_pct: 20, turnover_method_max_limit_inr: 50000000, paid_stock_margin_pct: 20, debtors_margin_pct: 25, max_debtor_age_days: 90, changes_outcome: false}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RBI-MSME-FAQ, IOB-MSME, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. To decide: RBI's FAQ gives 20% of turnover as a MINIMUM for small units, so a lower drawing-power figure needs an officer's look before it is used as the limit"
+
+  - rule_id: DB-BL-014
+    section: process
+    title: No collateral on small loans to micro and small enterprises
+    rule: >-
+      Collateral is not taken on a loan of up to Rs 20 lakh to a micro or small enterprise that is
+      sanctioned or renewed on or after 1 April 2026, and such a loan is never declined or
+      referred for lack of collateral. For larger loans an officer reviews security separately.
+    params: {collateral_free_up_to_inr: 2000000, enterprise_sizes: [micro, small], sanctioned_or_renewed_from: 2026-04-01}
+    rbi_ref: {direction: MSME, para: "4.1", note: "Substituted by the Amendment Directions, 2026: no collateral on loans up to Rs 20 lakh to MSE units"}
+    bank_discretion: false
+    vs_rbi: equal
+    design_basis: [RBI-MSME-2026]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. The Rs 20 lakh figure is RBI's"
+
+  - rule_id: DB-BL-015
+    section: governance
+    title: Recommended outcome and who decides
+    rule: >-
+      The recommendation is the first that applies: decline, when a hard stop is confirmed or a
+      ratio is in its decline band; refer for missing evidence, when a needed document or figure
+      is missing; refer, when a ratio is in its refer band or the documents disagree; otherwise
+      sanction. A credit officer makes every decision and can override a recommendation only with
+      a written reason.
+    params: {order: [decline, refer_missing_evidence, refer, sanction], decided_by: credit_officer, override_needs_reason: true, deviations_allowed: false}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. To decide: whether one ratio in the decline band should decline or only refer. Outcome names follow the home-loan copilot"
+
+  - rule_id: DB-BL-016
+    section: governance
+    title: Personal attributes never used
+    rule: >-
+      Religion, caste, gender and similar personal attributes are never used as a rule, a ratio or
+      an input to a model.
+    params: {never_used: [religion, caste, gender, marital_status]}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. From the sample rulebook"

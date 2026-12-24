@@ -3,9 +3,10 @@
 # Unclear -> search every product, each with its own quota; the answer labels each part by product.
 import re
 
-PRODUCTS = ("home_loan", "lap", "vehicle_loan")
-NAMES = {"home_loan": "Home Loan", "lap": "Loan Against Property (LAP)", "vehicle_loan": "Car Loan"}
-PREFIX = {"DB-HL": "home_loan", "DB-LAP": "lap", "DB-VL": "vehicle_loan"}      # rule ID prefix -> product
+PRODUCTS = ("home_loan", "lap", "vehicle_loan")          # the products questions are answered on
+NAMES = {"home_loan": "Home Loan", "lap": "Loan Against Property (LAP)", "vehicle_loan": "Car Loan",
+         "business_loan": "Business Loan"}                  # draft: /v1/rules only, no answers from it (ADR-025)
+PREFIX = {"DB-HL": "home_loan", "DB-LAP": "lap", "DB-VL": "vehicle_loan", "DB-BL": "business_loan"}      # rule ID prefix -> product
 
 _PATTERNS = {
     "lap": [r"\blap\b", r"\bloans? against (?:an? |the |his |her |their |my )?[\w-]*\s?"
