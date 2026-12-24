@@ -678,15 +678,19 @@ rules:
     rule: >-
       The panel advocate's legal scrutiny report must cover at least 15 years of the
       property's title and must state that the title is clear, marketable and free from
-      encumbrance. Any other conclusion, or a conclusion with conditions that are not met,
-      means the loan is declined. Documents the report lists for deposit, and any other
-      conditions it sets, become pre-disbursement conditions. No deviation is permitted.
-    params: {required_opinion: clear_marketable_free_from_encumbrance, min_title_search_years: 15, deviable: false}
+      encumbrance. A report that states the title is clear and marketable subject to
+      conditions to be met before disbursement (for example, release of the seller's
+      existing mortgage, or mutation in the seller's name) is also accepted: each such
+      condition becomes a pre-disbursement condition, and nothing is disbursed until it is
+      met. Any other conclusion means the loan is declined. Documents the report lists for
+      deposit, and any other conditions it sets, are also pre-disbursement conditions. No
+      deviation is permitted.
+    params: {required_opinion: clear_marketable_free_from_encumbrance, conditional_opinion: clear_and_marketable_subject_to_conditions, conditions_before_disbursement: true, min_title_search_years: 15, deviable: false}
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [synthetic]
     review: ok
-    review_note: "v1.2: Anurag 22 Dec 2026 (Project 2C draft review): opinion wording, 15 years of title search, no deviation"
+    review_note: "v1.2: Anurag 22 Dec 2026 (Project 2C draft review): opinion wording, 15 years of title search, no deviation. Anurag 24 Dec 2026 (banker-labelled set, BS06 and BS16): a clear and marketable title subject to conditions met before disbursement is accepted"
 
   - rule_id: DB-HL-036
     section: appraisal

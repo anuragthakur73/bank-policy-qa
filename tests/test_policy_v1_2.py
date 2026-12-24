@@ -33,6 +33,10 @@ def test_anurags_decisions():
     t = lambda rid: " ".join(R[rid]["rule"].split())
     assert "clear, marketable and free from encumbrance" in t("DB-HL-035")
     assert R["DB-HL-035"]["params"]["min_title_search_years"] == 15
+    # Anurag 24 Dec 2026: "clear and marketable, subject to" conditions met before disbursement is accepted
+    assert R["DB-HL-035"]["params"]["conditional_opinion"] == "clear_and_marketable_subject_to_conditions"
+    assert R["DB-HL-035"]["params"]["conditions_before_disbursement"] is True
+    assert "before disbursement" in t("DB-HL-035")
     assert R["DB-HL-036"]["params"] == {"max_age_months": 6, "deviation_max_age_months": 12}
     assert R["DB-HL-037"]["params"]["max_dpd"] == 29 and R["DB-HL-037"]["params"]["lookback_months"] == 12
     assert "30 or more days" in t("DB-HL-037")
