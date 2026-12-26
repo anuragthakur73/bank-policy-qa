@@ -1,5 +1,5 @@
 # Offline checks on the DRAFT business-loan policy v0.1 (ADR-025): format, text and params agree, and the draft cannot
-# reach an answer. The limits themselves are not confirmed by Anurag, so nothing here says they are right.
+# reach an answer. Anurag agreed some rules on 26 Dec 2026 (AGREED); the others are not confirmed.
 import datetime, pathlib, re
 import yaml
 from fastapi.testclient import TestClient
@@ -11,21 +11,32 @@ BL = yaml.safe_load(pathlib.Path("policy/demo_bank/business_loan_v0_1.yaml").rea
 R = {r["rule_id"]: r for r in BL["rules"]}
 txt = lambda rid: " ".join(R[rid]["rule"].split())
 RATIOS = [f"DB-BL-{n:03d}" for n in range(5, 13)]
+AGREED = {"DB-BL-001", *RATIOS, "DB-BL-015", "DB-BL-017"}
 
 def test_header_and_ids():
     assert BL["product"] == "business_loan" and BL["status"] == "draft" and BL["synthetic"] is True
-    assert list(R) == [f"DB-BL-{n:03d}" for n in range(1, 17)]
+    assert list(R) == [f"DB-BL-{n:03d}" for n in range(1, 18)]
 
 def test_no_limit_claims_a_review_it_has_not_had():
     if BL["status"] == "draft":
-        assert all(r["review"] == "needs_review" and "not confirmed by Anurag" in r["review_note"] for r in R.values())
+        for k, r in R.items():
+            want = ("ok", "Confirmed by Anurag, 26 Dec 2026") if k in AGREED else ("needs_review", "not confirmed by Anurag")
+            assert r["review"] == want[0] and want[1] in r["review_note"], k
+
+def test_the_limits_agreed_on_26_december():
+    got = {k: (R[k]["params"]["meets"], R[k]["params"]["refer"], R[k]["params"]["on_fail"]) for k in (*RATIOS, "DB-BL-017")}
+    assert list(got.values()) == [(1.25, 1.0, "decline"), (1.5, 1.2, "decline"), (1.7, 1.25, "decline"), (3.0, 4.0, "decline"), (2.0, 3.0, "decline"),
+                                  (4.0, None, "refer"), (90, None, "refer"), (-5, None, "refer"), (700, 680, "decline")]
+    p = R["DB-BL-001"]["params"]
+    assert (p["borrowers"], p["loan_types"], p["max_amount_inr"]) == (["sole_proprietor"], ["term_loan", "cash_credit"], 5 * 10**7)
+    assert "Rs 5 crore in total" in txt("DB-BL-001") and all(x in txt("DB-BL-017") for x in ("700 or more", "680 to 699", "below 680"))
 
 def test_ratio_text_states_the_limits_in_params():
     for rid in RATIOS:
         p, t = R[rid]["params"], txt(rid)
         for v in (p["meets"], p["refer"]):
-            if v:                                            # 0 (sales change) is written "No fall"
-                assert re.search(rf"(?<![\d.]){v:.2f}(?!\d)" if isinstance(v, float) else rf"\b{v}\b", t), (rid, v)
+            if v is not None:                                # a fall of 5% is written without its sign
+                assert re.search(rf"(?<![\d.]){v:.2f}(?!\d)" if isinstance(v, float) else rf"\b{abs(v)}\b", t), (rid, v)
         assert (p["refer"] is None) == (p["on_fail"] == "refer") == ("never decline" in t), rid
         if p["refer"] is not None:                           # the refer band sits on the failing side of `meets`
             assert p["refer"] < p["meets"] if p["op"] == ">=" else p["refer"] > p["meets"], rid
@@ -45,9 +56,9 @@ def test_served_by_v1_rules_and_marked_draft(monkeypatch):
     monkeypatch.setattr(api, "_audit", lambda rec: None)
     c = TestClient(api.app)
     b = c.get("/v1/rules", params={"product": "business_loan", "as_on": "2027-04-01"}).json()
-    assert len(b["rules"]) == 16 and {r["policy_status"] for r in b["rules"]} == {"draft"}
+    assert len(b["rules"]) == 17 and {r["policy_status"] for r in b["rules"]} == {"draft"}
     one = c.get("/v1/rules/DB-BL-006", params={"as_on": "2027-04-01"}).json()["rule"]
-    assert one["params"]["meets"] == 1.5 and one["review"] == "needs_review"
+    assert one["params"]["meets"] == 1.5 and one["review"] == "ok" and one["policy_status"] == "draft"
     b = c.get("/v1/rules", params={"product": "business_loan", "as_on": "2026-12-25"}).json()
     assert b["rules"] == [] and "draft" in b["notices"][0]
 

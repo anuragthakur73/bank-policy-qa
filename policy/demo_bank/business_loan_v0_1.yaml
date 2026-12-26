@@ -1,6 +1,7 @@
 # Demo Bank (fictional) - Business Loan Policy v0.1.0 (DRAFT; never in force)
-# SYNTHETIC. Limits are Claude's starting values from published bank policies (design_basis), NOT confirmed by Anurag.
-# 25 Dec 2026: Anurag asked to go ahead with the plan; the limits stay needs_review until each one is confirmed.
+# SYNTHETIC. Starting values by Claude from published bank policies (design_basis).
+# 26 Dec 2026: Anurag agreed the ratio limits (DB-BL-005 to 012), the scope (001), the outcome order (015) and the owner's credit score (017).
+# Those rules are `review: ok`; the rest stay needs_review, and the policy stays a draft until Anurag approves it as a whole.
 # To change a limit: edit it in both `rule` and `params` below (tests/test_policy_business.py checks they agree).
 # Served by /v1/rules only. Not a Q&A product (app/product.py PRODUCTS) and not indexed while it is a draft (ADR-025).
 bank: Demo Bank (fictional)
@@ -26,15 +27,16 @@ rules:
     section: eligibility
     title: Borrowers and loans covered
     rule: >-
-      This policy covers term loans and working capital limits to Indian non-financial businesses:
-      sole proprietors, partnership firms, LLPs and companies. Banks, NBFCs and other financial
-      businesses are not covered. No maximum loan amount has been set.
-    params: {borrowers: [sole_proprietor, partnership_firm, llp, company], loan_types: [term_loan, working_capital], financial_businesses: false, max_amount_inr: null}
+      This policy covers term loans and cash credit limits to Indian non-financial businesses run
+      by a sole proprietor. The term loan and the cash credit limit asked for may not exceed Rs 5
+      crore in total. Partnership firms, LLPs, companies, and banks, NBFCs and other financial
+      businesses are not covered: such a case is referred.
+    params: {borrowers: [sole_proprietor], loan_types: [term_loan, cash_credit], financial_businesses: false, max_amount_inr: 50000000, on_fail: refer}
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [RULEBOOK, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. Loan types and the maximum amount are open questions. Sole proprietors are built first"
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. Sole proprietors first, because the PDF reading covers only them; the maximum is for what is asked for, not what is already owed"
 
   - rule_id: DB-BL-002
     section: process
@@ -84,7 +86,7 @@ rules:
     vs_rbi: not_applicable
     design_basis: [RULEBOOK, synthetic]
     review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. H1 to H4 of the sample rulebook. No bureau score limit is set"
+    review_note: "DRAFT, not confirmed by Anurag. H1 to H4 of the sample rulebook. The score is DB-BL-017"
 
   - rule_id: DB-BL-005
     section: financials
@@ -97,8 +99,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [IOB-MSME, INDIAN-MSME, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. R1. IOB accepts 1.25 for small units; Indian Bank uses 1.00 to 1.10"
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R1. IOB accepts 1.25 for small units; Indian Bank uses 1.00 to 1.10"
 
   - rule_id: DB-BL-006
     section: financials
@@ -114,8 +116,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [IOB-MSME, SIDBI-DSCR, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. R2. IOB accepts a 1.5 average with a 1.2 minimum. A proprietor's profit is before personal income tax, so that tax counts only if the drawings include it"
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R2. IOB accepts a 1.5 average with a 1.2 minimum. A proprietor's profit is before personal income tax, so that tax counts only if the drawings include it"
 
   - rule_id: DB-BL-007
     section: financials
@@ -130,8 +132,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [RBI-2020, INDIAN-MSME, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. R3. RBI's 2020 restructuring framework used 1.70 for wholesale trade; Indian Bank uses 1.10 to 1.50"
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R3. RBI's 2020 restructuring framework used 1.70 for wholesale trade; Indian Bank uses 1.10 to 1.50"
 
   - rule_id: DB-BL-008
     section: financials
@@ -145,8 +147,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [IOB-MSME, INDIAN-MSME, SIDBI-DSCR, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. R4. IOB's maximum is 4; Indian Bank allows 5 to 6"
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R4. IOB's maximum is 4; Indian Bank allows 5 to 6"
 
   - rule_id: DB-BL-009
     section: financials
@@ -154,13 +156,13 @@ rules:
     rule: >-
       This ratio is all long-term loans, including the part due within 12 months and the new term
       loan but not cash credit, divided by tangible net worth. A ratio up to 2.00 meets policy;
-      above 2.00 and up to 4.00 the case is referred; above 4.00 it is declined.
-    params: {ratio: term_debt_tnw, op: '<=', meets: 2.00, refer: 4.00, on_fail: decline}
+      above 2.00 and up to 3.00 the case is referred; above 3.00 it is declined.
+    params: {ratio: term_debt_tnw, op: '<=', meets: 2.00, refer: 3.00, on_fail: decline}
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [IOB-MSME, INDIAN-MSME, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. R5. IOB's maximum is 2; Indian Bank allows 4 to 5"
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R5. IOB's maximum is 2; Indian Bank allows 4 to 5. The draft declined above 4, where DB-BL-008 had always declined already"
 
   - rule_id: DB-BL-010
     section: financials
@@ -173,8 +175,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. R6. Claude's proposal, no published basis"
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R6. Claude's proposal, no published basis"
 
   - rule_id: DB-BL-011
     section: financials
@@ -186,22 +188,22 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [IOB-MSME, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. R7. IOB's normal limit for book debts is 120 days; 90 is Claude's proposal"
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R7. IOB's normal limit for book debts is 120 days; 90 was Claude's proposal"
 
   - rule_id: DB-BL-012
     section: financials
     title: Change in sales
     rule: >-
-      The change in sales is this year's sales against last year's, as a percentage. No fall meets
-      policy; any fall refers the case, and a fall of more than 10% is flagged to the officer. A
-      fall in sales never declines a case by itself.
-    params: {ratio: sales_change_pct, op: '>=', meets: 0, refer: null, on_fail: refer, flag_below: -10}
+      The change in sales is this year's sales against last year's, as a percentage. Growth, or a
+      fall of up to 5%, meets policy; a fall of more than 5% refers the case, and a fall of more
+      than 10% is also flagged to the officer. A fall in sales never declines a case by itself.
+    params: {ratio: sales_change_pct, op: '>=', meets: -5, refer: null, on_fail: refer, flag_below: -10}
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. R8. Claude's proposal, no published basis"
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R8. Claude's proposal, no published basis; the draft referred any fall. The flag above 10% is Claude's and was not put to Anurag separately"
 
   - rule_id: DB-BL-013
     section: amount_ltv
@@ -237,17 +239,17 @@ rules:
     section: governance
     title: Recommended outcome and who decides
     rule: >-
-      The recommendation is the first that applies: decline, when a hard stop is confirmed or a
-      ratio is in its decline band; refer for missing evidence, when a needed document or figure
-      is missing; refer, when a ratio is in its refer band or the documents disagree; otherwise
-      sanction. A credit officer makes every decision and can override a recommendation only with
+      The recommendation is the first that applies: decline, when a hard stop is confirmed, or one
+      ratio or the owner's credit score is in its decline band; refer for missing evidence, when a
+      needed document or figure is missing; refer, when a ratio or the score is in its refer band,
+      the documents disagree or the case is outside DB-BL-001; otherwise sanction. A credit officer makes every decision and can override a recommendation only with
       a written reason.
     params: {order: [decline, refer_missing_evidence, refer, sanction], decided_by: credit_officer, override_needs_reason: true, deviations_allowed: false}
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [RULEBOOK, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. To decide: whether one ratio in the decline band should decline or only refer. Outcome names follow the home-loan copilot"
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. One ratio in its decline band is enough. Outcome names follow the home-loan copilot"
 
   - rule_id: DB-BL-016
     section: governance
@@ -261,3 +263,17 @@ rules:
     design_basis: [RULEBOOK, synthetic]
     review: needs_review
     review_note: "DRAFT, not confirmed by Anurag. From the sample rulebook"
+
+  - rule_id: DB-BL-017
+    section: eligibility
+    title: Owner's credit score
+    rule: >-
+      The proprietor's credit bureau score must be 700 or more. A score from 680 to 699 refers the
+      case; below 680 it is declined. A proprietor with no credit history is referred. Until an
+      officer records the bureau report, the case is referred for missing evidence.
+    params: {op: '>=', meets: 700, refer: 680, on_fail: decline, no_history: refer, not_recorded: refer}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. The limits of DB-HL-007; there, 680 to 699 is a deviation and no history is treated as meeting the minimum"
