@@ -19,6 +19,7 @@ puts the business rules here, where every other Demo Bank rule lives, before any
 ## Agreed by Anurag, 26 Dec 2026 ("agree with all- r1 to r8 the 3 suggestions are confirmed")
 - DB-BL-005 to 012 as they now stand. Two moved from the draft: term debt to net worth declines above 3, not 4 (at 4, DB-BL-008 had always
   declined already), and a fall in sales of up to 5% meets policy (the draft referred any fall).
+- DSCR leaves out one-off income, as EBITDA already did (a second answer the same day).
 - One ratio in its decline band recommends a decline; a person decides and can override with a written reason (DB-BL-015).
 - Sole proprietors only for now; term loans and cash credit, up to Rs 5 crore in total (DB-BL-001).
 - The owner's credit score, at the home-loan limits, with no history referred (DB-BL-017, new).

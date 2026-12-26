@@ -107,17 +107,17 @@ rules:
     title: Debt service coverage ratio (DSCR)
     rule: >-
       DSCR, counting the new loan, is net profit plus depreciation plus term loan interest,
-      divided by one year's principal and interest on all term loans including the new one. For a
-      sole proprietor or partnership firm, drawings are first deducted from net profit. It does
-      not apply when there is no term loan, old or new. If the repayment schedule is missing, the
+      divided by one year's principal and interest on all term loans including the new one. One-off
+      income, such as profit on the sale of a machine, is first taken out of net profit, and for a
+      sole proprietor or partnership firm drawings are deducted from it too. It does not apply when there is no term loan, old or new. If the repayment schedule is missing, the
       case is referred for missing evidence. A DSCR of 1.50 or more meets policy; from 1.20 to
       below 1.50 the case is referred; below 1.20 it is declined.
-    params: {ratio: dscr, op: '>=', meets: 1.50, refer: 1.20, on_fail: decline, deduct_drawings_for: [sole_proprietor, partnership_firm]}
+    params: {ratio: dscr, op: '>=', meets: 1.50, refer: 1.20, on_fail: decline, deduct_drawings_for: [sole_proprietor, partnership_firm], leave_out_one_off_income: true}
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [IOB-MSME, SIDBI-DSCR, synthetic]
     review: ok
-    review_note: "Confirmed by Anurag, 26 Dec 2026. R2. IOB accepts a 1.5 average with a 1.2 minimum. A proprietor's profit is before personal income tax, so that tax counts only if the drawings include it"
+    review_note: "Confirmed by Anurag, 26 Dec 2026, and on the same day that one-off income is left out. R2. IOB accepts a 1.5 average with a 1.2 minimum. A proprietor's profit is before personal income tax, so that tax counts only if the drawings include it"
 
   - rule_id: DB-BL-007
     section: financials

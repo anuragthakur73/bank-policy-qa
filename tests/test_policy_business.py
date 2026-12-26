@@ -27,6 +27,7 @@ def test_the_limits_agreed_on_26_december():
     got = {k: (R[k]["params"]["meets"], R[k]["params"]["refer"], R[k]["params"]["on_fail"]) for k in (*RATIOS, "DB-BL-017")}
     assert list(got.values()) == [(1.25, 1.0, "decline"), (1.5, 1.2, "decline"), (1.7, 1.25, "decline"), (3.0, 4.0, "decline"), (2.0, 3.0, "decline"),
                                   (4.0, None, "refer"), (90, None, "refer"), (-5, None, "refer"), (700, 680, "decline")]
+    assert R["DB-BL-006"]["params"]["leave_out_one_off_income"] is True and "One-off income" in txt("DB-BL-006")
     p = R["DB-BL-001"]["params"]
     assert (p["borrowers"], p["loan_types"], p["max_amount_inr"]) == (["sole_proprietor"], ["term_loan", "cash_credit"], 5 * 10**7)
     assert "Rs 5 crore in total" in txt("DB-BL-001") and all(x in txt("DB-BL-017") for x in ("700 or more", "680 to 699", "below 680"))
