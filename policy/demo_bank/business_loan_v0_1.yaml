@@ -63,13 +63,14 @@ rules:
       total assets differ from total liabilities plus capital by more than rounding; the net
       profit in the accounts and the starting profit in the computation differ by more than 1%;
       turnover in the return and the accounts differs by more than 1%; or a difference between
-      book and tax depreciation is not explained in the computation.
+      book and tax depreciation is not explained in the computation. A difference no longer refers
+      the case once an officer has recorded the reason for it.
     params: {same_borrower_confirmed: true, years_match: true, balance_sheet_balances: true, net_profit_tolerance_pct: 1, turnover_tolerance_pct: 1, depreciation_difference_explained: true, on_fail: refer, cause: documents_disagree}
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [RULEBOOK, synthetic]
     review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. Checks D2 to D7. Only yes or no is stored for the same borrower, never the name or PAN"
+    review_note: "DRAFT, not confirmed by Anurag except, on 26 Dec 2026, that an officer's recorded reason settles a difference. Checks D2 to D7. Only yes or no is stored for the same borrower, never the name or PAN"
 
   - rule_id: DB-BL-004
     section: eligibility
@@ -86,7 +87,7 @@ rules:
     vs_rbi: not_applicable
     design_basis: [RULEBOOK, synthetic]
     review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. H1 to H4 of the sample rulebook. The score is DB-BL-017"
+    review_note: "DRAFT, not confirmed by Anurag except, on 26 Dec 2026, that an NPA borrower or guarantor is declined. H1 to H4 of the sample rulebook. The score is DB-BL-017"
 
   - rule_id: DB-BL-005
     section: financials

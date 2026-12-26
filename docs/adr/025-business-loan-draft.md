@@ -24,8 +24,12 @@ puts the business rules here, where every other Demo Bank rule lives, before any
 - Sole proprietors only for now; term loans and cash credit, up to Rs 5 crore in total (DB-BL-001).
 - The owner's credit score, at the home-loan limits, with no history referred (DB-BL-017, new).
 
+- From three labelled cases, the same day: an NPA borrower or guarantor is declined (DB-BL-004); a decline-band ratio declines even when a document is
+  missing (DB-BL-015); a difference an officer has explained no longer refers the case (DB-BL-003).
+- These are project decisions. Anurag's experience is in retail lending, not MSME: an MSME credit officer should check them before any use.
+
 ## Open, for Anurag
-- DB-BL-002, 003, 004, 013, 014 and 016, and approving the policy as a whole. It stays a draft until then.
+- DB-BL-002, 013, 014 and 016, the rest of 003 and 004, and approving the policy as a whole. It stays a draft until then.
 - The extra flag on a fall in sales of more than 10% (DB-BL-012).
 - Working capital: RBI's MSME FAQ gives 20% of turnover as a minimum for small units, up to Rs 5 crore. The draft
   suggests the lower of that and drawing power, which can fall below 20%.
