@@ -18,6 +18,9 @@ terms of large Indian banks, and for two RBI Master Directions. It is built as t
 origination system: the same `/v1` API will serve an agentic loan-file checker (Project 1B) and the full system
 (Project 2).
 
+**See it without a setup:** [twelve recorded answers](https://anuragthakur73.github.io/bank-policy-qa/), three of them wrong, each beside
+the bank rule it used.
+
 ## Why this exists
 
 Seven discovery interviews with branch and retail-credit staff (Nov 2026) changed the design:
@@ -154,6 +157,7 @@ streamlit run ui/streamlit_app.py           # the staff screen
 uvicorn app.api:app --port 8000             # the /v1 API; OpenAPI docs at http://127.0.0.1:8000/docs
 python -m pytest -q                         # offline tests, no API keys needed (CI adds --disable-socket)
 python -m eval.check_1b_snapshots --precheck ../origination-precheck   # 1B's saved rules == this repo's /v1/rules? (CI: 1B snapshots)
+python -m eval.answers_page                 # rebuilds the recorded answers page, gallery/index.html (offline)
 python -m eval.run_eval                     # golden set, product given (about 8 min, about $0.09)
 $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_CONTEXT
 ```
@@ -187,6 +191,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 | [023](docs/adr/023-ci-offline-tests.md) | CI on every push: complete lock file, Python 3.12, tests blocked from the network | accepted |
 | [024](docs/adr/024-1b-snapshot-drift-ci.md) | CI job: fail when Project 1B's saved rules no longer match this repo's `/v1/rules` | accepted |
 | [025](docs/adr/025-business-loan-draft.md) | Draft business-loan rules: served by `/v1/rules`, kept out of answers and the index | proposed |
+| [026](docs/adr/026-recorded-answers-page.md) | Public page of recorded answers, misses included; RBI paragraphs named, not linked | accepted |
 
 ## What went wrong, and what it taught
 

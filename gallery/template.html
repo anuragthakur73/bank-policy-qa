@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank policy answers</title>
+<meta name="claude:search" content="Twelve recorded answers from a demo assistant that answers bank staff's lending-policy questions. Pick a question to read the full answer beside the bank rule it used. Includes refusals, a masked question and three that went wrong, with test scores.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#f1f3f6);--soft:light-dark(#4d545e,#aeb6c2);--line:light-dark(#d5d9df,#333a45);--field:light-dark(#f1f3f5,#191e26);
+--red:light-dark(#c9150f,#ff6a62);--blue:light-dark(#0a5cff,#6ea0ff);--amber:light-dark(#ffb400,#ffc233);--on:light-dark(#fff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;font-weight:800;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}h3{font-size:18px;margin:0 0 8px;font-weight:800}
+p{margin:0 0 12px;max-width:70ch;overflow-wrap:anywhere}a{color:var(--blue)}ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:4px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.soft{color:var(--soft);font-size:15px}
+header.band{padding-bottom:0}
+.desk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 48px;align-items:start}
+nav h3{margin:18px 0 6px;font-size:16px}nav h3:first-child{margin-top:0}
+nav button{display:flex;gap:12px;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;border-radius:8px;background:var(--field);padding:9px 12px;margin-bottom:6px;font-weight:600;line-height:1.3}
+nav button small{flex:none;font-weight:400;font-size:13px;color:var(--soft)}nav button.bad small{color:var(--red);font-weight:600}
+nav button:hover{box-shadow:inset 0 0 0 2px var(--line)}nav button[aria-pressed=true]{background:var(--blue);color:var(--on)}nav button[aria-pressed=true] small{color:var(--on)}
+.ask{background:var(--ink);color:var(--bg);border-radius:14px 14px 14px 0;padding:18px 22px;margin:0 0 18px}.ask p{margin:0;font-size:clamp(19px,2.2vw,24px);line-height:1.3;font-weight:600}.ask .d{font-size:14px;font-weight:400;margin-top:8px;opacity:.8}
+.notice{background:var(--amber);color:#111418;border-radius:10px;padding:14px 18px;margin:0 0 22px}.notice p{margin:0}
+.tag{display:inline-block;border-radius:6px;padding:2px 10px;font-weight:600;font-size:14px;background:var(--blue);color:var(--on);margin-bottom:10px}.tag.bad{background:var(--red)}
+.src{border-top:2px solid var(--line);margin-top:22px;padding-top:16px}.src p{margin-bottom:10px}
+details{border-top:2px solid var(--line);margin-top:18px;padding-top:4px}summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:24px 0 20px}.tiles b{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1.1;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.path{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.path li{position:relative;padding:40px 14px 0 0;margin:0;font-size:15px;line-height:1.4;color:var(--soft)}
+.path li::before{content:"";position:absolute;left:0;right:0;top:10px;height:10px;background:var(--ink)}.path li:last-child::before{right:auto;width:24px}.path li::after{content:"";position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:6px solid var(--ink)}.path li.ai::after{border-color:var(--blue)}
+.path b{display:block;color:var(--ink);font-size:16px}
+@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.path{display:block}.path li{padding:0 0 20px 42px}.path li::before{left:8px;right:auto;top:0;bottom:0;width:10px;height:auto}.path li:last-child::before{bottom:auto;width:10px;height:14px}.path li::after{top:0}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>What a bank's policy assistant answers, and when it stops</h1>
+<p>Bank staff ask lending-policy questions in plain words. This assistant answers from the bank's own rules first and RBI's second, and names both. These are twelve real answers, recorded in November 2026. Three of them went wrong.</p>
+<p class="soft">LTV, loan to value, is the loan as a share of the property's value. RBI is the Reserve Bank of India.</p>
+</div></header>
+<main>
+<section class="band"><div class="in desk"><nav id="list" aria-label="Recorded questions"></nav><article id="one" aria-live="polite"></article></div></section>
+<section class="band"><div class="in"><h2 id="st"></h2><div class="tiles" id="tiles"></div>
+<p>The test checks the key figure, the sources and whether it should have answered at all. It does not check every sentence, which is how “It took an example for a fact” got through. The people who built the assistant also wrote the questions, apart from seven that came from interviews with bankers.</p>
+<p><a href="https://github.com/anuragthakur73/bank-policy-qa/blob/main/eval/reports/failures.md">Read the log of failures</a></p></div></section>
+<section class="band"><div class="in"><h2>One AI step, with code on both sides</h2>
+<ol class="path"><li><b>Mask</b>Code hides names, addresses and ID numbers.</li><li><b>Sort</b>Code finds the product and the date, or asks.</li><li><b>Search</b>It pulls the closest bank rules and RBI paragraphs.</li><li class="ai"><b>Write</b>The AI model answers from those texts only.</li><li><b>Check</b>Code checks the sources. One rewrite, then it refuses.</li></ol></div></section>
+</main>
+<footer class="band"><div class="in">
+<h3>What you are looking at</h3>
+<p>These are recordings, not a live service. Nothing here calls an AI model. Each answer is complete and unedited, as Claude Haiku 5.5 wrote it. The labels and the yellow notes were added for this page, and the twelve were chosen to show what the assistant can and can't do.</p>
+<p>The bank is made up and its rules were written for this project from large Indian banks' published terms. Many answers call a rule a draft, because it was one when they were recorded. RBI's rules are as on 1 October 2026. This is not legal or credit advice.</p>
+<p>RBI paragraphs are named but not linked, because RBI's website asks for permission before other sites link to its inner pages.</p>
+<p><a href="https://github.com/anuragthakur73/bank-policy-qa">Code and design notes</a> · <a href="https://anuragthakur73.github.io/origination-precheck/gallery/">The loan agents built on top of it</a></p>
+</div></footer>
+<script>{
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const md=s=>s.split(/\n\n+/).map(b=>{const f=x=>esc(x).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>"),L=b.split("\n"),i=L.findIndex(x=>x.startsWith("- "));
+return i<0?`<p>${L.map(f).join("<br>")}</p>`:(i?`<p>${L.slice(0,i).map(f).join("<br>")}</p>`:"")+`<ul>${L.slice(i).map(x=>`<li>${f(x.replace(/^- /,""))}</li>`).join("")}</ul>`}).join("");
+let n=0;
+function list(){let g="";$("#list").innerHTML=D.items.map((x,i)=>{const h=x.group===g?"":`<h3>${esc(x.group)}</h3>`;g=x.group;return h+`<button id="q-${x.id}" data-i="${i}" class="${x.good?"":"bad"}" aria-pressed="${i===n}">${esc(x.label)}<small>${esc(x.result)}</small></button>`}).join("")}
+const foot=x=>`<p class="soft">Recorded ${esc(x.when)}. It took ${x.secs} seconds and cost ${x.cost} US cents.</p>`;
+function one(){const x=D.items[n];
+$("#one").innerHTML=`<div class="ask"><p>${esc(x.typed||x.q)}</p><p class="d">Product: ${esc(x.product)} · Rules as on ${esc(x.as_on)}</p></div>
+${x.typed?`<p><b>What the AI model received:</b> ${esc(x.q)}</p>`:""}
+<div class="notice"><p>${esc(x.note)}</p></div>
+${x.asked?`<h3>It asked back</h3>${md(x.asked)}<h3>Then it answered</h3>`:""}
+<span class="tag ${x.good?"":"bad"}">${esc(x.result)}</span>${md(x.answer)}${foot(x)}
+${x.after?`<div class="src"><h3>${esc(x.after.title)}</h3>${md(x.after.answer)}${foot(x.after)}</div>`:""}
+${sources(x.rules.length||x.rbi.length?x:x.after||x)}
+${x.draft.map((d,i)=>`<details><summary>${x.draft.length>1?(i?"Read the second rejected draft":"Read the first rejected draft"):"Read the rejected draft"}</summary>${!i&&x.why.length?`<p class="soft">The checker's reason: ${esc(x.why.join("; "))}.</p>`:""}${md(d)}</details>`).join("")}`}
+function sources(x){return (x.rules.length?`<div class="src"><h3>${x.rules.length>1?"The bank's rules":"The bank's rule"}, word for word</h3>${x.rules.map(r=>`<p><b>${esc(r.id)}, ${esc(r.title)}</b> (version ${esc(r.v)})<br>${esc(r.rule)}</p>`).join("")}</div>`:"")+(x.rbi.length?`<div class="src"><h3>RBI text it cited</h3><ul>${x.rbi.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>`:"")}
+function pick(i,move){n=i;list();one();if(move){history.replaceState(null,"","#"+D.items[n].id);$("#q-"+D.items[n].id).focus({preventScroll:true});if(matchMedia("(max-width:860px)").matches)$("#one").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+$("#list").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i,1)});
+const go=()=>pick(Math.max(0,D.items.findIndex(x=>x.id===location.hash.slice(1))));
+addEventListener("hashchange",go);go();
+$("#st").textContent=`How it did on ${D.scores.n} test questions`;
+$("#tiles").innerHTML=D.scores.tiles.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join("");
+}</script>
+</body>
+</html>

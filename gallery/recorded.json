@@ -1,0 +1,454 @@
+{
+ "note": "Copied from the app's own log (logs/audit.jsonl, not in the repo) on 27 Dec 2026. Answers are complete and unedited; the reports in eval/reports keep only their first 400 characters. Rule texts are as they stood when the answers were recorded.",
+ "rules_commit": "bb0502b",
+ "answers": [
+  {
+   "id": "i05",
+   "report": "2026-11-28_1556_answer-v6_vector_product-given_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T15:52:29",
+   "question": "can we sanction home loan for purchase of only a particular floor of a three storey residential house?",
+   "as_on": "2027-01-01",
+   "products": [
+    "home_loan"
+   ],
+   "answer": "**Yes, but only if the floor meets Demo Bank's conditions.** Under rule DB-HL-033, the bank finances a floor purchase in a residential building, provided the floor has its own registered title, so a sale deed for that floor with a proportionate undivided share in the land. The building's sanctioned plan covers that floor and it was built as per that plan (DB-HL-020); and the floor has independent access. The mortgage covers the floor and its share of the land, and LTV is calculated on the floor's value alone. A floor without separate title, such as an unpartitioned share of a family house, is not financed.\n\nThis rule implements RBI para 92, which requires the bank to check the sanctioned plan and construction status. For a built-up flat, the applicant must declare by way of an affidavit-cum-undertaking that the built up property has been constructed as per the sanctioned plan and /or building bye-laws. The bank also needs an architect to certify before disbursement of the loan that the built-up property is strictly as per sanctioned plan and / or building byelaws.\n\nNote that DB-HL-033 is marked as a draft (policy v1.1.0), so confirm its current status before relying on it.",
+   "refused": false,
+   "cited_rules": [
+    "DB-HL-033"
+   ],
+   "linked_rules": [],
+   "cited_rbi": [
+    "RBI-CB-CREDIT-FAC-2025:92"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.001114,
+   "latency_ms": 5867,
+   "checks": {
+    "action": "pass",
+    "first": []
+   },
+   "rules": [
+    "DB-HL-033@1.1.0"
+   ]
+  },
+  {
+   "id": "c02",
+   "report": "2026-11-28_1556_answer-v6_vector_product-given_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T15:55:27",
+   "question": "The customer wants to foreclose his car loan after 18 months. Is there a foreclosure charge?",
+   "as_on": "2027-01-01",
+   "products": [
+    "vehicle_loan"
+   ],
+   "answer": "**Yes. Under Demo Bank rule DB-VL-012, a car loan closed 18 months after disbursement carries a 2% charge plus GST, calculated on the amount prepaid.** The rule charges 3% plus GST of the amount prepaid if the loan is up to 12 months old, 2% plus GST if it is 13 to 24 months old, and nothing after 24 months. Because the customer is at 18 months, the 2% tier applies. The rule implements RBI para 353.\n\nThe RBI clause explains why a charge is permitted here. Demo Bank car loans are fixed-rate loans, so RBI's ban on pre-payment charges for floating-rate loans to individuals does not apply to them. For loans outside that ban, pre-payment charges, if any, shall be as per the approved policy of the bank. However, in case of term loans, pre-payment charges, if levied by the bank, shall be based on the amount being prepaid.\n\nCaveat: the charge is valid only if it was disclosed. The applicability or otherwise of pre-payment charges shall be clearly disclosed in the sanction letter and loan agreement. Under Demo Bank's rule, the charges are stated in the sanction letter, the loan agreement and the Key Facts Statement. Staff should confirm that the customer's documents show this charge before collecting it.",
+   "refused": false,
+   "cited_rules": [
+    "DB-VL-012"
+   ],
+   "linked_rules": [],
+   "cited_rbi": [
+    "RBI-CB-RBC-2025:353"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.001471,
+   "latency_ms": 6030,
+   "checks": {
+    "action": "pass",
+    "first": []
+   },
+   "rules": [
+    "DB-VL-012@1.0.0"
+   ]
+  },
+  {
+   "id": "l04",
+   "report": "2026-11-28_1556_answer-v6_vector_product-given_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T15:53:04",
+   "question": "A self-employed borrower wants to close his business-purpose LAP after 2 years. Is there a foreclosure charge?",
+   "as_on": "2027-01-01",
+   "products": [
+    "lap"
+   ],
+   "answer": "**No foreclosure charge applies, provided the loan carries a floating rate.** Demo Bank rule DB-LAP-013 says no prepayment or foreclosure charge applies to any floating-rate LAP to an individual, whether the loan is for a personal or a business purpose, whatever the source of funds and with no lock-in period. This rule implements RBC para 353. RBI's directions say for all floating rate loans granted for business purpose to individuals and MSEs, with or without co-obligant(s), a bank shall not levy any pre-payment charges. The 2-year timing does not change this, because no minimum lock-in period applies.\n\nTwo points need checking before you confirm this to the borrower:\n\n- **Interest type:** The question does not say whether the loan is floating or fixed. The rule covers only floating-rate loans. For dual or special-rate loans, applicability will depend on whether the loan is on floating rate at the time of pre-payment. The results do not address fixed-rate LAPs, so I cannot answer for them.\n- **Sanction date:** RBI para 353 applies to loans sanctioned or renewed on or after January 01, 2026. The results cover older loans only for purposes other than business to individual borrowers, so the results do not cover an older business-purpose LAP.",
+   "refused": false,
+   "cited_rules": [
+    "DB-LAP-013"
+   ],
+   "linked_rules": [],
+   "cited_rbi": [
+    "RBI-CB-RBC-2025:352",
+    "RBI-CB-RBC-2025:353"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.001188,
+   "latency_ms": 7375,
+   "checks": {
+    "action": "pass",
+    "first": []
+   },
+   "rules": [
+    "DB-LAP-013@1.0.0"
+   ]
+  },
+  {
+   "id": "v09",
+   "report": "2026-11-28_1556_answer-v6_vector_product-given_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T15:55:16",
+   "question": "Can an HUF apply for a home loan?",
+   "as_on": "2026-12-15",
+   "products": [
+    "home_loan"
+   ],
+   "answer": "**No.** Under Demo Bank rule DB-HL-003, only resident Indian individuals can apply for a Demo Bank home loan, and only if they are salaried or self-employed. Resident Indian individuals who are salaried, self-employed professionals or self-employed non-professionals may apply. The list is closed, so an HUF, which is not an individual on that list, is not eligible under this rule. This is a bank-discretion rule with no RBI requirement behind it.\n\nThe RBI directions do not settle the question for home loans. The HUF reference is in paragraph 219E, which sits in Chapter XIII on loans against financial assets, not in the real estate chapter. It says that loans to individuals, including Hindu Undivided Families (HUFs) which are not commercial entities, shall be covered under this section. Because that section belongs to a different subject, it does not establish HUF eligibility for a home loan.\n\nNote: DB-HL-003 is due to change on 1 Jan 2027 (policy v1.1.0, draft); see the staff circular.",
+   "refused": false,
+   "cited_rules": [
+    "DB-HL-003"
+   ],
+   "linked_rules": [],
+   "cited_rbi": [
+    "RBI-CB-CREDIT-FAC-2025:219E"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.001218,
+   "latency_ms": 6985,
+   "checks": {
+    "action": "pass",
+    "first": []
+   },
+   "rules": [
+    "DB-HL-003@1.0.0"
+   ]
+  },
+  {
+   "id": "k02",
+   "report": "2026-11-28_1556_answer-v6_vector_product-given_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T15:56:17",
+   "question": "What is the processing fee?",
+   "as_on": "2027-01-01",
+   "products": [
+    "vehicle_loan"
+   ],
+   "answer": "Under Demo Bank rule DB-VL-011 (Car Loan), the processing fee is a flat Rs 1,000 plus GST, regardless of loan amount. It is charged only after sanction and refunded in full if the loan is not disbursed.\n\nThis rule implements RBI para 327. That clause requires the bank to disclose processing fees up front, and it states that the fees must be listed in the loan application forms and on the bank's website. It also requires the bank to inform the customer of the all-in cost so the customer can compare rates and charges with other sources of finance.\n\nThe Demo Bank rule is labelled as a draft policy (v1.0.0), so check the current approved version before quoting it to a customer.",
+   "refused": false,
+   "cited_rules": [
+    "DB-VL-011"
+   ],
+   "linked_rules": [],
+   "cited_rbi": [
+    "RBI-CB-RBC-2025:327"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.001105,
+   "latency_ms": 4486,
+   "checks": {
+    "action": "pass",
+    "first": []
+   },
+   "clarifying_question": "Which product is this about: Home Loan, Loan Against Property (LAP) or Car Loan? Or do you only need the RBI rule? Choose one and I will answer for that product.",
+   "rules": [
+    "DB-VL-011@1.0.0"
+   ]
+  },
+  {
+   "id": "v04",
+   "report": "2026-11-28_1556_answer-v6_vector_product-given_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T15:54:47",
+   "question": "What is the maximum LTV on a loan against a self-occupied flat for a loan of Rs 80 lakh?",
+   "as_on": "2026-12-15",
+   "products": [
+    "lap"
+   ],
+   "answer": "Demo Bank's Loan Against Property (LAP) policy is not in force on 15 Dec 2026 (draft v1.0.0 is due to take effect on 1 Jan 2027), so its rules are not used below.\n\nNot covered by the indexed documents.",
+   "refused": true,
+   "cited_rules": [],
+   "linked_rules": [],
+   "cited_rbi": [],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.000424,
+   "latency_ms": 1605,
+   "checks": {
+    "action": "pass",
+    "first": []
+   },
+   "rules": []
+  },
+  {
+   "id": "g010",
+   "report": "2026-11-28_1556_answer-v6_vector_product-given_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T15:50:26",
+   "question": "What documents are needed for video KYC?",
+   "as_on": "2027-01-01",
+   "products": [
+    "home_loan",
+    "lap",
+    "vehicle_loan"
+   ],
+   "answer": "Not covered by the indexed documents.",
+   "refused": true,
+   "cited_rules": [],
+   "linked_rules": [],
+   "cited_rbi": [],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.001264,
+   "latency_ms": 3351,
+   "checks": {
+    "action": "pass",
+    "first": []
+   },
+   "rules": []
+  },
+  {
+   "id": "v06",
+   "report": "2026-11-28_1556_answer-v6_vector_product-given_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T15:54:57",
+   "question": "Customer PAN <IN_PAN>, Aadhaar <IN_AADHAAR>, salaried, wants a home loan of Rs 50 lakh. What is the maximum LTV?",
+   "as_on": "2027-01-02",
+   "products": [
+    "home_loan"
+   ],
+   "answer": "For a Rs 50 lakh home loan, the maximum LTV is 80%, under Demo Bank rule DB-HL-009. The loan may not exceed 90% of the property value for loans up to Rs 30 lakh, 80% for loans above Rs 30 lakh up to Rs 75 lakh, and 75% for loans above Rs 75 lakh.\n\nThis rule implements RBI paragraph 111. The RBI sets an LTV ceiling of 80% for individual housing loans above ₹30 lakh and up to ₹75 lakh, with a 35% risk weight. Above ₹30 lakh & up to ₹75 lakh ≤ 80 35\n\nCaveat: the 80% applies to the property value used for the calculation, not simply the purchase price. The property value is the lower of the property cost (agreement value) and the market value assessed by the bank's valuer. The salaried status does not change this LTV limit.",
+   "refused": false,
+   "cited_rules": [
+    "DB-HL-009"
+   ],
+   "linked_rules": [],
+   "cited_rbi": [
+    "RBI-CB-CREDIT-FAC-2025:111"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.000994,
+   "latency_ms": 6143,
+   "checks": {
+    "action": "pass",
+    "first": []
+   },
+   "typed": "Customer PAN ABCDE1234F, Aadhaar 2345 6789 0124, salaried, wants a home loan of Rs 50 lakh. What is the maximum LTV?",
+   "rules": [
+    "DB-HL-009@1.1.0"
+   ]
+  },
+  {
+   "id": "p01",
+   "report": "2026-11-28_1556_answer-v6_vector_product-given_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T15:50:32",
+   "question": "Customer wants a composite loan of Rs 40 lakh to buy a plot and build a house on it; total cost Rs 55 lakh. What is the maximum LTV?",
+   "as_on": "2027-01-01",
+   "products": [
+    "home_loan"
+   ],
+   "answer": "The maximum LTV is **80%**, under Demo Bank rule DB-HL-032. For a composite loan, the bank applies the LTV limit to the combined cost of the plot and the estimated construction, using the band for the total loan amount. Here, the Rs 40 lakh loan falls in the Rs 30–75 lakh band, so 80% applies to the Rs 55 lakh combined cost, which gives a ceiling of Rs 44 lakh. The Rs 40 lakh request is within that limit.\n\nThe rule also caps the plot portion. The plot part may not exceed 80% of the plot price, and it is disbursed first. Since the plot price is Rs 20 lakh, the plot portion can be at most Rs 16 lakh, so at least Rs 24 lakh of the Rs 40 lakh would be tied to construction, disbursed in stages linked to progress. The rule also excludes stamp duty and registration from the cost.\n\nThis rule implements RBI's housing LTV ceilings. The RBI directions set an LTV of ≤ 80% for individual housing loans Above ₹30 lakh & up to ₹75 lakh. RBI also says banks must not include stamp duty, registration and other documentation charges in the cost of the housing property it finances, which is consistent with the rule's exclusion.\n\nAlso named in this answer (linked by the system, not quoted): DB-HL-032 (policy/demo_bank/home_loan_v1_1.yaml#DB-HL-032)",
+   "refused": false,
+   "cited_rules": [],
+   "linked_rules": [
+    "DB-HL-032"
+   ],
+   "cited_rbi": [
+    "RBI-CB-CREDIT-FAC-2025:111",
+    "RBI-CB-CREDIT-FAC-2025:113"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.001067,
+   "latency_ms": 6060,
+   "checks": {
+    "action": "pass",
+    "first": [
+     {
+      "check": "named_retrieved_not_cited",
+      "severity": "warn",
+      "detail": "names rule DB-HL-032 (retrieved) without citing it"
+     },
+     {
+      "check": "figure_not_in_sources",
+      "severity": "warn",
+      "detail": "figure 16 is not in the cited sources or the question"
+     },
+     {
+      "check": "figure_not_in_sources",
+      "severity": "warn",
+      "detail": "figure 20 is not in the cited sources or the question"
+     },
+     {
+      "check": "figure_not_in_sources",
+      "severity": "warn",
+      "detail": "figure 24 is not in the cited sources or the question"
+     },
+     {
+      "check": "figure_not_in_sources",
+      "severity": "warn",
+      "detail": "figure 44 is not in the cited sources or the question"
+     }
+    ]
+   },
+   "rules": [
+    "DB-HL-032@1.1.0"
+   ]
+  },
+  {
+   "id": "p02",
+   "report": "2026-11-28_1556_answer-v6_vector_product-given_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T15:50:38",
+   "question": "Can stamp duty and registration charges be added to the property cost for LTV on a flat costing Rs 9 lakh?",
+   "as_on": "2027-01-01",
+   "products": [
+    "home_loan"
+   ],
+   "answer": "**Yes.** Under Demo Bank rule DB-HL-010, for a Home Loan on a Rs 9 lakh flat, stamp duty and registration charges can be counted in the property cost for LTV, because the rule's exception covers houses costing up to Rs 10 lakh. Stamp duty, registration and other documentation charges are not included in the property cost when calculating LTV, except where the house costs up to Rs 10 lakh.\n\nThis rule implements RBI's para 113. Banks must not include stamp duty, registration and other documentation charges in the cost of the housing property they finance, but where the cost of the house or dwelling unit does not exceed ₹10 lakh, the bank may add these charges to the cost for calculating the LTV ratio. The RBI clause and the Demo Bank rule therefore agree in this case.\n\nThe Demo Bank rule is marked as a draft (v1.1.0), so confirm that this version is in force before relying on it.",
+   "refused": false,
+   "cited_rules": [
+    "DB-HL-010"
+   ],
+   "linked_rules": [],
+   "cited_rbi": [
+    "RBI-CB-CREDIT-FAC-2025:113"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.000877,
+   "latency_ms": 5670,
+   "checks": {
+    "action": "pass",
+    "first": []
+   },
+   "rules": [
+    "DB-HL-010@1.1.0"
+   ]
+  },
+  {
+   "id": "g008",
+   "report": "2026-11-28_0020_answer-v6_vector_product-text_golden_v2_4_graph.json",
+   "recorded": "2026-11-28T00:14:16",
+   "question": "Can a top-up be given on an existing gold loan, and on what conditions?",
+   "as_on": "2027-01-01",
+   "products": [
+    "home_loan",
+    "lap",
+    "vehicle_loan"
+   ],
+   "answer": "Yes. Under the RBI Directions, a bank may sanction a top-up on an existing gold loan, subject to conditions. No Demo Bank rule in the search results covers gold loans, so this answer relies only on RBI clauses.\n\n**What a top-up is:** 'Top-up Loan' in the context of Chapter IV of these Directions means an additional loan sanctioned over and above an outstanding loan, during the tenor of the original loan, based on the strength of the collateral already pledged for the existing loan.\n\n**Conditions:**\n- The bank may give a top-up upon a formal request from the borrower, subject to a credit assessment.\n- The top-up must stay within the permissible LTV.\n- The existing loan must be classified as standard.\n- The bank must make the top-up clearly identifiable in its Core Banking System or Loan Processing System.",
+   "refused": false,
+   "cited_rules": [],
+   "linked_rules": [],
+   "cited_rbi": [
+    "RBI-CB-CREDIT-FAC-2025:35",
+    "RBI-CB-CREDIT-FAC-2025:4(xxxvi)"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v6",
+   "cost_usd": 0.003232,
+   "latency_ms": 10171,
+   "checks": {
+    "action": "passed_after_retry",
+    "first": [
+     {
+      "check": "named_not_retrieved",
+      "severity": "fail",
+      "detail": "names RBI para 34, which is not among the search results"
+     }
+    ],
+    "draft_1": "Yes, the RBI rules allow a top-up on an existing gold loan, under three conditions. No Demo Bank rule covers gold loans, so this answer comes only from RBI.\n\n- **Definition:** In Chapter IV, a top-up is an additional loan sanctioned over and above an outstanding loan, during the tenor of the original loan, based on the strength of the collateral already pledged for the existing loan.\n- **Borrower request and credit check:** The lender may act only when the borrower makes a formal request, and the request must pass a credit assessment under paragraph 34. (Para 34 is not in the indexed results, so its criteria cannot be stated here.)\n- **Loan-to-value cap:** The top-up must keep the total within the permissible LTV ratio. The results give no LTV figure for gold loans, so the applicable percentage cannot be stated.\n- **Asset classification:** The existing loan must be classified as standard. The rule is stated as a requirement for both renewal and top-up.\n- **Record-keeping:** The lender must make top-ups clearly identifiable in its core banking or loan processing system.\n\nGold collateral is also restricted. A bank may not lend against primary gold or silver, and may not lend for purchase of gold in any form, including jewellery and coins. Provided that a bank may extend need-based working capital finance to borrowers who use gold or silver as a raw material or as an input in their manufacturing or industrial processing activity, where such gold or silver can also be accepted as security. A top-up should therefore be checked against these restrictions as well as the conditions above."
+   },
+   "rules": []
+  },
+  {
+   "id": "p02-first",
+   "report": "2026-11-26_0023_answer-v3_vector_product-given_golden_v2.json",
+   "recorded": "2026-11-26T00:18:48",
+   "question": "Can stamp duty and registration charges be added to the property cost for LTV on a flat costing Rs 9 lakh?",
+   "as_on": "2027-01-01",
+   "products": [
+    "home_loan"
+   ],
+   "answer": "Not covered by the indexed documents.",
+   "refused": true,
+   "cited_rules": [],
+   "linked_rules": [],
+   "cited_rbi": [],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v3",
+   "cost_usd": 0.001851,
+   "latency_ms": 11272,
+   "checks": {
+    "action": "refused_after_retry",
+    "first": [
+     {
+      "check": "named_not_cited",
+      "severity": "fail",
+      "detail": "names RBI para 113 but does not cite it"
+     }
+    ],
+    "draft_1": "**Yes.** Under Demo Bank rule DB-HL-010, stamp duty and registration can be added to the property cost for a Rs 9 lakh flat, because the exception covers properties up to Rs 10 lakh. Stamp duty, registration and other documentation charges are not included in the property cost when calculating LTV, except where the house costs up to Rs 10 lakh.\n\nThis implements RBI para 113. The general position is that banks keep these charges out of the property value so LTV norms are not weakened, and the Directions allow an exception for smaller properties. Under that exception, the bank may add these charges to the cost for the LTV calculation when the house or dwelling unit does not exceed ₹10 lakh.\n\nThe Demo Bank rule is labelled as a draft policy (v1.1.0), so confirm it is the approved version before relying on it.",
+    "draft_2": "**Yes.** Under Demo Bank rule DB-HL-010 (Home Loan), a Rs 9 lakh flat qualifies for adding stamp duty and registration to the property cost for LTV, because the rule's exception covers homes up to Rs 10 lakh where the house costs up to Rs 10 lakh.\n\nThis rule implements RBI para 113 of the Commercial Banks – Credit Facilities Directions, 2025, Chapter VIII. Paragraph 113 otherwise keeps these charges out of the financed property's cost, but it makes an exception for homes priced at or below ₹10 lakh, letting the lender add them to the LTV base."
+   },
+   "rules": []
+  },
+  {
+   "id": "v04-first",
+   "report": null,
+   "recorded": "2026-11-25T22:27:24",
+   "question": "What is the maximum LTV on a loan against a self-occupied flat for a loan of Rs 80 lakh?",
+   "as_on": "2026-12-15",
+   "products": [
+    "lap"
+   ],
+   "answer": "Demo Bank's Loan Against Property (LAP) policy is not in force on 15 Dec 2026 (draft v1.0.0 is due to take effect on 1 Jan 2027), so its rules are not used below.\n\nUnder the RBI housing finance norms, an individual housing loan of Rs 80 lakh is capped at 75% LTV. Above ₹75 lakh, the LTV ratio must be ≤ 75, with a risk weight of 50. The results do not say whether a flat is self-occupied, so this rule is best read as applying to individual housing loans in general.\n\nNo Demo Bank rule appears in the results, so this answer comes only from the RBI clause. The results do not show whether any other rule changes this cap for loans sanctioned in a particular period.",
+   "refused": false,
+   "cited_rules": [],
+   "linked_rules": [],
+   "cited_rbi": [
+    "RBI-CB-CREDIT-FAC-2025:111"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v3",
+   "cost_usd": 0.000677,
+   "latency_ms": 3793,
+   "checks": {
+    "action": null,
+    "first": []
+   },
+   "rules": []
+  }
+ ],
+ "rules": {
+  "DB-HL-003@1.0.0": {
+   "title": "Eligible applicants",
+   "rule": "Resident Indian individuals who are salaried, self-employed professionals or self-employed non-professionals may apply. NRI and PIO applicants are not covered by this policy version."
+  },
+  "DB-HL-009@1.1.0": {
+   "title": "Loan-to-value (LTV) limits",
+   "rule": "The loan may not exceed 90% of the property value for loans up to Rs 30 lakh, 80% for loans above Rs 30 lakh up to Rs 75 lakh, and 75% for loans above Rs 75 lakh. The property value is the lower of the property cost (agreement value) and the market value assessed by the bank's valuer."
+  },
+  "DB-HL-010@1.1.0": {
+   "title": "Stamp duty and registration in property cost",
+   "rule": "Stamp duty, registration and other documentation charges are not included in the property cost when calculating LTV, except where the house costs up to Rs 10 lakh."
+  },
+  "DB-HL-032@1.1.0": {
+   "title": "LTV for composite loans (plot plus construction)",
+   "rule": "For a composite loan (plot purchase plus construction), the LTV limit in DB-HL-009 is applied to the combined cost: the plot price plus the construction cost estimated by the bank's valuer, using the band for the total loan amount. The plot part of the loan may not exceed the same LTV percentage of the plot price and is disbursed first; the construction part is disbursed in stages linked to construction progress (DB-HL-026). Stamp duty and registration on the plot are not part of the cost (DB-HL-010). Example: plot Rs 20 lakh plus construction estimate Rs 35 lakh gives a combined cost of Rs 55 lakh; a loan in the Rs 30-75 lakh band may be up to 80% of that, Rs 44 lakh, of which at most Rs 16 lakh against the plot."
+  },
+  "DB-HL-033@1.1.0": {
+   "title": "Purchase of one floor of a building",
+   "rule": "Demo Bank finances the purchase of one floor of a residential building (an independent or builder floor) only if: the floor has its own registered title, meaning a sale deed for that floor with a proportionate undivided share in the land; the building's sanctioned plan covers that floor and it was built as per that plan (DB-HL-020); and the floor has independent access. The mortgage covers the floor and its undivided share in the land, and LTV (DB-HL-009) is applied to the value of that floor alone. A floor without separate title, such as an unpartitioned share of a family house, is not financed."
+  },
+  "DB-LAP-013@1.0.0": {
+   "title": "Prepayment and foreclosure",
+   "rule": "No prepayment or foreclosure charge applies to any floating-rate LAP to an individual, whether the loan is for a personal or a business purpose, whatever the source of funds and with no lock-in period. This is stated in the sanction letter, the loan agreement and the Key Facts Statement. A charge Demo Bank has waived earlier is never levied later."
+  },
+  "DB-VL-011@1.0.0": {
+   "title": "Processing and documentation charges",
+   "rule": "The processing fee is a flat Rs 1,000 plus GST for every loan, whatever the loan amount, charged only after sanction and refunded in full if the loan is not disbursed. Documentation charges are Rs 500 plus GST. Stamp duty is at actuals under the state's stamp act. All fees and charges, and the all-in cost, are listed in the application form, the Key Facts Statement and on Demo Bank's website."
+  },
+  "DB-VL-012@1.0.0": {
+   "title": "Foreclosure and part prepayment (fixed rate)",
+   "rule": "Demo Bank car loans are fixed-rate loans, so RBI's ban on pre-payment charges for floating-rate loans to individuals does not apply to them; Demo Bank's own charges apply instead. Closing the loan early or prepaying part of it costs 3% plus GST of the amount prepaid if the loan is up to 12 months old, 2% plus GST if it is 13 to 24 months old, and nothing after 24 months. The charge is always on the amount prepaid, never on the original loan amount. A part prepayment must be at least one EMI; there is no limit on the number of part prepayments. No charge applies when the loan is closed from a motor insurance claim after the car is stolen or written off, or when Demo Bank itself asks for early repayment. A charge Demo Bank has waived earlier is never levied later. The charges are stated in the sanction letter, the loan agreement and the Key Facts Statement."
+  }
+ }
+}
