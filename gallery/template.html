@@ -47,7 +47,7 @@ details{border-top:2px solid var(--line);margin-top:18px;padding-top:4px}summary
 <main>
 <section class="band"><div class="in desk"><nav id="list" aria-label="Recorded questions"></nav><article id="one" aria-live="polite"></article></div></section>
 <section class="band"><div class="in"><h2 id="st"></h2><div class="tiles" id="tiles"></div>
-<p>The test checks the key figure, the sources and whether it should have answered at all. It does not check every sentence, which is how “It took an example for a fact” got through. The people who built the assistant also wrote the questions, apart from seven that came from interviews with bankers.</p>
+<p>The test checks the key figure, the sources and whether it should have answered at all. It does not check every sentence, which is how “It took an example for a fact” got through. That kind of mistake is now tested too. The people who built the assistant also wrote the questions, apart from seven that came from interviews with bankers.</p>
 <p><a href="https://github.com/anuragthakur73/bank-policy-qa/blob/main/eval/reports/failures.md">Read the log of failures</a></p></div></section>
 <section class="band"><div class="in"><h2>One AI step, with code on both sides</h2>
 <ol class="path"><li><b>Mask</b>Code hides names, addresses and ID numbers.</li><li><b>Sort</b>Code finds the product and the date, or asks.</li><li><b>Search</b>It pulls the closest bank rules and RBI paragraphs.</li><li class="ai"><b>Write</b>The AI model answers from those texts only.</li><li><b>Check</b>Code checks the sources. One rewrite, then it refuses.</li></ol></div></section>
@@ -81,7 +81,7 @@ function pick(i,move){n=i;list();one();if(move){history.replaceState(null,"","#"
 $("#list").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i,1)});
 const go=()=>pick(Math.max(0,D.items.findIndex(x=>x.id===location.hash.slice(1))));
 addEventListener("hashchange",go);go();
-$("#st").textContent=`How it did on ${D.scores.n} test questions`;
+$("#st").textContent=`How it did on ${D.scores.n} test questions, ${D.scores.on}`;
 $("#tiles").innerHTML=D.scores.tiles.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join("");
 }</script>
 </body>

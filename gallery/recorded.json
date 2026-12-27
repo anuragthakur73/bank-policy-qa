@@ -1,5 +1,5 @@
 {
- "note": "Copied from the app's own log (logs/audit.jsonl, not in the repo) on 27 Dec 2026. Answers are complete and unedited; the reports in eval/reports keep only their first 400 characters. Rule texts are as they stood when the answers were recorded.",
+ "note": "Copied from the app's own log (logs/audit.jsonl, not in the repo) on 27 Dec 2026. Answers are complete and unedited; the reports in eval/reports keep only their first 400 characters. Rule texts are as they stood when the answers were recorded. p01-after is from the 27 Dec run's report, which keeps whole answers.",
  "rules_commit": "bb0502b",
  "answers": [
   {
@@ -412,6 +412,36 @@
    "latency_ms": 3793,
    "checks": {
     "action": null,
+    "first": []
+   },
+   "rules": []
+  },
+  {
+   "id": "p01-after",
+   "report": "2026-12-27_2331_answer-v7_vector_product-given_golden_v2_5_graph.json",
+   "recorded": "2026-12-27",
+   "question": "Customer wants a composite loan of Rs 40 lakh to buy a plot and build a house on it; total cost Rs 55 lakh. What is the maximum LTV?",
+   "as_on": "2027-01-01",
+   "products": [
+    "home_loan"
+   ],
+   "answer": "**The maximum LTV is 80%** under Demo Bank rule DB-HL-032, which applies the DB-HL-009 band to the combined cost of the plot and construction. The RBI clause it implements is para 111.\n\n- **Band:** The Rs 40 lakh total loan falls in the band above Rs 30 lakh and up to Rs 75 lakh, where the DB-HL-009 limit is 80% of property value (80% for loans above Rs 30 lakh up to Rs 75 lakh). The RBI limit for that band is also ≤ 80 (Above ₹30 lakh & up to ₹75 lakh ≤ 80 35).\n- **Combined cost:** DB-HL-032 applies that limit to the combined cost: the plot price plus the construction cost estimated by the bank's valuer. On the Rs 55 lakh total, 80% gives Rs 44 lakh, so the Rs 40 lakh request is within the limit.\n- **Plot tranche:** The plot part of the loan may not exceed the same LTV percentage of the plot price and is disbursed first. The plot price is not given, so I can't confirm this tranche limit. The construction tranche is released in stages linked to construction progress (DB-HL-026).\n- **Cost base:** Stamp duty and registration on the plot are not part of the cost (DB-HL-010). The RBI direction likewise says banks shall not include stamp duty, registration and other documentation charges in the cost of the housing property it finances. The exemption for properties costing up to ₹10 lakh does not apply here.",
+   "refused": false,
+   "cited_rules": [
+    "DB-HL-009",
+    "DB-HL-032"
+   ],
+   "linked_rules": [],
+   "cited_rbi": [
+    "RBI-CB-CREDIT-FAC-2025:111",
+    "RBI-CB-CREDIT-FAC-2025:113"
+   ],
+   "model": "claude-haiku-5-5",
+   "prompt_version": "answer-v7",
+   "cost_usd": 0.001141,
+   "latency_ms": 6628,
+   "checks": {
+    "action": "pass",
     "first": []
    },
    "rules": []

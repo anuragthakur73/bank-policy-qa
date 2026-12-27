@@ -34,7 +34,8 @@ SHOW = [
      "Code checks every answer against what the search supplied. The first draft named RBI paragraph 34, which the search had not supplied. The second draft dropped it and passed.", None, ""),
     ("p01", "What it got wrong", "It took an example for a fact", "Partly wrong", 0,
      "The 80% and the Rs 44 lakh are right. “Since the plot price is Rs 20 lakh” is not: the question never gives a plot price. The figure comes from the worked example inside the bank's rule. "
-     "The checker noted the odd figures but let the answer through, and the test counted the 80% as right. It is not fixed.", None, ""),
+     "The checker noted the odd figures but let the answer through, and the test counted the 80% as right. It was fixed on 27 December: the AI no longer sees the example, and code sends back an amount nobody gave. The question was then asked ten more times, and no made-up price came back.",
+     "p01-after", "The same question after the fix"),
     ("v04-first", "What it got wrong", "The wrong loan's limit", "Wrong", 0,
      "The question is about a loan against property. The answer uses RBI's 75% limit for home loans, which doesn't apply. It was fixed the same evening by keeping RBI's home-loan paragraphs out of answers about other loans.",
      "v04", "The same question after the fix"),
@@ -54,7 +55,7 @@ def view(r: dict, rules: dict) -> dict:
             "why": [c["detail"] for c in r["checks"]["first"] if c["severity"] == "fail"],
             "rules": [{"id": k.split("@")[0], "v": k.split("@")[1]} | rules[k] for k in r["rules"]],
             "rbi": [f"Paragraph {c.split(':')[1]}, {RBI[c.split(':')[0]]}" for c in r["cited_rbi"]],
-            "when": f"{day(r['recorded'])}, {r['recorded'][11:16]}", "secs": round(r["latency_ms"] / 1000, 1), "cost": round(r["cost_usd"] * 100, 2)}
+            "when": ", ".join(filter(None, [day(r["recorded"]), r["recorded"][11:16]])), "secs": round(r["latency_ms"] / 1000, 1), "cost": round(r["cost_usd"] * 100, 2)}
 
 def scores() -> dict:
     rep = load(f"eval/reports/{LAST}")
@@ -66,7 +67,7 @@ def scores() -> dict:
     rule, rbi = n("rule_cited"), n("cited_ok")
     return {"tiles": [[f"{rule[0]} of {rule[1]}", "cited the right bank rule"], [f"{rbi[0]} of {rbi[1]}", "cited the right RBI paragraph"],
                       [f"{len(should)} of {len(should)}", f"rightly refused, and none of the other {len(rows) - len(should)}"],
-                      [f"{s['median_latency_s']} s", f"typical wait. All {len(rows)} answers cost {s['total_cost_usd'] * 100:.0f} US cents"]], "n": len(rows)}
+                      [f"{s['median_latency_s']} s", f"typical wait. All {len(rows)} answers cost {s['total_cost_usd'] * 100:.0f} US cents"]], "n": len(rows), "on": day(LAST)}
 
 def data() -> dict:
     d = load("gallery/recorded.json")

@@ -1,6 +1,6 @@
 # ADR-027: Amounts nobody gave
 
-Date: 27 Dec 2026 · Status: proposed (accept after a live run)
+Date: 27 Dec 2026 · Status: accepted
 
 ## Problem
 On 28 Nov 2026 p01 answered "Since the plot price is Rs 20 lakh ...". The customer never gave a plot price. The figure is
@@ -21,7 +21,17 @@ from the worked example inside rule DB-HL-032. The checker only warned about it,
 - Everything else it flags looks like an amount quoted from RBI. RBI's text is not in the repo, so that is unproven: a false
   alarm would show as an extra rewrite or refusal in the live run.
 
+## Evidence (live, 27 Dec 2026, USD 0.10, `golden_v2_5` once and p01 ten times)
+- p01: no invented amount in 10 of 10. p18: says the plot price is missing.
+- p19 was **wrongly refused**: the check did not accept 80% of 30 + 60. Corrected the same night. Both logged p19 drafts pass
+  the corrected check, so the first would now be shown. p19 itself has not been run live again.
+- l06, v07 and k01 failed because the test set still expected a LAP score of 720; the rule is 700 since 4 Dec. Rows updated.
+- The stored report keeps the scores as they came out that night: rules cited 53/54, refusals 78/79, key figures 38/42.
+- The corrected check, replayed offline over 1,261 logged answers with RBI's text, flags only p01's mistake of 28 Nov and the 19
+  old i02 answers that quoted the example.
+
 ## Limits
+- A retry can run into the token limit: p19's second draft was cut off mid-sentence.
 - Rupee amounts only. An invented age or number of years is still a warning.
 - A wrong amount that happens to follow from the question's figures passes.
 - i02 loses its worked example.

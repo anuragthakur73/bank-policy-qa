@@ -16,9 +16,8 @@ where the assistant asks, refuses, masks or rewrites, and three that went wrong.
 
 ## Found while choosing the answers
 p01 in the last run (28 Nov, 15:50) states a plot price of Rs 20 lakh that the question never gives. It comes from the
-worked example inside DB-HL-032. The checker only warned about the figures, and `answer_ok` passed on "80%". Not
-fixed. Fix ideas: keep worked examples out of the text sent to the model, and test on questions whose figures
-differ from the rule's example.
+worked example inside DB-HL-032. The checker only warned about the figures, and `answer_ok` passed on "80%". Fixed
+in ADR-027; the page shows the wrong answer and the one after the fix.
 
 ## Alternatives considered
 1. Host the Streamlit app: every visitor would cost money and need limits on use.
