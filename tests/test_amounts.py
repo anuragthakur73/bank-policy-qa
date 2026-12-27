@@ -34,6 +34,8 @@ def test_the_recorded_mistake_is_caught():
     ("The maximum FOIR is 55%, so at most Rs 44,000 of obligations.", "Net monthly income is Rs 80,000. What is the maximum FOIR?"),
     ("The limit is 65%, so the flat must be worth about Rs 1.23 crore.", "Maximum LTV on a flat for a loan of Rs 80 lakh?"),
     ("The plot part is capped at 80% of Rs 30 lakh, Rs 24 lakh.", "The plot costs Rs 30 lakh. How much can go towards it?"),
+    ("The combined cost is Rs 90 lakh and 80% of it is Rs 72 lakh. The plot part is at most Rs 24 lakh.",       # p19, wrongly refused live
+     "A composite loan of Rs 60 lakh: the plot costs Rs 30 lakh and the construction estimate is Rs 60 lakh."),
     ("The band between ₹30 and ₹75 lakh is capped at 80%.", "Maximum LTV for Rs 50 lakh?"),
 ])
 def test_arithmetic_and_sources_pass(answer, question):
@@ -65,7 +67,7 @@ def test_the_model_never_sees_the_example(monkeypatch):
     assert "20 lakh" not in json.dumps(ctx["results"]) and "20 lakh" not in ctx["hits"][0]["text"]
     assert "Example" in row["text"]                   # /v1/retrieve still gives the whole rule
 
-def test_golden_v2_5_adds_two_and_keeps_the_rest():
+def test_golden_v2_5_changes():                       # p01: new must_not_contain; the LAP score rule went from 720 to 700 on 4 Dec
     load = lambda v: {r["id"]: r for r in map(json.loads, open(f"eval/golden_{v}.jsonl", encoding="utf-8"))}
     old, new = load("v2_4"), load("v2_5")
-    assert set(new) - set(old) == {"p18", "p19"} and [i for i in old if old[i] != new[i]] == ["p01"]
+    assert set(new) - set(old) == {"p18", "p19"} and {i for i in old if old[i] != new[i]} == {"p01", "l06", "v07", "k01"}

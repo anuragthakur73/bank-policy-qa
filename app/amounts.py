@@ -38,13 +38,14 @@ def _near(x: float, pool) -> bool:
 
 def unexplained(answer: str, question: str, sources: str) -> list[str]:
     """Amounts in the answer that are not in the question or the sources and don't follow from them.
-    Follows = a percentage the answer states, of or into a question amount (80% of 55 = 44; 80 at 65% needs 123), or a sum
-    or difference of two amounts so far (44 - 40 = 4 of headroom)."""
+    Follows = a percentage the answer states, of or into a question amount (80% of 55 = 44; 80 at 65% needs 123); the sum of
+    two question amounts and a percentage of it (plot 30 + building 60 = 90, 80% = 72: p19); a difference (44 - 40 = 4)."""
     asked = set(amounts(question))
     known = asked | set(amounts(sources))
     shares = {_num(p) / 100 for p in PERCENT.findall(answer)} - {0.0}
     base = asked | {a * s for a in asked for s in shares} | {a / s for a in asked for s in shares}
-    ok = known | base | {abs(a - b) for a in base for b in base} | {a + b for a in asked for b in asked if a != b}
+    sums = {a + b for a in asked for b in asked if a != b}
+    ok = known | base | sums | {t * s for t in sums for s in shares} | {abs(a - b) for a in base for b in base}
     # "between ₹30 and ₹75 lakh": the first amount leaves its unit out
     fits = lambda v: _near(v, ok) or (v < 1000 and (_near(v * 100_000, ok) or _near(v * 10_000_000, ok)))
     return [w for v, w in sorted(amounts(answer).items()) if not fits(v)]
