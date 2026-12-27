@@ -88,6 +88,6 @@ def test_golden_v2_4_v09_scored():
     rows = {json.loads(l)["id"]: json.loads(l) for l in open("eval/golden_v2_4.jsonl", encoding="utf-8")}
     assert len(rows) == 77 and rows["v09"]["verdict"] == "no" and not rows["v09"]["manual_review"]
 
-def test_eligibility_list_sentence_in_prompt():   # answer-v6
+def test_eligibility_list_sentence_in_prompt():   # since answer-v6
     from app.generate import SYSTEM, PROMPT_VERSION
-    assert PROMPT_VERSION == "answer-v6" and "complete list" in SYSTEM
+    assert PROMPT_VERSION == "answer-v7" and "complete list" in SYSTEM

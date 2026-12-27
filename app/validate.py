@@ -9,6 +9,7 @@
 import re
 from app import policy_versions as pv
 from app.rbi_scope import applies
+from app.amounts import unexplained
 
 RULE_ID = re.compile(r"\bDB-[A-Z]+-\d{3}\b")
 # "para 111", "paragraph 44", "paras 352 and 353", "paragraphs 114-118", "CF 111", "RBC para 353"
@@ -100,6 +101,10 @@ def validate(text: str, cites: list[dict], hits: list[dict], products, as_on, qu
     for n in sorted(figures(text)):
         if not _has_number(n, sources):
             add("figure_not_in_sources", "warn", f"figure {n} is not in the cited sources or the question")
+    # ADR-027 (p01, 28 Nov): an amount nobody gave, stated as the customer's. Checked against everything retrieved, not only
+    # what was cited, and arithmetic on the question's own amounts is allowed.
+    for a in unexplained(text, question, " ".join(h["text"] for h in hits)):
+        add("amount_not_given", "fail", f"states {a}, which is not in the question or the results and does not follow from them")
     return issues
 
 SHORT = {"RBI-CB-CREDIT-FAC-2025": "CF", "RBI-CB-RBC-2025": "RBC"}

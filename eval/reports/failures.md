@@ -192,3 +192,10 @@ generation (right clause retrieved but answer/citation wrong), refusal (refused 
   (ADR-017 links only named_retrieved_not_cited) - open.
 - Note for the S3 report: the 27 Nov 21:49/21:57 report files say headline 22/24 (c07, x04); the Week 5 summary's
   22/22 is after the scorer fix in 87780b8. The report page must rescore from rows, not copy stored summaries.
+
+## 27 Dec 2026 - p01, run of 28 Nov 15:56 (found while choosing answers for the public page)
+- WRONG, scored as right: "Since the plot price is Rs 20 lakh ..." The customer gave no plot price; 20, 35 and 16 lakh are the worked
+  example inside DB-HL-032. 1 of 3 answer-v6 runs. The checker logged four figure warnings and let it through; answer_ok
+  passed on "80%", and only rule_cited failed.
+- The question's own total, Rs 55 lakh, is the example's total too, so the test invited the mistake.
+- Fix (ADR-027): the model gets the rule without its example; amount_not_given blocks; golden_v2_5 with amounts_ok, p18, p19.

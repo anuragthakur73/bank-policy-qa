@@ -10,6 +10,7 @@ from app.retrieve import CONTRACT_VERSION, RETRIES, count_sdk_retries
 from app.search import search
 from app.validate import validate, blocking, named_refs
 from app.pii import mask
+from app.amounts import without_example
 from app import product as prod
 from app import policy_versions as pv
 
@@ -18,7 +19,7 @@ from functools import lru_cache
 def _client():          # created on first use: importing this module (API, tests) needs no API key
     return anthropic.Anthropic()
 count_sdk_retries("anthropic._base_client", "anthropic")   # hidden API retries show up in the audit log
-PROMPT_VERSION = "answer-v6"   # v6 (Week 6 S1, v09): an eligibility list in a Demo Bank rule is complete; v5 (ADR-017): retry note says not to name sources outside the results; v4 (Week 5 S2): Car Loan added to the product list; v3 (ADR-009): rules labelled by product; per-product answers
+PROMPT_VERSION = "answer-v7"   # v7 (ADR-027): rules reach the model without their worked example; retry note says not to assume amounts; v6 (Week 6 S1, v09): an eligibility list in a Demo Bank rule is complete; v5 (ADR-017): retry note says not to name sources outside the results; v4 (Week 5 S2): Car Loan added to the product list; v3 (ADR-009): rules labelled by product; per-product answers
 REFUSAL = "Not covered by the indexed documents."
 SYSTEM = ("You answer questions from Indian bank lending staff using ONLY the search results provided. "
           "There are two kinds of result. 'DEMO BANK RULE' results are the policy of Demo Bank, a fictional bank: "
@@ -119,7 +120,8 @@ def _ask(model: str, results: list, q: str, hits: list, retry_note: list | None 
                         + "; ".join(i["detail"] for i in retry_note) + ". Answer again from the same results. Cite a "
                         "result for every rule ID and RBI paragraph you name, and use only rules and clauses that "
                         "apply to the product and date asked about. Do not name any rule ID or RBI paragraph that is "
-                        "not among the results; if a source is not in the results, leave it out."})
+                        "not among the results; if a source is not in the results, leave it out. Do not assume an "
+                        "amount the question does not give: say that it is missing."})
     # Haiku 5.5 thinks by default (effort "medium") and thinking tokens count against max_tokens,
     # so a tight cap can end the reply before any answer text. Low effort is enough for grounded Q&A.
     msg = _client().messages.create(model=model, max_tokens=2000, system=SYSTEM, output_config={"effort": "low"},
@@ -152,7 +154,8 @@ def _prepare(q: str, k: int, layers, product, as_on) -> dict:
     q, pii_found = mask(q)
     timings, before = {}, dict(RETRIES)
     found = search(q, k, layers=layers, product=product, as_on=as_on, timings=timings)
-    hits = _sources(found["rows"])
+    # ADR-027: a worked example's figures were once taken for the customer's, so the model and the checks get the rule without it
+    hits = [{**h, "text": without_example(h["text"])} if h.get("layer") == "policy" else h for h in _sources(found["rows"])]
     return {"t0": t0, "rid": rid, "q": q, "pii_found": pii_found, "timings": timings, "before": before,
             "found": found, "as_on": found["as_on"], "products": found["products"],
             # RBI search results in rank order BEFORE de-duplication with traced paragraphs (the eval scores this)

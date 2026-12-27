@@ -192,6 +192,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 | [024](docs/adr/024-1b-snapshot-drift-ci.md) | CI job: fail when Project 1B's saved rules no longer match this repo's `/v1/rules` | accepted |
 | [025](docs/adr/025-business-loan-draft.md) | Draft business-loan rules: served by `/v1/rules`, kept out of answers and the index | proposed |
 | [026](docs/adr/026-recorded-answers-page.md) | Public page of recorded answers, misses included; RBI paragraphs named, not linked | accepted |
+| [027](docs/adr/027-amounts-nobody-gave.md) | Rule examples kept from the model; an answer with an amount nobody gave is sent back | proposed: live run pending |
 
 ## What went wrong, and what it taught
 

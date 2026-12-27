@@ -25,6 +25,8 @@
 #               "not clearly yes ... is not among these categories" passed a must_contain check but is not a "No")
 #   named_not_cited (summary, ADR-020 deferred) bank-rule questions answered with NO Demo Bank rule cited although a retrieved rule was
 #               named and linked by the system. Revisit ADR-020 if this is ever non-empty.
+#   amounts_ok  every rupee amount in the answer comes from the question or the sources or follows from them, and none of the
+#               row's must_not_contain items appears (ADR-027: p01 said "80%" and also made up a plot price)
 #   manual      manual_review questions (policy gaps): answer recorded, NOT auto-scored except rule_hit
 #   timings     per-stage ms from the audit record (Week 3); retrieval mode from env RETRIEVAL_MODE (default hybrid)
 #   clarify_ok  asked a clarifying question exactly when expected (S4, ADR-018). Row field "clarify": "always" (asks in
@@ -68,7 +70,7 @@ def first_figure(text: str, question: str = ""):
             return n
     return None
 
-GOLDEN = sys.argv[1] if len(sys.argv) > 1 else "eval/golden_v2_4.jsonl"   # Week 6 S1
+GOLDEN = sys.argv[1] if len(sys.argv) > 1 else "eval/golden_v2_5.jsonl"   # ADR-027
 prefix = lambda rid: rid.rsplit("-", 1)[0]          # DB-HL-004 -> DB-HL
 rows = [json.loads(l) for l in open(GOLDEN, encoding="utf-8")]
 out = []
@@ -107,6 +109,8 @@ for r in rows:
                          if rules and not ref else None,
            "answer_ok": all(any(a.lower() in text.lower() for a in m.split("|")) for m in must)
                         if must and not ref and not manual else None,
+           "amounts_ok": None if rec["refused"] else not any(m.lower() in text.lower() for m in r.get("must_not_contain", []))
+                         and not any(i["check"] == "amount_not_given" for i in rec["validation"].get("second", rec["validation"]["first"])),
            "refusal_ok": None if manual else rec["refused"] == ref,
            "headline_ok": first_figure(model_text, r["question"]) == r["headline"].replace(",", "") if r.get("headline") and not ref else None,
            "first_figure": first_figure(model_text, r["question"]),
@@ -120,18 +124,18 @@ for r in rows:
            "issues": [f'{i["severity"]}:{i["check"]}: {i["detail"]}' for i in rec["validation"]["first"]], "products": rec["products"], "product_source": rec["product_source"],
            "retrieved_rbi": got, "retrieved_rules": pol, "cited": sorted(cited),
            "cited_rules": rec.get("cited_rules", []), "linked_rules": rec.get("linked_rules", []),
-           "answer": text[:400], "expected_answer": r.get("expected_answer"),
+           "answer": text, "expected_answer": r.get("expected_answer"),
            "cost_usd": rec["cost_usd"], "latency_ms": rec["latency_ms"],
            "timings_ms": rec["timings_ms"], "retries": rec["retries"],
            "clarify_ok": (asked == want_ask) if (want_ask or asked or r.get("clarify") == "never") else None,
            "asked": asked, "clarifying_question": first_q}
     out.append(row)
-    bad = [k for k in ("cited_ok", "rule_cited", "product_ok", "answer_ok", "headline_ok", "verdict_ok", "version_ok", "notice_ok", "pii_ok",
+    bad = [k for k in ("cited_ok", "rule_cited", "product_ok", "answer_ok", "amounts_ok", "headline_ok", "verdict_ok", "version_ok", "notice_ok", "pii_ok",
                        "refusal_ok", "clarify_ok") if row[k] is False]
     print("MAN" if manual else ("OK " if not bad else "BAD"), r["id"], "| rules", pol, "cited", row["cited_rules"], "| rbi", got,
           "cited", row["cited"], ("| FAILED " + ",".join(bad)) if bad else "")
 
-METRICS = ("hit_at_5", "in_context", "cited_ok", "rule_hit", "rule_cited", "rule_linked", "product_ok", "answer_ok", "headline_ok", "verdict_ok",
+METRICS = ("hit_at_5", "in_context", "cited_ok", "rule_hit", "rule_cited", "rule_linked", "product_ok", "answer_ok", "amounts_ok", "headline_ok", "verdict_ok",
            "version_ok", "notice_ok", "pii_ok", "refusal_ok", "clarify_ok")
 def score(k, sub=None):
     vals = [o[k] for o in (sub or out) if o[k] is not None]

@@ -118,5 +118,6 @@ def test_refusal_with_extra_remarks():                    # g010
 
 def test_uncited_answer_and_leaked_markup_block():       # g001, 26 Nov
     t = 'The maximum LTV is 80%: <span index="10-1">> 2.5 lakh & <= 5 lakh: 80 per cent</span>.'
-    assert checks(validate(t, [], HITS, HL, JAN)) == ["citation_markup_in_text", "no_citations"]
+    gold = rbi("44", "44. LTV: above ₹2.5 lakh and up to ₹5 lakh, 80 per cent.")
+    assert checks(validate(t, [], HITS + [gold], HL, JAN)) == ["citation_markup_in_text", "no_citations"]
     assert "no_citations" not in checks(validate(GOOD, GOOD_CITES, HITS, HL, JAN))
