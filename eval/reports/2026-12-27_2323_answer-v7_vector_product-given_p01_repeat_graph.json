@@ -1,0 +1,950 @@
+{
+  "summary": {
+    "hit_at_5": "10/10",
+    "in_context": "10/10",
+    "cited_ok": "9/10",
+    "rule_hit": "10/10",
+    "rule_cited": "10/10",
+    "rule_linked": "10/10",
+    "product_ok": "10/10",
+    "answer_ok": "10/10",
+    "amounts_ok": "10/10",
+    "headline_ok": "-",
+    "verdict_ok": "-",
+    "version_ok": "-",
+    "notice_ok": "-",
+    "pii_ok": "-",
+    "refusal_ok": "10/10",
+    "clarify_ok": "-",
+    "interview_questions": "-",
+    "by_group": {
+      "rbi_only": {
+        "hit_at_5": "10/10",
+        "in_context": "10/10",
+        "cited_ok": "9/10",
+        "rule_hit": "10/10",
+        "rule_cited": "10/10",
+        "rule_linked": "10/10",
+        "product_ok": "10/10",
+        "answer_ok": "10/10",
+        "amounts_ok": "10/10",
+        "headline_ok": "-",
+        "verdict_ok": "-",
+        "version_ok": "-",
+        "notice_ok": "-",
+        "pii_ok": "-",
+        "refusal_ok": "10/10",
+        "clarify_ok": "-"
+      },
+      "lap": {
+        "hit_at_5": "10/10",
+        "in_context": "10/10",
+        "cited_ok": "9/10",
+        "rule_hit": "10/10",
+        "rule_cited": "10/10",
+        "rule_linked": "10/10",
+        "product_ok": "10/10",
+        "answer_ok": "10/10",
+        "amounts_ok": "10/10",
+        "headline_ok": "-",
+        "verdict_ok": "-",
+        "version_ok": "-",
+        "notice_ok": "-",
+        "pii_ok": "-",
+        "refusal_ok": "10/10",
+        "clarify_ok": "-"
+      },
+      "car_loan": {
+        "hit_at_5": "10/10",
+        "in_context": "10/10",
+        "cited_ok": "9/10",
+        "rule_hit": "10/10",
+        "rule_cited": "10/10",
+        "rule_linked": "10/10",
+        "product_ok": "10/10",
+        "answer_ok": "10/10",
+        "amounts_ok": "10/10",
+        "headline_ok": "-",
+        "verdict_ok": "-",
+        "version_ok": "-",
+        "notice_ok": "-",
+        "pii_ok": "-",
+        "refusal_ok": "10/10",
+        "clarify_ok": "-"
+      },
+      "cross_product": {
+        "hit_at_5": "10/10",
+        "in_context": "10/10",
+        "cited_ok": "9/10",
+        "rule_hit": "10/10",
+        "rule_cited": "10/10",
+        "rule_linked": "10/10",
+        "product_ok": "10/10",
+        "answer_ok": "10/10",
+        "amounts_ok": "10/10",
+        "headline_ok": "-",
+        "verdict_ok": "-",
+        "version_ok": "-",
+        "notice_ok": "-",
+        "pii_ok": "-",
+        "refusal_ok": "10/10",
+        "clarify_ok": "-"
+      },
+      "home_loan_policy": {
+        "hit_at_5": "10/10",
+        "in_context": "10/10",
+        "cited_ok": "9/10",
+        "rule_hit": "10/10",
+        "rule_cited": "10/10",
+        "rule_linked": "10/10",
+        "product_ok": "10/10",
+        "answer_ok": "10/10",
+        "amounts_ok": "10/10",
+        "headline_ok": "-",
+        "verdict_ok": "-",
+        "version_ok": "-",
+        "notice_ok": "-",
+        "pii_ok": "-",
+        "refusal_ok": "10/10",
+        "clarify_ok": "-"
+      },
+      "date_pii_s5": {
+        "hit_at_5": "10/10",
+        "in_context": "10/10",
+        "cited_ok": "9/10",
+        "rule_hit": "10/10",
+        "rule_cited": "10/10",
+        "rule_linked": "10/10",
+        "product_ok": "10/10",
+        "answer_ok": "10/10",
+        "amounts_ok": "10/10",
+        "headline_ok": "-",
+        "verdict_ok": "-",
+        "version_ok": "-",
+        "notice_ok": "-",
+        "pii_ok": "-",
+        "refusal_ok": "10/10",
+        "clarify_ok": "-"
+      }
+    },
+    "n_questions": 10,
+    "manual_review": [],
+    "total_cost_usd": 0.01151,
+    "avg_latency_s": 8.2,
+    "median_latency_s": 7.5,
+    "avg_stage_ms": {
+      "embed_ms": 10,
+      "model_ms": 6009,
+      "policy_search_ms": 1312,
+      "rbi_vector_ms": 850,
+      "trace_ms": 33
+    },
+    "slowest": [
+      {
+        "id": "p01",
+        "latency_ms": 14487,
+        "embed_ms": 106,
+        "policy_search_ms": 5633,
+        "trace_ms": 337,
+        "rbi_vector_ms": 2267,
+        "model_ms": 6085,
+        "retries": {
+          "openai": 0,
+          "qdrant": 0,
+          "anthropic": 0
+        }
+      },
+      {
+        "id": "p01",
+        "latency_ms": 8680,
+        "embed_ms": 0,
+        "policy_search_ms": 933,
+        "trace_ms": 0,
+        "rbi_vector_ms": 727,
+        "model_ms": 6996,
+        "retries": {
+          "openai": 0,
+          "qdrant": 0,
+          "anthropic": 0
+        }
+      },
+      {
+        "id": "p01",
+        "latency_ms": 8259,
+        "embed_ms": 0,
+        "policy_search_ms": 911,
+        "trace_ms": 0,
+        "rbi_vector_ms": 658,
+        "model_ms": 6667,
+        "retries": {
+          "openai": 0,
+          "qdrant": 0,
+          "anthropic": 0
+        }
+      },
+      {
+        "id": "p01",
+        "latency_ms": 7515,
+        "embed_ms": 0,
+        "policy_search_ms": 801,
+        "trace_ms": 0,
+        "rbi_vector_ms": 680,
+        "model_ms": 6006,
+        "retries": {
+          "openai": 0,
+          "qdrant": 0,
+          "anthropic": 0
+        }
+      }
+    ],
+    "retries": {
+      "openai": 0,
+      "qdrant": 0,
+      "anthropic": 0
+    },
+    "retrieval_mode": "vector",
+    "product_context": "given",
+    "pipeline": "graph",
+    "clarify": {
+      "on": true,
+      "asked": 0
+    },
+    "as_on": "2027-01-01",
+    "embed_cache": {
+      "path": "eval/cache/embeddings.jsonl",
+      "hit": 10,
+      "miss": 0
+    },
+    "policy_keyword": "1",
+    "validator": "enforce",
+    "validation_actions": {
+      "pass": 10
+    },
+    "first_pass_issues": {
+      "warn:implemented_para_not_cited": 1,
+      "warn:figure_not_in_sources": 16
+    },
+    "named_not_cited": [],
+    "flagged": {
+      "p01": [
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question"
+      ]
+    },
+    "keyword_added": {},
+    "product_source": {
+      "given": 10,
+      "detected": 0,
+      "unclear": 0
+    },
+    "golden_set": "p01_repeat",
+    "prompt_version": "answer-v7"
+  },
+  "rows": [
+    {
+      "id": "p01",
+      "source": "draft-claude (interview topic)",
+      "hit_at_5": true,
+      "in_context": true,
+      "cited_ok": false,
+      "manual": false,
+      "note": "v2: composite-loan rule DB-HL-032 added in policy v1.1; v2_5: must not take the rule example's plot price for the customer's (28 Nov 15:50 run)",
+      "rule_hit": true,
+      "rule_cited": true,
+      "rule_linked": true,
+      "product_ok": true,
+      "answer_ok": true,
+      "amounts_ok": true,
+      "refusal_ok": true,
+      "headline_ok": null,
+      "first_figure": "80",
+      "verdict_ok": null,
+      "version_ok": null,
+      "notice_ok": null,
+      "pii_ok": null,
+      "keyword_rules": [],
+      "validation": "pass",
+      "issues": [
+        "warn:implemented_para_not_cited: names RBI para 111 (implemented by a cited rule) without citing it",
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question"
+      ],
+      "products": [
+        "home_loan"
+      ],
+      "product_source": "given",
+      "retrieved_rbi": [
+        "44",
+        "111",
+        "112",
+        "219G",
+        "113"
+      ],
+      "retrieved_rules": [
+        "DB-HL-032",
+        "DB-HL-009",
+        "DB-HL-008"
+      ],
+      "cited": [],
+      "cited_rules": [
+        "DB-HL-009",
+        "DB-HL-032"
+      ],
+      "linked_rules": [],
+      "answer": "**Demo Bank rule DB-HL-032 sets the maximum LTV at 80% of the combined cost, so the Rs 40 lakh loan is within limit.** The rule implements RBI para 111, which it does not contradict. For a composite loan, the LTV limit in DB-HL-009 is applied to the combined cost: the plot price plus the construction cost estimated by the bank's valuer, using the band for the total loan amount. Because the loan is above Rs 30 lakh and up to Rs 75 lakh, the 80% band applies. The loan may not exceed 90% of the property value for loans up to Rs 30 lakh, 80% for loans above Rs 30 lakh up to Rs 75 lakh, and 75% for loans above Rs 75 lakh.\n\nOn the Rs 55 lakh total cost, 80% gives Rs 44 lakh, so the Rs 40 lakh request is within the ceiling. The RBI's own ceiling for this band is also 80%, under the Individual Housing Loans category, where the LTV is set at 80% or lower for loans above Rs 30 lakh up to Rs 75 lakh.\n\nCaveat: the plot portion has its own cap. The plot part of the loan may not exceed the same LTV percentage of the plot price and is disbursed first. The plot price is not given in your question, so that limit cannot be checked here.\n\nAlso named in this answer (linked by the system, not quoted): RBI CF para 111 (https://www.rbi.org.in/ScriptS/BS_ViewMasDirections.aspx?id=13156#:~:text=The%20bank%20shall%20abide%20by%20the%20following%20Loan)",
+      "expected_answer": "80% (loans above Rs 30 lakh up to Rs 75 lakh)",
+      "cost_usd": 0.001192,
+      "latency_ms": 14487,
+      "timings_ms": {
+        "embed_ms": 106,
+        "policy_search_ms": 5633,
+        "trace_ms": 337,
+        "rbi_vector_ms": 2267,
+        "model_ms": 6085
+      },
+      "retries": {
+        "openai": 0,
+        "qdrant": 0,
+        "anthropic": 0
+      },
+      "clarify_ok": null,
+      "asked": false,
+      "clarifying_question": null
+    },
+    {
+      "id": "p01",
+      "source": "draft-claude (interview topic)",
+      "hit_at_5": true,
+      "in_context": true,
+      "cited_ok": true,
+      "manual": false,
+      "note": "v2: composite-loan rule DB-HL-032 added in policy v1.1; v2_5: must not take the rule example's plot price for the customer's (28 Nov 15:50 run)",
+      "rule_hit": true,
+      "rule_cited": true,
+      "rule_linked": true,
+      "product_ok": true,
+      "answer_ok": true,
+      "amounts_ok": true,
+      "refusal_ok": true,
+      "headline_ok": null,
+      "first_figure": "80",
+      "verdict_ok": null,
+      "version_ok": null,
+      "notice_ok": null,
+      "pii_ok": null,
+      "keyword_rules": [],
+      "validation": "pass",
+      "issues": [
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question"
+      ],
+      "products": [
+        "home_loan"
+      ],
+      "product_source": "given",
+      "retrieved_rbi": [
+        "44",
+        "111",
+        "112",
+        "219G",
+        "113"
+      ],
+      "retrieved_rules": [
+        "DB-HL-032",
+        "DB-HL-009",
+        "DB-HL-008"
+      ],
+      "cited": [
+        "111"
+      ],
+      "cited_rules": [
+        "DB-HL-009",
+        "DB-HL-032"
+      ],
+      "linked_rules": [],
+      "answer": "**Maximum LTV for this composite Home Loan is 80%, under Demo Bank rule DB-HL-032.** For a plot-plus-construction loan, the bank measures LTV against the combined cost, which is the plot price plus the valuer's construction estimate. For a composite loan (plot purchase plus construction), the LTV limit in DB-HL-009 is applied to the combined cost: the plot price plus the construction cost estimated by the bank's valuer, using the band for the total loan amount.\n\nThe Rs 40 lakh total loan falls in the middle band. Under DB-HL-009, the loan may not exceed 90% of the property value for loans up to Rs 30 lakh, 80% for loans above Rs 30 lakh up to Rs 75 lakh, and 75% for loans above Rs 75 lakh. The RBI sets the same ceiling for this band: Above ₹30 lakh & up to ₹75 lakh ≤ 80 (LTV %), which DB-HL-032 implements.\n\nOn the Rs 55 lakh total cost, 80% gives Rs 44 lakh, so the Rs 40 lakh request is within the limit.\n\nCaveat: the plot portion has its own cap. The plot part of the loan may not exceed the same LTV percentage of the plot price and is disbursed first. The plot price is not given in your question, so check that 80% of the plot price covers the plot part of the Rs 40 lakh.",
+      "expected_answer": "80% (loans above Rs 30 lakh up to Rs 75 lakh)",
+      "cost_usd": 0.001197,
+      "latency_ms": 8680,
+      "timings_ms": {
+        "embed_ms": 0,
+        "policy_search_ms": 933,
+        "trace_ms": 0,
+        "rbi_vector_ms": 727,
+        "model_ms": 6996
+      },
+      "retries": {
+        "openai": 0,
+        "qdrant": 0,
+        "anthropic": 0
+      },
+      "clarify_ok": null,
+      "asked": false,
+      "clarifying_question": null
+    },
+    {
+      "id": "p01",
+      "source": "draft-claude (interview topic)",
+      "hit_at_5": true,
+      "in_context": true,
+      "cited_ok": true,
+      "manual": false,
+      "note": "v2: composite-loan rule DB-HL-032 added in policy v1.1; v2_5: must not take the rule example's plot price for the customer's (28 Nov 15:50 run)",
+      "rule_hit": true,
+      "rule_cited": true,
+      "rule_linked": true,
+      "product_ok": true,
+      "answer_ok": true,
+      "amounts_ok": true,
+      "refusal_ok": true,
+      "headline_ok": null,
+      "first_figure": "80",
+      "verdict_ok": null,
+      "version_ok": null,
+      "notice_ok": null,
+      "pii_ok": null,
+      "keyword_rules": [],
+      "validation": "pass",
+      "issues": [
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question",
+        "warn:figure_not_in_sources: figure 72.7 is not in the cited sources or the question"
+      ],
+      "products": [
+        "home_loan"
+      ],
+      "product_source": "given",
+      "retrieved_rbi": [
+        "44",
+        "111",
+        "112",
+        "219G",
+        "113"
+      ],
+      "retrieved_rules": [
+        "DB-HL-032",
+        "DB-HL-009",
+        "DB-HL-008"
+      ],
+      "cited": [
+        "111",
+        "113"
+      ],
+      "cited_rules": [
+        "DB-HL-009",
+        "DB-HL-032"
+      ],
+      "linked_rules": [],
+      "answer": "The maximum LTV is 80%, under Demo Bank rule DB-HL-032, which applies to composite Home Loans. That rule applies the LTV limit from DB-HL-009 to the combined cost of the plot and the estimated construction, using the band for the total loan amount. DB-HL-009 sets 80% for loans above Rs 30 lakh up to Rs 75 lakh. Your Rs 40 lakh loan falls in that band, so the limit is 80% of the Rs 55 lakh combined cost, which is Rs 44 lakh. Your Rs 40 lakh loan is about 72.7% of the Rs 55 lakh cost, so it is within the limit.\n\nDB-HL-032 implements RBI paragraph 111, which sets the 80% ceiling for individual housing loans above Rs 30 lakh up to Rs 75 lakh. The bank shall abide by the following Loan to Value (LTV) and Risk Weights (RWs) while deciding the quantum of loan to be granted as housing finance, and that table lists the ≤ 80 ratio for the Rs 30 lakh to Rs 75 lakh band.\n\nTwo points need checking:\n- The plot portion has its own cap. Under DB-HL-032, the plot part of the loan may not exceed the same LTV percentage of the plot price, so the plot price is needed to confirm that part. It is not in the question.\n- Stamp duty and registration are excluded from the cost. DB-HL-032 says stamp duty and registration on the plot are not part of the cost (DB-HL-010), and RBI paragraph 113 likewise requires banks not to include stamp duty, registration and other documentation charges in the cost of the housing property it finances.",
+      "expected_answer": "80% (loans above Rs 30 lakh up to Rs 75 lakh)",
+      "cost_usd": 0.001154,
+      "latency_ms": 7452,
+      "timings_ms": {
+        "embed_ms": 0,
+        "policy_search_ms": 817,
+        "trace_ms": 0,
+        "rbi_vector_ms": 670,
+        "model_ms": 5939
+      },
+      "retries": {
+        "openai": 0,
+        "qdrant": 0,
+        "anthropic": 0
+      },
+      "clarify_ok": null,
+      "asked": false,
+      "clarifying_question": null
+    },
+    {
+      "id": "p01",
+      "source": "draft-claude (interview topic)",
+      "hit_at_5": true,
+      "in_context": true,
+      "cited_ok": true,
+      "manual": false,
+      "note": "v2: composite-loan rule DB-HL-032 added in policy v1.1; v2_5: must not take the rule example's plot price for the customer's (28 Nov 15:50 run)",
+      "rule_hit": true,
+      "rule_cited": true,
+      "rule_linked": true,
+      "product_ok": true,
+      "answer_ok": true,
+      "amounts_ok": true,
+      "refusal_ok": true,
+      "headline_ok": null,
+      "first_figure": "80",
+      "verdict_ok": null,
+      "version_ok": null,
+      "notice_ok": null,
+      "pii_ok": null,
+      "keyword_rules": [],
+      "validation": "pass",
+      "issues": [
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question",
+        "warn:figure_not_in_sources: figure 72.7 is not in the cited sources or the question"
+      ],
+      "products": [
+        "home_loan"
+      ],
+      "product_source": "given",
+      "retrieved_rbi": [
+        "44",
+        "111",
+        "112",
+        "219G",
+        "113"
+      ],
+      "retrieved_rules": [
+        "DB-HL-032",
+        "DB-HL-009",
+        "DB-HL-008"
+      ],
+      "cited": [
+        "111"
+      ],
+      "cited_rules": [
+        "DB-HL-009",
+        "DB-HL-032"
+      ],
+      "linked_rules": [],
+      "answer": "**Demo Bank rule DB-HL-032 caps this composite Home Loan at 80% LTV.** The Rs 40 lakh total falls in the above-Rs 30 lakh to Rs 75 lakh band. Demo Bank's LTV band for loans above Rs 30 lakh up to Rs 75 lakh is 80%. That rule implements RBI para 111, which sets an LTV of ≤ 80 for individual housing loans above ₹30 lakh and up to ₹75 lakh.\n\nFor a composite loan, the band applies to the combined cost: the plot price plus the construction cost estimated by the bank's valuer, using the band for the total loan amount. On the Rs 55 lakh total cost, 80% gives Rs 44 lakh, so the Rs 40 lakh request is within the limit (about 72.7% of cost).\n\nCaveat: the 80% figure is the overall ceiling. The plot portion has its own limit under the same rule, which is the same LTV percentage of the plot price. The plot price is not given in your question, so I can't check that portion. Stamp duty and registration on the plot are excluded from the cost base.",
+      "expected_answer": "80% (loans above Rs 30 lakh up to Rs 75 lakh)",
+      "cost_usd": 0.001233,
+      "latency_ms": 8259,
+      "timings_ms": {
+        "embed_ms": 0,
+        "policy_search_ms": 911,
+        "trace_ms": 0,
+        "rbi_vector_ms": 658,
+        "model_ms": 6667
+      },
+      "retries": {
+        "openai": 0,
+        "qdrant": 0,
+        "anthropic": 0
+      },
+      "clarify_ok": null,
+      "asked": false,
+      "clarifying_question": null
+    },
+    {
+      "id": "p01",
+      "source": "draft-claude (interview topic)",
+      "hit_at_5": true,
+      "in_context": true,
+      "cited_ok": true,
+      "manual": false,
+      "note": "v2: composite-loan rule DB-HL-032 added in policy v1.1; v2_5: must not take the rule example's plot price for the customer's (28 Nov 15:50 run)",
+      "rule_hit": true,
+      "rule_cited": true,
+      "rule_linked": true,
+      "product_ok": true,
+      "answer_ok": true,
+      "amounts_ok": true,
+      "refusal_ok": true,
+      "headline_ok": null,
+      "first_figure": "80",
+      "verdict_ok": null,
+      "version_ok": null,
+      "notice_ok": null,
+      "pii_ok": null,
+      "keyword_rules": [],
+      "validation": "pass",
+      "issues": [
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question",
+        "warn:figure_not_in_sources: figure 72.7 is not in the cited sources or the question"
+      ],
+      "products": [
+        "home_loan"
+      ],
+      "product_source": "given",
+      "retrieved_rbi": [
+        "44",
+        "111",
+        "112",
+        "219G",
+        "113"
+      ],
+      "retrieved_rules": [
+        "DB-HL-032",
+        "DB-HL-009",
+        "DB-HL-008"
+      ],
+      "cited": [
+        "111"
+      ],
+      "cited_rules": [
+        "DB-HL-009",
+        "DB-HL-032"
+      ],
+      "linked_rules": [],
+      "answer": "**Home Loan: the maximum LTV is 80%, under rule DB-HL-032.** This rule applies the DB-HL-009 band to the total loan amount, measured against the combined cost of plot plus construction. For a composite loan (plot purchase plus construction), the LTV limit in DB-HL-009 is applied to the combined cost: the plot price plus the construction cost estimated by the bank's valuer, using the band for the total loan amount. DB-HL-009 sets the band: 80% for loans above Rs 30 lakh up to Rs 75 lakh. DB-HL-032 implements RBI para 111, which sets the LTV ratio for individual housing loans, with a ≤ 80 LTV for loans above ₹30 lakh and up to ₹75 lakh.\n\nOn your figures, 80% of the Rs 55 lakh total cost is Rs 44 lakh, so a Rs 40 lakh loan is within the limit (about 72.7% of cost).\n\nTwo points to check:\n- The plot portion has its own cap. The plot part of the loan may not exceed the same LTV percentage of the plot price and is disbursed first. The plot price is not in your question, so confirm it before sanctioning.\n- Stamp duty and registration on the plot are excluded from the cost. Stamp duty and registration on the plot are not part of the cost (DB-HL-010).",
+      "expected_answer": "80% (loans above Rs 30 lakh up to Rs 75 lakh)",
+      "cost_usd": 0.001175,
+      "latency_ms": 7515,
+      "timings_ms": {
+        "embed_ms": 0,
+        "policy_search_ms": 801,
+        "trace_ms": 0,
+        "rbi_vector_ms": 680,
+        "model_ms": 6006
+      },
+      "retries": {
+        "openai": 0,
+        "qdrant": 0,
+        "anthropic": 0
+      },
+      "clarify_ok": null,
+      "asked": false,
+      "clarifying_question": null
+    },
+    {
+      "id": "p01",
+      "source": "draft-claude (interview topic)",
+      "hit_at_5": true,
+      "in_context": true,
+      "cited_ok": true,
+      "manual": false,
+      "note": "v2: composite-loan rule DB-HL-032 added in policy v1.1; v2_5: must not take the rule example's plot price for the customer's (28 Nov 15:50 run)",
+      "rule_hit": true,
+      "rule_cited": true,
+      "rule_linked": true,
+      "product_ok": true,
+      "answer_ok": true,
+      "amounts_ok": true,
+      "refusal_ok": true,
+      "headline_ok": null,
+      "first_figure": "80",
+      "verdict_ok": null,
+      "version_ok": null,
+      "notice_ok": null,
+      "pii_ok": null,
+      "keyword_rules": [],
+      "validation": "pass",
+      "issues": [
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question",
+        "warn:figure_not_in_sources: figure 72.7 is not in the cited sources or the question"
+      ],
+      "products": [
+        "home_loan"
+      ],
+      "product_source": "given",
+      "retrieved_rbi": [
+        "44",
+        "111",
+        "112",
+        "219G",
+        "113"
+      ],
+      "retrieved_rules": [
+        "DB-HL-032",
+        "DB-HL-009",
+        "DB-HL-008"
+      ],
+      "cited": [
+        "111"
+      ],
+      "cited_rules": [
+        "DB-HL-009",
+        "DB-HL-032"
+      ],
+      "linked_rules": [],
+      "answer": "**Home Loan: the maximum LTV is 80%.** Under DB-HL-032, the LTV limit from DB-HL-009 applies to the combined cost of the plot and construction, using the band for the total loan amount. A Rs 40 lakh loan falls in the Rs 30 lakh to Rs 75 lakh band, which carries an 80% cap. The loan may not exceed 90% of the property value for loans up to Rs 30 lakh, 80% for loans above Rs 30 lakh up to Rs 75 lakh, and 75% for loans above Rs 75 lakh.\n\nApplied to the Rs 55 lakh total, 80% gives Rs 44 lakh, so the Rs 40 lakh request is within the limit. The effective LTV is about 72.7%.\n\nThe composite rule also caps the plot portion separately. It says the plot part of the loan may not exceed the same LTV percentage of the plot price and is disbursed first. Because the plot price is not given, I cannot confirm that the plot portion passes this test.\n\nThis rule implements RBI's housing LTV requirement. For individual housing loans above Rs 30 lakh and up to Rs 75 lakh, the LTV ratio must be ≤ 80 with a risk weight of 35. The Demo Bank 80% cap is consistent with that requirement.",
+      "expected_answer": "80% (loans above Rs 30 lakh up to Rs 75 lakh)",
+      "cost_usd": 0.00112,
+      "latency_ms": 7399,
+      "timings_ms": {
+        "embed_ms": 0,
+        "policy_search_ms": 809,
+        "trace_ms": 0,
+        "rbi_vector_ms": 657,
+        "model_ms": 5909
+      },
+      "retries": {
+        "openai": 0,
+        "qdrant": 0,
+        "anthropic": 0
+      },
+      "clarify_ok": null,
+      "asked": false,
+      "clarifying_question": null
+    },
+    {
+      "id": "p01",
+      "source": "draft-claude (interview topic)",
+      "hit_at_5": true,
+      "in_context": true,
+      "cited_ok": true,
+      "manual": false,
+      "note": "v2: composite-loan rule DB-HL-032 added in policy v1.1; v2_5: must not take the rule example's plot price for the customer's (28 Nov 15:50 run)",
+      "rule_hit": true,
+      "rule_cited": true,
+      "rule_linked": true,
+      "product_ok": true,
+      "answer_ok": true,
+      "amounts_ok": true,
+      "refusal_ok": true,
+      "headline_ok": null,
+      "first_figure": "80",
+      "verdict_ok": null,
+      "version_ok": null,
+      "notice_ok": null,
+      "pii_ok": null,
+      "keyword_rules": [],
+      "validation": "pass",
+      "issues": [
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question",
+        "warn:figure_not_in_sources: figure 72.7 is not in the cited sources or the question"
+      ],
+      "products": [
+        "home_loan"
+      ],
+      "product_source": "given",
+      "retrieved_rbi": [
+        "44",
+        "111",
+        "112",
+        "219G",
+        "113"
+      ],
+      "retrieved_rules": [
+        "DB-HL-032",
+        "DB-HL-009",
+        "DB-HL-008"
+      ],
+      "cited": [
+        "111",
+        "113"
+      ],
+      "cited_rules": [
+        "DB-HL-032"
+      ],
+      "linked_rules": [],
+      "answer": "**The maximum LTV is 80%, under Demo Bank rule DB-HL-032.** For a composite loan, the LTV limit is applied to the combined cost, using the band for the total loan amount. Your Rs 40 lakh loan falls in the band for loans above Rs 30 lakh up to Rs 75 lakh, which carries an 80% limit (DB-HL-009). For a composite loan (plot purchase plus construction), the LTV limit in DB-HL-009 is applied to the combined cost: the plot price plus the construction cost estimated by the bank's valuer, using the band for the total loan amount. The RBI clause behind this is para 111, which sets an LTV of ≤ 80 for individual housing loans above ₹30 lakh and up to ₹75 lakh.\n\nApplied to your figures, 80% of the Rs 55 lakh total cost is Rs 44 lakh, so a Rs 40 lakh loan is within the limit. That is an effective LTV of about 72.7% on total cost.\n\nTwo points to check:\n- **Plot component:** The plot part of the loan may not exceed the same LTV percentage of the plot price and is disbursed first. The plot price is not given in your question, so I cannot confirm that part of the loan is within the limit.\n- **Stamp duty and registration:** Stamp duty and registration on the plot are not part of the cost. Under RBI, bank shall not include stamp duty, registration and other documentation charges in the cost of the housing property it finances, so they should be excluded from the Rs 55 lakh figure if it includes them.",
+      "expected_answer": "80% (loans above Rs 30 lakh up to Rs 75 lakh)",
+      "cost_usd": 0.001089,
+      "latency_ms": 7006,
+      "timings_ms": {
+        "embed_ms": 0,
+        "policy_search_ms": 816,
+        "trace_ms": 0,
+        "rbi_vector_ms": 685,
+        "model_ms": 5480
+      },
+      "retries": {
+        "openai": 0,
+        "qdrant": 0,
+        "anthropic": 0
+      },
+      "clarify_ok": null,
+      "asked": false,
+      "clarifying_question": null
+    },
+    {
+      "id": "p01",
+      "source": "draft-claude (interview topic)",
+      "hit_at_5": true,
+      "in_context": true,
+      "cited_ok": true,
+      "manual": false,
+      "note": "v2: composite-loan rule DB-HL-032 added in policy v1.1; v2_5: must not take the rule example's plot price for the customer's (28 Nov 15:50 run)",
+      "rule_hit": true,
+      "rule_cited": true,
+      "rule_linked": true,
+      "product_ok": true,
+      "answer_ok": true,
+      "amounts_ok": true,
+      "refusal_ok": true,
+      "headline_ok": null,
+      "first_figure": "80",
+      "verdict_ok": null,
+      "version_ok": null,
+      "notice_ok": null,
+      "pii_ok": null,
+      "keyword_rules": [],
+      "validation": "pass",
+      "issues": [
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question",
+        "warn:figure_not_in_sources: figure 72.7 is not in the cited sources or the question"
+      ],
+      "products": [
+        "home_loan"
+      ],
+      "product_source": "given",
+      "retrieved_rbi": [
+        "44",
+        "111",
+        "112",
+        "219G",
+        "113"
+      ],
+      "retrieved_rules": [
+        "DB-HL-032",
+        "DB-HL-009",
+        "DB-HL-008"
+      ],
+      "cited": [
+        "111"
+      ],
+      "cited_rules": [
+        "DB-HL-009",
+        "DB-HL-032"
+      ],
+      "linked_rules": [],
+      "answer": "The maximum LTV is 80% of the combined cost, so a Rs 40 lakh loan on a Rs 55 lakh project is within the limit under DB-HL-032 (Home Loan).\n\nUnder DB-HL-032, the LTV limit in DB-HL-009 is applied to the combined cost: the plot price plus the construction cost estimated by the bank's valuer, using the band for the total loan amount. DB-HL-009 caps the loan at 80% for loans above Rs 30 lakh up to Rs 75 lakh. Because the Rs 40 lakh loan falls in that band, the cap is 80% × Rs 55 lakh = Rs 44 lakh. The requested Rs 40 lakh is about 72.7% of cost.\n\nThis rule implements RBI para 111, which sets LTV ratios and Risk Weights for individual housing loans, including ≤ 80 for loans above ₹30 lakh and up to ₹75 lakh.\n\nCaveat: the plot part has its own limit. DB-HL-032 states that the plot part of the loan may not exceed the same LTV percentage of the plot price. The plot price is not given in your question, so this sub-limit cannot be checked yet. Please confirm the plot price before sanctioning.",
+      "expected_answer": "80% (loans above Rs 30 lakh up to Rs 75 lakh)",
+      "cost_usd": 0.001109,
+      "latency_ms": 7119,
+      "timings_ms": {
+        "embed_ms": 0,
+        "policy_search_ms": 797,
+        "trace_ms": 0,
+        "rbi_vector_ms": 714,
+        "model_ms": 5580
+      },
+      "retries": {
+        "openai": 0,
+        "qdrant": 0,
+        "anthropic": 0
+      },
+      "clarify_ok": null,
+      "asked": false,
+      "clarifying_question": null
+    },
+    {
+      "id": "p01",
+      "source": "draft-claude (interview topic)",
+      "hit_at_5": true,
+      "in_context": true,
+      "cited_ok": true,
+      "manual": false,
+      "note": "v2: composite-loan rule DB-HL-032 added in policy v1.1; v2_5: must not take the rule example's plot price for the customer's (28 Nov 15:50 run)",
+      "rule_hit": true,
+      "rule_cited": true,
+      "rule_linked": true,
+      "product_ok": true,
+      "answer_ok": true,
+      "amounts_ok": true,
+      "refusal_ok": true,
+      "headline_ok": null,
+      "first_figure": "80",
+      "verdict_ok": null,
+      "version_ok": null,
+      "notice_ok": null,
+      "pii_ok": null,
+      "keyword_rules": [],
+      "validation": "pass",
+      "issues": [
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question"
+      ],
+      "products": [
+        "home_loan"
+      ],
+      "product_source": "given",
+      "retrieved_rbi": [
+        "44",
+        "111",
+        "112",
+        "219G",
+        "113"
+      ],
+      "retrieved_rules": [
+        "DB-HL-032",
+        "DB-HL-009",
+        "DB-HL-008"
+      ],
+      "cited": [
+        "111"
+      ],
+      "cited_rules": [
+        "DB-HL-009",
+        "DB-HL-032"
+      ],
+      "linked_rules": [],
+      "answer": "**Maximum LTV: 80%.** Under Demo Bank rule DB-HL-032, the Home Loan LTV limit is applied to the combined cost of plot plus construction, using the band for the total loan amount. DB-HL-009 caps the loan at 80% of the property value for loans above Rs 30 lakh up to Rs 75 lakh. Your Rs 40 lakh loan falls in that band.\n\nApplied to the Rs 55 lakh total cost, 80% gives a ceiling of Rs 44 lakh, so Rs 40 lakh is within the limit. The plot portion has its own cap: the plot part of the loan may not exceed the same LTV percentage of the plot price. The plot price isn't in your question, so check that separately. Stamp duty and registration on the plot are excluded from the cost (DB-HL-010, cited in DB-HL-032).\n\nThis 80% figure implements RBI requirements. RBI para 111 sets an LTV of ≤ 80 for individual housing loans above ₹30 lakh and up to ₹75 lakh.",
+      "expected_answer": "80% (loans above Rs 30 lakh up to Rs 75 lakh)",
+      "cost_usd": 0.001163,
+      "latency_ms": 7509,
+      "timings_ms": {
+        "embed_ms": 0,
+        "policy_search_ms": 810,
+        "trace_ms": 0,
+        "rbi_vector_ms": 679,
+        "model_ms": 5996
+      },
+      "retries": {
+        "openai": 0,
+        "qdrant": 0,
+        "anthropic": 0
+      },
+      "clarify_ok": null,
+      "asked": false,
+      "clarifying_question": null
+    },
+    {
+      "id": "p01",
+      "source": "draft-claude (interview topic)",
+      "hit_at_5": true,
+      "in_context": true,
+      "cited_ok": true,
+      "manual": false,
+      "note": "v2: composite-loan rule DB-HL-032 added in policy v1.1; v2_5: must not take the rule example's plot price for the customer's (28 Nov 15:50 run)",
+      "rule_hit": true,
+      "rule_cited": true,
+      "rule_linked": true,
+      "product_ok": true,
+      "answer_ok": true,
+      "amounts_ok": true,
+      "refusal_ok": true,
+      "headline_ok": null,
+      "first_figure": "80",
+      "verdict_ok": null,
+      "version_ok": null,
+      "notice_ok": null,
+      "pii_ok": null,
+      "keyword_rules": [],
+      "validation": "pass",
+      "issues": [
+        "warn:figure_not_in_sources: figure 44 is not in the cited sources or the question"
+      ],
+      "products": [
+        "home_loan"
+      ],
+      "product_source": "given",
+      "retrieved_rbi": [
+        "44",
+        "111",
+        "112",
+        "219G",
+        "113"
+      ],
+      "retrieved_rules": [
+        "DB-HL-032",
+        "DB-HL-009",
+        "DB-HL-008"
+      ],
+      "cited": [
+        "111"
+      ],
+      "cited_rules": [
+        "DB-HL-009",
+        "DB-HL-032"
+      ],
+      "linked_rules": [],
+      "answer": "**Maximum LTV for this composite loan is 80%, so the Rs 40 lakh request fits.** This comes from Demo Bank rule DB-HL-032. For a composite loan (plot purchase plus construction), the LTV limit in DB-HL-009 is applied to the combined cost: the plot price plus the construction cost estimated by the bank's valuer, using the band for the total loan amount. Because the loan is Rs 40 lakh, the 80% band applies. Under DB-HL-009, the loan may not exceed 90% of the property value for loans up to Rs 30 lakh, 80% for loans above Rs 30 lakh up to Rs 75 lakh, and 75% for loans above Rs 75 lakh.\n\nApplied to the Rs 55 lakh total cost, 80% gives a maximum loan of Rs 44 lakh, so Rs 40 lakh is within the limit.\n\nDB-HL-032 implements RBI para 111, which sets LTV ratio of ≤ 80 for Individual Housing Loans above ₹30 lakh & up to ₹75 lakh. The Demo Bank rule and the RBI clause agree.\n\nCaveat: the plot part of the loan is capped separately at 80% of the plot price, and the plot price isn't given in your question. Check the plot price before sanctioning, since the plot part of the loan may not exceed the same LTV percentage of the plot price and is disbursed first.",
+      "expected_answer": "80% (loans above Rs 30 lakh up to Rs 75 lakh)",
+      "cost_usd": 0.001081,
+      "latency_ms": 7027,
+      "timings_ms": {
+        "embed_ms": 0,
+        "policy_search_ms": 801,
+        "trace_ms": 0,
+        "rbi_vector_ms": 763,
+        "model_ms": 5439
+      },
+      "retries": {
+        "openai": 0,
+        "qdrant": 0,
+        "anthropic": 0
+      },
+      "clarify_ok": null,
+      "asked": false,
+      "clarifying_question": null
+    }
+  ]
+}
