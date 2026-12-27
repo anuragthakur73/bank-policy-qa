@@ -320,7 +320,7 @@ def answer_endpoint(req: Query):
                           latency_ms=rec["latency_ms"])
 
 # ---------- ADR-022 (Week 7 S2): rules by date, masking - for Project 1B
-ProductParam = Literal["home_loan", "lap", "vehicle_loan", "business_loan"]   # business_loan: a draft (ADR-025)
+ProductParam = Literal["home_loan", "lap", "vehicle_loan", "business_loan"]   # business_loan: rules only, no answers (ADR-025)
 
 def _not_in_force(product: str, as_on: datetime.date) -> str:
     nxt = pv.next_version(product, as_on)

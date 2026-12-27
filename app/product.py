@@ -5,7 +5,7 @@ import re
 
 PRODUCTS = ("home_loan", "lap", "vehicle_loan")          # the products questions are answered on
 NAMES = {"home_loan": "Home Loan", "lap": "Loan Against Property (LAP)", "vehicle_loan": "Car Loan",
-         "business_loan": "Business Loan"}                  # draft: /v1/rules only, no answers from it (ADR-025)
+         "business_loan": "Business Loan"}                  # /v1/rules only, no answers from it (ADR-025)
 PREFIX = {"DB-HL": "home_loan", "DB-LAP": "lap", "DB-VL": "vehicle_loan", "DB-BL": "business_loan"}      # rule ID prefix -> product
 
 _PATTERNS = {

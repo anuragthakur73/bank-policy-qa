@@ -1,0 +1,479 @@
+# Demo Bank (fictional) - Business Loan Policy v0.2.0 (DRAFT; never in force)
+# SYNTHETIC. v0.2 = the approved v0.1.0, unchanged (DB-BL-001 to 017), plus the rules from the sanction to the payout, DB-BL-018 to 028.
+# 018 to 028 are Claude's proposals from published bank terms and RBI's rules (design_basis): `needs_review` until Anurag confirms them. Edited in place until then.
+# To change a number: edit it in both `rule` and `params` (tests/test_policy_business_closing.py checks they agree).
+# Served by /v1/rules only (ADR-025, ADR-028).
+bank: Demo Bank (fictional)
+product: business_loan
+policy_version: "0.2.0"
+effective_from: 2027-07-01        # a placeholder
+status: draft
+synthetic: true
+rbi_corpus_version:
+  MSME: "RBI Master Direction - Lending to MSME Sector, as amended 9 Feb 2026 (RBI/2025-26/206)"
+  RBC: "RBI (Commercial Banks - Responsible Business Conduct) Directions, 2025 - updated as on 2026-10-01"
+  IRA: "RBI (Commercial Banks - Interest Rates on Advances) Directions, 2025"
+design_basis:
+  - {id: RULEBOOK, title: "Sample credit rulebook v0.1, 25 Dec 2026", url: "https://claude.ai/artifact/8XRr97H8isPZVRQSkVHSVJ"}
+  - {id: IOB-MSME, title: "Indian Overseas Bank MSME policy 2025-26, sections 4.3, 4.6, 4.12", url: "https://www.iob.bank.in/documents/d/guest/msme-policy-circular-2025-26"}
+  - {id: INDIAN-MSME, title: "Indian Bank MSME policy 2025-26, pages 140-141", url: "https://indianbank.bank.in/documents/d/guest/2025-26_msme-policy-with-turnaround-time"}
+  - {id: RBI-2020, title: "RBI financial parameters for COVID-related restructuring, 2020 (not for new lending)", url: "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11961&Mode=0"}
+  - {id: SIDBI-DSCR, title: "SIDBI guide to DSCR (indicative)", url: "https://www.sidbi.in/blog/dscr-cma-report-msme-loan"}
+  - {id: RBI-MSME-FAQ, title: "RBI MSME FAQ, updated 29 Jul 2025", url: "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=84"}
+  - {id: RBI-MSME-2026, title: "RBI MSME (Amendment) Directions, 2026, 9 Feb 2026", url: "https://www.rbi.org.in/Scripts/FS_Notification.aspx?Id=13290"}
+  - {id: RBI-IRA, title: "RBI Interest Rates on Advances Directions for commercial banks, 2025, paras 25, 33 and 38", url: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13149"}
+  - {id: RBI-KFS, title: "RBI Key Facts Statement circular, 15 Apr 2024", url: "https://www.rbi.org.in/Scripts/FS_Notification.aspx?Id=12663"}
+  - {id: RBI-PREPAY, title: "RBI Pre-payment Charges on Loans Directions, 2025", url: "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12878"}
+  - {id: BOB-RATES, title: "Bank of Baroda MSME rates, repo 6.00%, from 5 Dec 2026", url: "https://bankofbaroda.bank.in/interest-rate-and-service-charges/msme-loans-interest-rates"}
+  - {id: CSB-RATES, title: "CSB Bank repo-linked non-retail rates, from 1 Jul 2026", url: "https://www.csb.bank.in/pdf/floating-rate-non-retail-loans-linked-to-repo-rate-30062026.pdf"}
+  - {id: CANARA-FEES, title: "Canara Bank service charges, from 7 Jul 2026", url: "https://www.canarabank.bank.in/documents/d/guest/service-charges-to-be-updated-in-website-1-1"}
+  - {id: SBI-FEES, title: "SBI charges on advances, from 1 Apr 2019", url: "https://sbi.co.in/documents/16012/76239/ADVANCES+RELATED+SERVICE+CHARGES+W.E.F.+01.04.2019+A.pdf"}
+  - {id: KGB-MSME, title: "KGB MSME policy 2026-27", url: "https://kgb.bank.in/public/doc/bank-policies/MSME-Policy-2026-27.pdf"}
+  - {id: BANDHAN-FEES, title: "Bandhan Bank SME charges, 16 Jan 2026", url: "https://bandhan.bank.in/sites/default/files/2026-01/Schedule-of-Charges-SME-and-Corporate-Loans-16012026.pdf"}
+  - {id: SIB-MSE, title: "South Indian Bank MSE policy", url: "https://www.southindianbank.bank.in/userfiles/file/mse-policy-to-web-site.pdf"}
+  - {id: SIB-CAL, title: "South Indian Bank credit arrangement letter", url: "https://southindianbank.com/UserFiles/file/Credit_Arrangement_Letter.pdf"}
+  - {id: FEDERAL-MSME, title: "Federal Bank MSME lending policy, para 11", url: "https://www.federal.bank.in/documents/10180/2243586/MSME+Lending+Policy_1125.pdf"}
+
+rules:
+
+  - rule_id: DB-BL-001
+    section: eligibility
+    title: Borrowers and loans covered
+    rule: >-
+      This policy covers term loans and cash credit limits to Indian non-financial businesses run
+      by a sole proprietor. The term loan and the cash credit limit asked for may not exceed Rs 5
+      crore in total. Partnership firms, LLPs, companies, and banks, NBFCs and other financial
+      businesses are not covered: such a case is referred.
+    params: {borrowers: [sole_proprietor], loan_types: [term_loan, cash_credit], financial_businesses: false, max_amount_inr: 50000000, on_fail: refer}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. Sole proprietors first, because the PDF reading covers only them; the maximum is for what is asked for, not what is already owed"
+
+  - rule_id: DB-BL-002
+    section: process
+    title: Documents needed
+    rule: >-
+      The income tax return, balance sheet, profit and loss account and computation of income are
+      needed for each of the last 2 years, with the units of every statement (rupees, thousands or
+      lakh) confirmed. If any of these is missing or unreadable, the case is referred for missing
+      evidence. A borrower on presumptive taxation (ITR-4) without a full balance sheet and profit
+      and loss account is referred for missing evidence; figures are never estimated.
+    params: {documents: [itr, balance_sheet, profit_and_loss, computation], years: 2, units_confirmed: true, on_fail: refer, cause: missing_evidence}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). Checks D1 and D8 of the sample rulebook"
+
+  - rule_id: DB-BL-003
+    section: process
+    title: Checks that the documents agree
+    rule: >-
+      The case is referred when the documents do not agree: the officer does not confirm that
+      every document is of the same borrower; the financial year and assessment year do not match;
+      total assets differ from total liabilities plus capital by more than rounding; the net
+      profit in the accounts and the starting profit in the computation differ by more than 1%;
+      turnover in the return and the accounts differs by more than 1%; or a difference between
+      book and tax depreciation is not explained in the computation. A difference no longer refers
+      the case once an officer has recorded the reason for it.
+    params: {same_borrower_confirmed: true, years_match: true, balance_sheet_balances: true, net_profit_tolerance_pct: 1, turnover_tolerance_pct: 1, depreciation_difference_explained: true, on_fail: refer, cause: documents_disagree}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). Already agreed on 26 Dec 2026: an officer's recorded reason settles a difference. Checks D2 to D7. Only yes or no is stored for the same borrower, never the name or PAN"
+
+  - rule_id: DB-BL-004
+    section: eligibility
+    title: Hard stops
+    rule: >-
+      A business loan is declined when tangible net worth is zero or negative; when there was a
+      net loss in both of the last 2 years; when the borrower or a guarantor is currently a
+      non-performing asset (NPA) or on a wilful defaulter list; or when a person has confirmed
+      that a document is forged or belongs to someone else. The NPA and defaulter checks need a
+      credit bureau report and a list search; until an officer records both, the case is referred
+      for missing evidence.
+    params: {min_tangible_net_worth_exclusive_inr: 0, net_loss_years: 2, npa: decline, wilful_defaulter: decline, confirmed_forged: decline, on_fail: decline, not_recorded: refer}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). Already agreed on 26 Dec 2026: an NPA borrower or guarantor is declined. H1 to H4 of the sample rulebook. The score is DB-BL-017"
+
+  - rule_id: DB-BL-005
+    section: financials
+    title: Current ratio
+    rule: >-
+      The current ratio is current assets divided by current liabilities; current liabilities
+      include cash credit and term loan instalments due within 12 months. A ratio of 1.25 or more
+      meets policy; from 1.00 to below 1.25 the case is referred; below 1.00 it is declined.
+    params: {ratio: current_ratio, op: '>=', meets: 1.25, refer: 1.00, on_fail: decline}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, INDIAN-MSME, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R1. IOB accepts 1.25 for small units; Indian Bank uses 1.00 to 1.10"
+
+  - rule_id: DB-BL-006
+    section: financials
+    title: Debt service coverage ratio (DSCR)
+    rule: >-
+      DSCR, counting the new loan, is net profit plus depreciation plus term loan interest,
+      divided by one year's principal and interest on all term loans including the new one. One-off
+      income, such as profit on the sale of a machine, is first taken out of net profit, and for a
+      sole proprietor or partnership firm drawings are deducted from it too. It does not apply when there is no term loan, old or new. If the repayment schedule is missing, the
+      case is referred for missing evidence. A DSCR of 1.50 or more meets policy; from 1.20 to
+      below 1.50 the case is referred; below 1.20 it is declined.
+    params: {ratio: dscr, op: '>=', meets: 1.50, refer: 1.20, on_fail: decline, deduct_drawings_for: [sole_proprietor, partnership_firm], leave_out_one_off_income: true}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, SIDBI-DSCR, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026, and on the same day that one-off income is left out. R2. IOB accepts a 1.5 average with a 1.2 minimum. A proprietor's profit is before personal income tax, so that tax counts only if the drawings include it"
+
+  - rule_id: DB-BL-007
+    section: financials
+    title: Interest coverage
+    rule: >-
+      Interest coverage is EBITDA minus depreciation, divided by total interest including the
+      first year's interest on the new loan. EBITDA is profit before tax plus interest and
+      depreciation, without one-off income. It does not apply when there is no interest. Coverage
+      of 1.70 or more meets policy; from 1.25 to below 1.70 the case is referred; below 1.25 it is
+      declined.
+    params: {ratio: interest_coverage, op: '>=', meets: 1.70, refer: 1.25, on_fail: decline}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RBI-2020, INDIAN-MSME, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R3. RBI's 2020 restructuring framework used 1.70 for wholesale trade; Indian Bank uses 1.10 to 1.50"
+
+  - rule_id: DB-BL-008
+    section: financials
+    title: Total outside liabilities to tangible net worth
+    rule: >-
+      This ratio is all liabilities except net worth, plus the new loan, divided by tangible net
+      worth. Tangible net worth is capital and reserves minus intangible assets and accumulated
+      losses; loans from promoters count as debt unless formally subordinated. A ratio up to 3.00
+      meets policy; above 3.00 and up to 4.00 the case is referred; above 4.00 it is declined.
+    params: {ratio: tol_tnw, op: '<=', meets: 3.00, refer: 4.00, on_fail: decline}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, INDIAN-MSME, SIDBI-DSCR, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R4. IOB's maximum is 4; Indian Bank allows 5 to 6"
+
+  - rule_id: DB-BL-009
+    section: financials
+    title: Term debt to tangible net worth
+    rule: >-
+      This ratio is all long-term loans, including the part due within 12 months and the new term
+      loan but not cash credit, divided by tangible net worth. A ratio up to 2.00 meets policy;
+      above 2.00 and up to 3.00 the case is referred; above 3.00 it is declined.
+    params: {ratio: term_debt_tnw, op: '<=', meets: 2.00, refer: 3.00, on_fail: decline}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, INDIAN-MSME, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R5. IOB's maximum is 2; Indian Bank allows 4 to 5. The draft declined above 4, where DB-BL-008 had always declined already"
+
+  - rule_id: DB-BL-010
+    section: financials
+    title: Total debt to EBITDA
+    rule: >-
+      This ratio is term debt, cash credit and other borrowings, plus the new loan, divided by
+      EBITDA. A ratio up to 4.00 meets policy; above 4.00, or when EBITDA is zero or negative, the
+      case is referred. This ratio never declines a case by itself.
+    params: {ratio: debt_ebitda, op: '<=', meets: 4.00, refer: null, on_fail: refer}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R6. Claude's proposal, no published basis"
+
+  - rule_id: DB-BL-011
+    section: financials
+    title: Debtor days
+    rule: >-
+      Debtor days are gross trade debtors divided by sales, times 365. Up to 90 days meets policy;
+      above 90 days the case is referred. Debtor days never decline a case by themselves.
+    params: {ratio: debtor_days, op: '<=', meets: 90, refer: null, on_fail: refer}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R7. IOB's normal limit for book debts is 120 days; 90 was Claude's proposal"
+
+  - rule_id: DB-BL-012
+    section: financials
+    title: Change in sales
+    rule: >-
+      The change in sales is this year's sales against last year's, as a percentage. Growth, or a
+      fall of up to 5%, meets policy; a fall of more than 5% refers the case, and a fall of more
+      than 10% is also flagged to the officer. A fall in sales never declines a case by itself.
+    params: {ratio: sales_change_pct, op: '>=', meets: -5, refer: null, on_fail: refer, flag_below: -10}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. R8. Claude's proposal, no published basis; the draft referred any fall. The flag above 10% is Claude's and was not put to Anurag separately"
+
+  - rule_id: DB-BL-013
+    section: amount_ltv
+    title: Suggested working capital limit
+    rule: >-
+      The suggested working capital limit is the lower of two figures. The turnover method gives
+      20% of accepted annual turnover and is used for limits up to Rs 5 crore. Drawing power is
+      80% of paid stock (stock minus trade creditors, never below zero) plus 75% of debtors not
+      older than 90 days. It is a suggestion for the officer and does not change the outcome.
+    params: {turnover_pct: 20, turnover_method_max_limit_inr: 50000000, paid_stock_margin_pct: 20, debtors_margin_pct: 25, max_debtor_age_days: 90, changes_outcome: false}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RBI-MSME-FAQ, IOB-MSME, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). Known: RBI's FAQ gives 20% of turnover as a MINIMUM for small units, so a lower drawing-power figure needs an officer's look before it is used as the limit"
+
+  - rule_id: DB-BL-014
+    section: process
+    title: No collateral on small loans to micro and small enterprises
+    rule: >-
+      Collateral is not taken on a loan of up to Rs 20 lakh to a micro or small enterprise that is
+      sanctioned or renewed on or after 1 April 2026, and such a loan is never declined or
+      referred for lack of collateral. For larger loans an officer reviews security separately.
+    params: {collateral_free_up_to_inr: 2000000, enterprise_sizes: [micro, small], sanctioned_or_renewed_from: 2026-04-01}
+    rbi_ref: {direction: MSME, para: "4.1", note: "Substituted by the Amendment Directions, 2026: no collateral on loans up to Rs 20 lakh to MSE units"}
+    bank_discretion: false
+    vs_rbi: equal
+    design_basis: [RBI-MSME-2026]
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). The Rs 20 lakh figure is RBI's"
+
+  - rule_id: DB-BL-015
+    section: governance
+    title: Recommended outcome and who decides
+    rule: >-
+      The recommendation is the first that applies: decline, when a hard stop is confirmed, or one
+      ratio or the owner's credit score is in its decline band; refer for missing evidence, when a
+      needed document or figure is missing; refer, when a ratio or the score is in its refer band,
+      the documents disagree or the case is outside DB-BL-001; otherwise sanction. A credit officer makes every decision and can override a recommendation only with
+      a written reason.
+    params: {order: [decline, refer_missing_evidence, refer, sanction], decided_by: credit_officer, override_needs_reason: true, deviations_allowed: false}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. One ratio in its decline band is enough. Outcome names follow the home-loan copilot"
+
+  - rule_id: DB-BL-016
+    section: governance
+    title: Personal attributes never used
+    rule: >-
+      Religion, caste, gender and similar personal attributes are never used as a rule, a ratio or
+      an input to a model.
+    params: {never_used: [religion, caste, gender, marital_status]}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [RULEBOOK, synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). From the sample rulebook"
+
+  - rule_id: DB-BL-017
+    section: eligibility
+    title: Owner's credit score
+    rule: >-
+      The proprietor's credit bureau score must be 700 or more. A score from 680 to 699 refers the
+      case; below 680 it is declined. A proprietor with no credit history is referred. Until an
+      officer records the bureau report, the case is referred for missing evidence.
+    params: {op: '>=', meets: 700, refer: 680, on_fail: decline, no_history: refer, not_recorded: refer}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [synthetic]
+    review: ok
+    review_note: "Confirmed by Anurag, 26 Dec 2026. The limits of DB-HL-007; there, 680 to 699 is a deviation and no history is treated as meeting the minimum"
+
+  - rule_id: DB-BL-018
+    section: pricing
+    title: Interest rate and spread
+    rule: >-
+      Business loans are floating rate, linked to the RBI policy repo rate. The rate is the repo
+      rate plus a spread set by the owner's credit score: 750 and above, 4.50%; 700 to 749, 5.00%;
+      below 700 or no credit history, where the credit officer has sanctioned the loan with a
+      written reason, 5.50%. The term loan and the cash credit limit carry the same rate. The
+      spread of a term loan stays the same until it is repaid; the spread of a cash credit limit
+      is set again at each yearly renewal.
+    params: {benchmark: rbi_repo_rate, spread_by_score: {"750+": 4.50, "700-749": 5.00, "below_700": 5.50, "no_history": 5.50}, term_loan_spread_fixed: true, cash_credit_spread_reset: renewal}
+    rbi_ref: {direction: IRA, para: "25, 33", note: "External benchmark for floating-rate MSME loans; the spread is for the bank to decide"}
+    bank_discretion: false
+    vs_rbi: equal
+    design_basis: [RBI-IRA, BOB-RATES, CSB-RATES, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. RBI requires an outside benchmark for floating MSME loans; the spread is the bank's. For small loans Bank of Baroda adds 5.10% to 5.25% to the repo rate for a micro unit (2 to 25 lakh) and CSB Bank 4.97% (micro) or 4.50% (small)"
+
+  - rule_id: DB-BL-019
+    section: pricing
+    title: Interest reset
+    rule: >-
+      The rate resets on the first day of each calendar quarter, using the repo rate in force on
+      the last day of the previous quarter. After a reset the term loan's instalment is worked out
+      again for the months that are left; its last date does not move. The borrower is told of
+      every change at once.
+    params: {reset_frequency: quarterly, term_loan_effect: instalment, increase_notice: immediate}
+    rbi_ref: {direction: IRA, para: "38"}
+    bank_discretion: false
+    vs_rbi: equal
+    design_basis: [RBI-IRA, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. RBI asks for a reset at least once in three months. The same rhythm as the home loan, DB-HL-014"
+
+  - rule_id: DB-BL-020
+    section: charges
+    title: Processing fee and other charges
+    rule: >-
+      The processing fee is 0.50% of the term loan and 0.50% of the cash credit limit, for each at
+      least Rs 1,000 and at most Rs 25,000, plus GST. It is charged only after sanction. Renewing
+      a cash credit limit costs 0.25% of the limit, at least Rs 500 and at most Rs 12,500, plus
+      GST. CERSAI registration is Rs 50 for a loan or limit up to Rs 5 lakh and Rs 100 above, plus
+      GST. Stamp duty is charged at actual cost. A dishonoured cheque or payment mandate costs Rs
+      500 plus GST. There is no separate charge for documentation, inspection or an unused limit.
+    params: {processing_pct: 0.5, processing_min: 1000, processing_max: 25000, renewal_pct: 0.25, renewal_min: 500, renewal_max: 12500, cersai: {upto_5_lakh: 50, above_5_lakh: 100}, dishonour: 500, gst_extra: true}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [CANARA-FEES, SBI-FEES, KGB-MSME, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. Canara Bank charges 1.00% on term loans of 2 to 10 lakh and 0.25% on working capital up to 10 lakh; one rate between the two is simpler. CERSAI and dishonour as for home loans"
+
+  - rule_id: DB-BL-021
+    section: charges
+    title: Prepayment
+    rule: >-
+      There is no charge for prepaying or closing a term loan or a cash credit limit, at any time,
+      from any source of money and with no lock-in period. This is stated in the sanction letter,
+      the loan agreement and the Key Facts Statement.
+    params: {prepayment_charge: 0}
+    rbi_ref: {direction: RBC, para: "353(2)"}
+    bank_discretion: false
+    vs_rbi: equal
+    design_basis: [RBI-PREPAY]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. RBI bars the charge on floating-rate business loans to individuals and to micro and small enterprises"
+
+  - rule_id: DB-BL-022
+    section: charges
+    title: Penal charges for late payment
+    rule: >-
+      If an instalment or interest is not paid by its due date, a penal charge of 3% per annum is
+      levied on the overdue amount only, for the days it stays overdue. It is a charge, not an
+      addition to the interest rate; it is never added to the loan and no interest is charged on
+      it. The amount and the reason are stated in the loan agreement, the Key Facts Statement and
+      every reminder.
+    params: {penal_rate_pa_on_overdue: 0.03, capitalised: false}
+    rbi_ref: {direction: RBC, para: "351"}
+    bank_discretion: false
+    vs_rbi: equal
+    design_basis: [BANDHAN-FEES, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. The same as the home loan's, DB-HL-018, so that a home borrower is never charged more than a business. Bandhan Bank charges 2% a year"
+
+  - rule_id: DB-BL-023
+    section: amount_ltv
+    title: Term loan amount, term and repayment
+    rule: >-
+      A term loan is for new machinery or equipment and is at most 75% of its cost, taxes
+      included; the borrower pays the rest first. It is repaid in equal monthly instalments over
+      at most 84 months, starting one month after the payout. The first year's instalments may not
+      come to more than the first year's repayment the credit officer counted in the DSCR; if they
+      do, the loan goes back for a new appraisal.
+    params: {max_pct_of_cost: 75, max_tenure_months: 84, first_instalment_after_months: 1, first_year_within_appraised: true}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [IOB-MSME, INDIAN-MSME, SIB-MSE, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. The borrower's share is 20% above 5 lakh at IOB and 30% at Indian Bank; South Indian Bank's usual term is 5 to 7 years. A start-up period without instalments is left out to keep the first version simple"
+
+  - rule_id: DB-BL-024
+    section: process
+    title: Using and renewing a cash credit limit
+    rule: >-
+      A cash credit limit is sanctioned for 12 months and renewed once a year on fresh accounts.
+      The borrower gives a statement of stock, trade creditors and debtors before the first
+      drawing and then by the 10th of each month. The bank works out the drawing power from it as
+      in DB-BL-013, and the borrower may use the limit or the drawing power, whichever is lower.
+      Interest is charged only on the amount used, for the days it is used. If a statement is more
+      than 30 days late, nothing more can be drawn until it comes.
+    params: {validity_months: 12, stock_statement_day: 10, stop_drawing_after_days_late: 30}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [SIB-MSE, INDIAN-MSME, SIB-CAL, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. A yearly renewal and regular stock statements are usual. Others charge a fee for a late statement; stopping new drawings does the job without one"
+
+  - rule_id: DB-BL-025
+    section: process
+    title: Security
+    rule: >-
+      The loan is secured by hypothecation, a charge on goods that stay with the borrower: the
+      machinery bought with the term loan, and the stock and debtors for a cash credit limit. The
+      deed is signed before the payout and the charge is registered with CERSAI within 30 days
+      after it. When the term loan and the limit come to Rs 20 lakh or less in total and the
+      borrower is a micro or small enterprise, nothing else is taken (DB-BL-014). A larger loan,
+      or one to another borrower, needs collateral or guarantee cover, which an officer arranges
+      by hand.
+    params: {primary: hypothecation, cersai_days: 30, no_other_security_up_to_inr: 2000000, enterprise_sizes: [micro, small]}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [KGB-MSME, SIB-CAL, RBI-MSME-2026, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. KGB takes a charge on what its money buys as the main security. Guarantee cover (CGTMSE) and property as security are for a later version"
+
+  - rule_id: DB-BL-026
+    section: process
+    title: Insurance
+    rule: >-
+      The machinery, and the stock held against a cash credit limit, must be insured for their
+      full value against fire, burglary, flood, earthquake and allied perils, with Demo Bank as
+      loss payee, until the loan is closed. The borrower may choose any insurer. Life cover is
+      optional and is never a condition.
+    params: {asset_insurance_mandatory: true, life_cover_mandatory: false}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [KGB-MSME, SIB-CAL, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. As the home loan's, DB-HL-022"
+
+  - rule_id: DB-BL-027
+    section: process
+    title: Key Facts Statement
+    rule: >-
+      Before a term loan is sanctioned to the borrower, they receive a Key Facts Statement in
+      RBI's format, with a unique proposal number, the APR and the repayment schedule, in a
+      language they understand. Staff explain it and record that the borrower has understood it.
+      It is valid for 3 working days, and if the borrower accepts within that time Demo Bank is
+      bound by it. No charge missing from it may be levied without the borrower's explicit
+      consent. For a cash credit limit Demo Bank gives a statement of its terms in the same way,
+      without an APR, because the amount used changes from day to day.
+    params: {kfs_validity_working_days: 3, cash_credit_terms_statement: true}
+    rbi_ref: {direction: RBC, para: "348"}
+    bank_discretion: false
+    vs_rbi: stricter
+    design_basis: [RBI-KFS, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. RBI requires the statement for MSME term loans. It doesn't name cash credit; giving its terms in writing as well is the bank's own choice"
+
+  - rule_id: DB-BL-028
+    section: process
+    title: Sanction letter, payout and what follows
+    rule: >-
+      The sanction letter follows the accepted statement and lapses if the loan is not paid out
+      within 90 days. The term loan is paid straight to the supplier, against the supplier's
+      invoice and proof that the borrower has paid their own share; the cash credit limit is
+      opened in the borrower's account. The payout follows within 3 working days of the last
+      condition being met and is released by a person who neither worked on the closing nor
+      sanctioned the loan. Within 30 days of the payout an officer visits the business, sees the
+      machinery installed and keeps the supplier's receipt.
+    params: {letter_valid_days: 90, pay_to: supplier, disbursement_tat_working_days: 3, visit_within_days: 30, second_person_releases: true}
+    bank_discretion: true
+    vs_rbi: not_applicable
+    design_basis: [SIB-CAL, FEDERAL-MSME, synthetic]
+    review: needs_review
+    review_note: "DRAFT, not confirmed by Anurag. South Indian Bank's facility lapses after 3 months; Federal Bank pays out within 2 working days, and 3 matches the home loan, DB-HL-027"

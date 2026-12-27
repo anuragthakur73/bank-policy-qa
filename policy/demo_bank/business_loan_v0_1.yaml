@@ -1,14 +1,14 @@
-# Demo Bank (fictional) - Business Loan Policy v0.1.0 (DRAFT; never in force)
+# Demo Bank (fictional) - Business Loan Policy v0.1.0 (APPROVED; up to the credit decision)
 # SYNTHETIC. Starting values by Claude from published bank policies (design_basis).
-# 26 Dec 2026: Anurag agreed the ratio limits (DB-BL-005 to 012), the scope (001), the outcome order (015) and the owner's credit score (017).
-# Those rules are `review: ok`; the rest stay needs_review, and the policy stays a draft until Anurag approves it as a whole.
-# To change a limit: edit it in both `rule` and `params` below (tests/test_policy_business.py checks they agree).
-# Served by /v1/rules only. Not a Q&A product (app/product.py PRODUCTS) and not indexed while it is a draft (ADR-025).
+# Agreed by Anurag: 26 Dec 2026 the ratio limits (DB-BL-005 to 012), the scope (001), the outcome order (015) and the owner's credit score (017);
+# 28 Dec 2026 the rest, unchanged. A project decision: Anurag's experience is in retail lending, so an MSME credit officer should check it before any use.
+# Approved, so frozen (schema rule 4): a change is a new version. What happens after the sanction is in v0.2.0, a draft.
+# Served by /v1/rules only. Not a Q&A product (app/product.py PRODUCTS) and not indexed (ADR-025).
 bank: Demo Bank (fictional)
 product: business_loan
 policy_version: "0.1.0"
-effective_from: 2027-04-01        # a placeholder: the draft must not be used for a decision, whatever the date
-status: draft
+effective_from: 2027-04-01        # the date of the draft; approved unchanged
+status: approved
 synthetic: true
 rbi_corpus_version:
   MSME: "RBI Master Direction - Lending to MSME Sector, as amended 9 Feb 2026 (RBI/2025-26/206)"
@@ -51,8 +51,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [RULEBOOK, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. Checks D1 and D8 of the sample rulebook"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). Checks D1 and D8 of the sample rulebook"
 
   - rule_id: DB-BL-003
     section: process
@@ -69,8 +69,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [RULEBOOK, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag except, on 26 Dec 2026, that an officer's recorded reason settles a difference. Checks D2 to D7. Only yes or no is stored for the same borrower, never the name or PAN"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). Already agreed on 26 Dec 2026: an officer's recorded reason settles a difference. Checks D2 to D7. Only yes or no is stored for the same borrower, never the name or PAN"
 
   - rule_id: DB-BL-004
     section: eligibility
@@ -86,8 +86,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [RULEBOOK, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag except, on 26 Dec 2026, that an NPA borrower or guarantor is declined. H1 to H4 of the sample rulebook. The score is DB-BL-017"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). Already agreed on 26 Dec 2026: an NPA borrower or guarantor is declined. H1 to H4 of the sample rulebook. The score is DB-BL-017"
 
   - rule_id: DB-BL-005
     section: financials
@@ -218,8 +218,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [RBI-MSME-FAQ, IOB-MSME, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. To decide: RBI's FAQ gives 20% of turnover as a MINIMUM for small units, so a lower drawing-power figure needs an officer's look before it is used as the limit"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). Known: RBI's FAQ gives 20% of turnover as a MINIMUM for small units, so a lower drawing-power figure needs an officer's look before it is used as the limit"
 
   - rule_id: DB-BL-014
     section: process
@@ -233,8 +233,8 @@ rules:
     bank_discretion: false
     vs_rbi: equal
     design_basis: [RBI-MSME-2026]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. The Rs 20 lakh figure is RBI's"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). The Rs 20 lakh figure is RBI's"
 
   - rule_id: DB-BL-015
     section: governance
@@ -262,8 +262,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [RULEBOOK, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. From the sample rulebook"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026 (\"remaining business loan rules are confirmed\"). From the sample rulebook"
 
   - rule_id: DB-BL-017
     section: eligibility

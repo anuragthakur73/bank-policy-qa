@@ -1,5 +1,5 @@
-# Offline checks on the DRAFT business-loan policy v0.1 (ADR-025): format, text and params agree, and the draft cannot
-# reach an answer. Anurag agreed some rules on 26 Dec 2026 (AGREED); the others are not confirmed.
+# Offline checks on the business-loan policy v0.1 (ADR-025): format, text and params agree, and it cannot reach an answer.
+# Anurag agreed some rules on 26 Dec 2026 (AGREED) and the rest on 28 Dec 2026. v0.2 is in tests/test_policy_business_closing.py.
 import datetime, pathlib, re
 import yaml
 from fastapi.testclient import TestClient
@@ -14,14 +14,12 @@ RATIOS = [f"DB-BL-{n:03d}" for n in range(5, 13)]
 AGREED = {"DB-BL-001", *RATIOS, "DB-BL-015", "DB-BL-017"}
 
 def test_header_and_ids():
-    assert BL["product"] == "business_loan" and BL["status"] == "draft" and BL["synthetic"] is True
+    assert BL["product"] == "business_loan" and BL["status"] == "approved" and BL["synthetic"] is True
     assert list(R) == [f"DB-BL-{n:03d}" for n in range(1, 18)]
 
-def test_no_limit_claims_a_review_it_has_not_had():
-    if BL["status"] == "draft":
-        for k, r in R.items():
-            want = ("ok", "Confirmed by Anurag, 26 Dec 2026") if k in AGREED else ("needs_review", "not confirmed by Anurag")
-            assert r["review"] == want[0] and want[1] in r["review_note"], k
+def test_every_rule_says_when_it_was_confirmed():
+    for k, r in R.items():
+        assert r["review"] == "ok" and f"Confirmed by Anurag, {26 if k in AGREED else 28} Dec 2026" in r["review_note"], k
 
 def test_the_limits_agreed_on_26_december():
     got = {k: (R[k]["params"]["meets"], R[k]["params"]["refer"], R[k]["params"]["on_fail"]) for k in (*RATIOS, "DB-BL-017")}
@@ -53,17 +51,17 @@ def test_only_the_rbi_collateral_rule_is_rbi_bound():
     assert R["DB-BL-014"]["rbi_ref"]["para"] == "4.1" and "Rs 20 lakh" in txt("DB-BL-014")
     assert R["DB-BL-014"]["params"]["collateral_free_up_to_inr"] == 20 * 10**5
 
-def test_served_by_v1_rules_and_marked_draft(monkeypatch):
+def test_served_by_v1_rules_as_approved(monkeypatch):
     monkeypatch.setattr(api, "_audit", lambda rec: None)
     c = TestClient(api.app)
     b = c.get("/v1/rules", params={"product": "business_loan", "as_on": "2027-04-01"}).json()
-    assert len(b["rules"]) == 17 and {r["policy_status"] for r in b["rules"]} == {"draft"}
+    assert len(b["rules"]) == 17 and {r["policy_status"] for r in b["rules"]} == {"approved"}
     one = c.get("/v1/rules/DB-BL-006", params={"as_on": "2027-04-01"}).json()["rule"]
-    assert one["params"]["meets"] == 1.5 and one["review"] == "ok" and one["policy_status"] == "draft"
+    assert one["params"]["meets"] == 1.5 and one["review"] == "ok" and one["policy_status"] == "approved"
     b = c.get("/v1/rules", params={"product": "business_loan", "as_on": "2026-12-25"}).json()
-    assert b["rules"] == [] and "draft" in b["notices"][0]
+    assert b["rules"] == [] and "v0.1.0, approved, starts 1 Apr 2027" in b["notices"][0]
 
-def test_no_answer_can_come_from_the_draft():
+def test_no_answer_can_come_from_the_business_rules():
     assert "business_loan" not in PRODUCTS
     assert "business_loan" not in resolve("What DSCR does a business loan need?")[0]
     src = pathlib.Path("ingest/index_policy.py").read_text(encoding="utf-8")

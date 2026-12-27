@@ -12,7 +12,7 @@ One YAML file per product, e.g. `policy/demo_bank/home_loan_v1.yaml`.
 | Field | Type | Meaning |
 |---|---|---|
 | `bank` | string | Always `Demo Bank (fictional)` |
-| `product` | string | `home_loan`, `lap`, `vehicle_loan`, `education_loan`, `business_loan` (draft) |
+| `product` | string | `home_loan`, `lap`, `vehicle_loan`, `education_loan`, `business_loan` (served as rules only, ADR-025) |
 | `policy_version` | string | Semantic version, e.g. `1.0.0` |
 | `effective_from` | date | Date the version applies from (used for as-on-date answers) |
 | `status` | enum | `draft` \| `approved` \| `superseded` |

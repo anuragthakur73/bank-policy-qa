@@ -1,6 +1,6 @@
 # ADR-025: Draft business-loan rules, served to code but kept out of answers
 
-Date: 25 Dec 2026 · Status: **proposed** (Anurag agreed the main limits on 26 Dec 2026, below) ·
+Date: 25 Dec 2026 · Status: **accepted** by Anurag, 28 Dec 2026 (below) ·
 Related: ADR-010 (versions by date), ADR-022 (`/v1/rules`), origination-precheck ADR-025 (the cases)
 
 ## Context
@@ -28,9 +28,14 @@ puts the business rules here, where every other Demo Bank rule lives, before any
   missing (DB-BL-015); a difference an officer has explained no longer refers the case (DB-BL-003).
 - These are project decisions. Anurag's experience is in retail lending, not MSME: an MSME credit officer should check them before any use.
 
-## Open, for Anurag
-- DB-BL-002, 013, 014 and 016, the rest of 003 and 004, and approving the policy as a whole. It stays a draft until then.
-- The extra flag on a fall in sales of more than 10% (DB-BL-012).
-- Working capital: RBI's MSME FAQ gives 20% of turnover as a minimum for small units, up to Rs 5 crore. The draft
+## Confirmed by Anurag, 28 Dec 2026 ("remaining business loan rules are confirmed")
+- DB-BL-002, 013, 014 and 016 and the rest of 003 and 004, as written. With them v0.1.0 is `approved` and frozen: a change is a new version.
+- It stays out of answers and the index (decision 2). Adding it would need a new index and an eval run, which nobody has asked for.
+- The rules from the sanction to the payout are not part of this. They are a draft, v0.2.0 ([ADR-028](028-business-loan-closing-rules.md)).
+
+## Known when it was confirmed
+- The start date, 1 Apr 2027, came with the draft. The synthetic cases of origination-precheck are dated before it.
+- The extra flag on a fall in sales of more than 10% (DB-BL-012) was not put to Anurag separately.
+- Working capital: RBI's MSME FAQ gives 20% of turnover as a minimum for small units, up to Rs 5 crore. The policy
   suggests the lower of that and drawing power, which can fall below 20%.
 - A proprietor's profit is before personal income tax, so DSCR counts that tax only if drawings include it.
