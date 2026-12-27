@@ -1,7 +1,7 @@
 # ADR-028: Draft rules for a business loan after its sanction
 
 Date: 28 Dec 2026 · Status: **proposed** (Anurag asked for the work on 27 Dec 2026; the rules themselves are not confirmed) ·
-Related: ADR-025 (the approved v0.1.0), origination-precheck ADR-041 (the code that uses these rules)
+Related: ADR-025 (the approved v0.1.0), origination-precheck ADR-043 (the code that uses these rules)
 
 ## Context
 A business loan stopped at the sanction because the policy had no rate, fee, letter or security rule. Anurag has no MSME lending
