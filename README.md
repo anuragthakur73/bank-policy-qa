@@ -193,6 +193,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 | [025](docs/adr/025-business-loan-draft.md) | Business-loan rules up to the decision: served by `/v1/rules`, kept out of answers and the index | accepted |
 | [026](docs/adr/026-recorded-answers-page.md) | Public page of recorded answers, misses included; RBI paragraphs named, not linked | accepted |
 | [027](docs/adr/027-amounts-nobody-gave.md) | Rule examples kept from the model; an answer with an amount nobody gave is sent back | accepted |
+| [028](docs/adr/028-business-loan-closing-rules.md) | Business-loan rules from the sanction to the payout: a draft from published bank terms, each number with its source | proposed |
 
 ## What went wrong, and what it taught
 
