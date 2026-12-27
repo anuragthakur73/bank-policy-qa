@@ -1,6 +1,6 @@
-# ADR-028: Draft rules for a business loan after its sanction
+# ADR-028: Rules for a business loan after its sanction
 
-Date: 28 Dec 2026 · Status: **proposed** (Anurag asked for the work on 27 Dec 2026; the rules themselves are not confirmed) ·
+Date: 28 Dec 2026 · Status: **accepted** by Anurag, 28 Dec 2026 ("Confirm and merge", on all 11 rules) ·
 Related: ADR-025 (the approved v0.1.0), origination-precheck ADR-043 (the code that uses these rules)
 
 ## Context
@@ -8,8 +8,8 @@ A business loan stopped at the sanction because the policy had no rate, fee, let
 experience, so each number below comes from a published bank term or an RBI rule, or says that it does not.
 
 ## Decision
-1. **A new version, `business_loan_v0_2.yaml`, as a draft.** It repeats v0.1.0 word for word and adds DB-BL-018 to 028. The approved
-   version is not touched. Each new rule is `needs_review` and its `review_note` says where the number comes from.
+1. **A new version, `business_loan_v0_2.yaml`.** It repeats v0.1.0 word for word and adds DB-BL-018 to 028. The approved
+   version is not touched. Each new rule was put to Anurag as a draft and confirmed; its `review_note` says where the number comes from.
 2. **What RBI fixes:** an outside benchmark (018), a reset at least every three months (019), no prepayment charge (021), a penal charge
    on the overdue amount only (022), a Key Facts Statement for a term loan (027).
 3. **What the bank chooses, and why:**

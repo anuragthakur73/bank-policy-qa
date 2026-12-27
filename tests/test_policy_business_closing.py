@@ -1,5 +1,5 @@
-# Offline checks on the DRAFT business-loan policy v0.2 (ADR-028): v0.1 unchanged plus the rules from the sanction to the payout,
-# each still marked as not confirmed, and the numbers in the text are the ones in params.
+# Offline checks on the business-loan policy v0.2 (ADR-028): v0.1 unchanged plus the rules from the sanction to the payout,
+# each confirmed by Anurag, and the numbers in the text are the ones in params.
 import pathlib
 import yaml
 from fastapi.testclient import TestClient
@@ -13,12 +13,11 @@ P = lambda n: R[f"DB-BL-{n:03d}"]["params"]
 txt = lambda n: " ".join(R[f"DB-BL-{n:03d}"]["rule"].split())
 
 def test_it_is_the_approved_version_plus_eleven_rules():
-    assert (OLD["status"], NEW["status"], NEW["policy_version"]) == ("approved", "draft", "0.2.0")
+    assert (OLD["status"], NEW["status"], NEW["policy_version"]) == ("approved", "approved", "0.2.0")
     assert NEW["rules"][:17] == OLD["rules"] and list(R)[17:] == ADDED
 
-def test_the_new_rules_do_not_claim_a_review_they_have_not_had():
-    if NEW["status"] == "draft":
-        assert all(R[k]["review"] == "needs_review" and "not confirmed by Anurag" in R[k]["review_note"] for k in ADDED)
+def test_every_new_rule_says_who_confirmed_it():
+    assert all(R[k]["review"] == "ok" and "Confirmed by Anurag, 28 Dec 2026" in R[k]["review_note"] for k in ADDED)
 
 def test_every_source_named_is_listed():
     ids = {b["id"] for b in NEW["design_basis"]} | {"synthetic"}
@@ -46,7 +45,7 @@ def test_a_home_borrower_is_never_charged_more_for_paying_late():
     home = yaml.safe_load(pathlib.Path("policy/demo_bank/home_loan_v1_2.yaml").read_text(encoding="utf-8"))
     assert next(r for r in home["rules"] if r["rule_id"] == "DB-HL-018")["params"] == P(22)
 
-def test_v1_rules_serves_it_as_a_draft(monkeypatch):
+def test_v1_rules_serves_it_as_approved(monkeypatch):
     monkeypatch.setattr(api, "_audit", lambda rec: None)
     b = TestClient(api.app).get("/v1/rules", params={"product": "business_loan", "as_on": "2027-07-01"}).json()
-    assert len(b["rules"]) == 28 and {r["policy_status"] for r in b["rules"]} == {"draft"}
+    assert len(b["rules"]) == 28 and {r["policy_status"] for r in b["rules"]} == {"approved"}

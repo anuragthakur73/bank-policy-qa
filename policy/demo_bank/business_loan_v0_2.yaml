@@ -1,13 +1,13 @@
 # Demo Bank (fictional) - Business Loan Policy v0.2.0 (DRAFT; never in force)
 # SYNTHETIC. v0.2 = the approved v0.1.0, unchanged (DB-BL-001 to 017), plus the rules from the sanction to the payout, DB-BL-018 to 028.
-# 018 to 028 are Claude's proposals from published bank terms and RBI's rules (design_basis): `needs_review` until Anurag confirms them. Edited in place until then.
-# To change a number: edit it in both `rule` and `params` (tests/test_policy_business_closing.py checks they agree).
+# 018 to 028 were proposed by Claude from published bank terms and RBI's rules (design_basis) and confirmed by Anurag on 28 Dec 2026. No MSME lender has checked them.
+# Approved, so frozen: a change of a number is a new version.
 # Served by /v1/rules only (ADR-025, ADR-028).
 bank: Demo Bank (fictional)
 product: business_loan
 policy_version: "0.2.0"
 effective_from: 2027-07-01        # a placeholder
-status: draft
+status: approved
 synthetic: true
 rbi_corpus_version:
   MSME: "RBI Master Direction - Lending to MSME Sector, as amended 9 Feb 2026 (RBI/2025-26/206)"
@@ -307,8 +307,8 @@ rules:
     bank_discretion: false
     vs_rbi: equal
     design_basis: [RBI-IRA, BOB-RATES, CSB-RATES, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. RBI requires an outside benchmark for floating MSME loans; the spread is the bank's. For small loans Bank of Baroda adds 5.10% to 5.25% to the repo rate for a micro unit (2 to 25 lakh) and CSB Bank 4.97% (micro) or 4.50% (small)"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. RBI requires an outside benchmark for floating MSME loans; the spread is the bank's. For small loans Bank of Baroda adds 5.10% to 5.25% to the repo rate for a micro unit (2 to 25 lakh) and CSB Bank 4.97% (micro) or 4.50% (small)"
 
   - rule_id: DB-BL-019
     section: pricing
@@ -323,8 +323,8 @@ rules:
     bank_discretion: false
     vs_rbi: equal
     design_basis: [RBI-IRA, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. RBI asks for a reset at least once in three months. The same rhythm as the home loan, DB-HL-014"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. RBI asks for a reset at least once in three months. The same rhythm as the home loan, DB-HL-014"
 
   - rule_id: DB-BL-020
     section: charges
@@ -340,8 +340,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [CANARA-FEES, SBI-FEES, KGB-MSME, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. Canara Bank charges 1.00% on term loans of 2 to 10 lakh and 0.25% on working capital up to 10 lakh; one rate between the two is simpler. CERSAI and dishonour as for home loans"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. Canara Bank charges 1.00% on term loans of 2 to 10 lakh and 0.25% on working capital up to 10 lakh; one rate between the two is simpler. CERSAI and dishonour as for home loans"
 
   - rule_id: DB-BL-021
     section: charges
@@ -355,8 +355,8 @@ rules:
     bank_discretion: false
     vs_rbi: equal
     design_basis: [RBI-PREPAY]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. RBI bars the charge on floating-rate business loans to individuals and to micro and small enterprises"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. RBI bars the charge on floating-rate business loans to individuals and to micro and small enterprises"
 
   - rule_id: DB-BL-022
     section: charges
@@ -372,8 +372,8 @@ rules:
     bank_discretion: false
     vs_rbi: equal
     design_basis: [BANDHAN-FEES, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. The same as the home loan's, DB-HL-018, so that a home borrower is never charged more than a business. Bandhan Bank charges 2% a year"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. The same as the home loan's, DB-HL-018, so that a home borrower is never charged more than a business. Bandhan Bank charges 2% a year"
 
   - rule_id: DB-BL-023
     section: amount_ltv
@@ -388,8 +388,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [IOB-MSME, INDIAN-MSME, SIB-MSE, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. The borrower's share is 20% above 5 lakh at IOB and 30% at Indian Bank; South Indian Bank's usual term is 5 to 7 years. A start-up period without instalments is left out to keep the first version simple"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. The borrower's share is 20% above 5 lakh at IOB and 30% at Indian Bank; South Indian Bank's usual term is 5 to 7 years. A start-up period without instalments is left out to keep the first version simple"
 
   - rule_id: DB-BL-024
     section: process
@@ -405,8 +405,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [SIB-MSE, INDIAN-MSME, SIB-CAL, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. A yearly renewal and regular stock statements are usual. Others charge a fee for a late statement; stopping new drawings does the job without one"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. A yearly renewal and regular stock statements are usual. Others charge a fee for a late statement; stopping new drawings does the job without one"
 
   - rule_id: DB-BL-025
     section: process
@@ -423,8 +423,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [KGB-MSME, SIB-CAL, RBI-MSME-2026, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. KGB takes a charge on what its money buys as the main security. Guarantee cover (CGTMSE) and property as security are for a later version"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. KGB takes a charge on what its money buys as the main security. Guarantee cover (CGTMSE) and property as security are for a later version"
 
   - rule_id: DB-BL-026
     section: process
@@ -438,8 +438,8 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [KGB-MSME, SIB-CAL, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. As the home loan's, DB-HL-022"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. As the home loan's, DB-HL-022"
 
   - rule_id: DB-BL-027
     section: process
@@ -457,8 +457,8 @@ rules:
     bank_discretion: false
     vs_rbi: stricter
     design_basis: [RBI-KFS, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. RBI requires the statement for MSME term loans. It doesn't name cash credit; giving its terms in writing as well is the bank's own choice"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. RBI requires the statement for MSME term loans. It doesn't name cash credit; giving its terms in writing as well is the bank's own choice"
 
   - rule_id: DB-BL-028
     section: process
@@ -475,5 +475,5 @@ rules:
     bank_discretion: true
     vs_rbi: not_applicable
     design_basis: [SIB-CAL, FEDERAL-MSME, synthetic]
-    review: needs_review
-    review_note: "DRAFT, not confirmed by Anurag. South Indian Bank's facility lapses after 3 months; Federal Bank pays out within 2 working days, and 3 matches the home loan, DB-HL-027"
+    review: ok
+    review_note: "Confirmed by Anurag, 28 Dec 2026. South Indian Bank's facility lapses after 3 months; Federal Bank pays out within 2 working days, and 3 matches the home loan, DB-HL-027"
