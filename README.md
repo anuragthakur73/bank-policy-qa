@@ -21,6 +21,14 @@ origination system: the same `/v1` API will serve an agentic loan-file checker (
 **See it without a setup:** [twelve recorded answers](https://anuragthakur73.github.io/bank-policy-qa/), three of them wrong, each beside
 the bank rule it used.
 
+## Who did what
+
+**Anurag Thakur**, a banker with about 14 years' experience, chose the problem, held the seven discovery interviews and made the product
+decisions. The banker named in this project is him, so his checks are the author's own, not independent. Claude drafted the fictional
+bank's lending rules; he changed some of them and approved them all.
+
+**Claude** wrote all the code and ran the automated tests. Anurag approved changes on their results and did not review the code line by line.
+
 ## Why this exists
 
 Seven discovery interviews with branch and retail-credit staff (Nov 2026) changed the design:
@@ -83,7 +91,7 @@ Outside the indexed documents: the exact refusal, no guess.
 | Cost for 77 questions / median latency | $0.084 / 5.7 s | $0.086 / 5.6 s |
 
 Name and address masking (ADR-021), on questions not used to build the rules: names 20/21 (95.2%), address parts
-25/27; on 7 questions written by a banker, names 7/7. Run notes and every miss: [eval/reports/failures.md](eval/reports/failures.md).
+25/27; on 7 questions written by the author, a banker, names 7/7. Run notes and every miss: [eval/reports/failures.md](eval/reports/failures.md).
 Week-by-week report, every question, test-set changes: [docs/eval/index.html](docs/eval/index.html)
 (rebuild with `python -m eval.report`).
 
@@ -206,7 +214,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 - **The metric can't see the user's screen.** About 75 of 975 citation links highlighted the wrong paragraph,
   invisible to every eval score; found by checking against RBI's page and clicking.
 - **The builder's test set shares the builder's blind spots.** Name masking scored 100% on the set its rules were
-  built on and 95% on held-out questions; a banker's own 7 questions found a case neither set had (a locality with
+  built on and 95% on held-out questions; 7 questions by the author, a banker, found a case neither set had (a locality with
   no house number).
 - **A cache hid a network call.** Masking an email quietly downloaded a list from publicsuffix.org the first time
   it ran on a machine; the developer PC had it cached, so no test saw it. CI with sockets blocked on a fresh machine
@@ -219,7 +227,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 - Two RBI Master Directions only (Credit Facilities, Responsible Business Conduct); no KYC, priority-sector or NBFC
   directions yet.
 - Masking can miss an unusual name, a name in Hindi or Marathi script, or a workplace locality.
-- The golden set (77 questions) was written by the builder with interview questions mixed in; results on real
+- Most of the golden set (77 questions) was drafted by Claude, with interview questions mixed in; results on real
   branch traffic are unknown.
 - Runs on cloud APIs (OpenAI embeddings, Anthropic, Qdrant Cloud): a bank deployment would need hosting inside the
   bank's network.
