@@ -202,6 +202,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 | [026](docs/adr/026-recorded-answers-page.md) | Public page of recorded answers, misses included; RBI paragraphs named, not linked | accepted |
 | [027](docs/adr/027-amounts-nobody-gave.md) | Rule examples kept from the model; an answer with an amount nobody gave is sent back | accepted |
 | [028](docs/adr/028-business-loan-closing-rules.md) | Business-loan rules from the sanction to the payout: set against published bank terms, each number with its source | accepted |
+| [029](docs/adr/029-packages-with-known-faults.md) | Two packages with known faults and no fix yet: why they stay, and the test that guards the reasons |
 
 ## What went wrong, and what it taught
 
