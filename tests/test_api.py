@@ -10,7 +10,7 @@ def _row(layer, **kw):
     base = {"doc_id": "RBI-CB-CREDIT-FAC-2025", "clause_no": "111", "title": "Credit Facilities", "chapter": "VIII",
             "section": "B.6", "section_anchor": None, "version_label": "updated as on 2026-10-01",
             "version_as_on": "2026-10-01", "effective_from": "2025-11-28", "effective_to": None,
-            "source_url": "https://rbi.org.in/x", "content_hash": "h", "parent_clause": None,
+            "source_url": "rbi.org.in", "content_hash": "h", "parent_clause": None,
             "product": None, "policy_version": None, "policy_status": None, "rule_id": None, "bank_discretion": None,
             "vs_rbi": None, "rbi_ref": None, "params": None, "review": None, "synthetic": None,
             "layer": layer, "score": 0.8, "text": "111. Loan to value ratio ...", "trace": [],
@@ -58,7 +58,7 @@ def test_retrieve_contract(client):
     assert pol["trace"] == [{"direction": "CF", "para": "111", "status": "found", "chunk_id": "RBI-CB-CREDIT-FAC-2025:111"},
                             {"direction": "PMAY", "para": "3", "status": "not_indexed", "chunk_id": None}]
     assert rbi["id"] == "RBI-CB-CREDIT-FAC-2025:111" and rbi["rbi_scope"] == "home_loan"
-    assert rbi["link"].startswith("https://rbi.org.in/x#:~:text=")
+    assert rbi["link"] == "RBI-CB-CREDIT-FAC-2025#para-111"      # a reference, not an address (ADR-030)
     assert client.calls[-1]["as_on"] == dt.date(2027, 1, 2) and client.calls[-1]["products"] == ("home_loan",)
 
 @pytest.mark.parametrize("body", [

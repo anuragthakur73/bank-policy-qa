@@ -75,7 +75,7 @@ if res and res["search_only"]:
     for h in res["rows"]:
         label = (f'Demo Bank rule {h["rule_id"]} (v{h.get("policy_version")}, fictional)' if h["layer"] == "policy"
                  else f'RBI para {h["clause_no"]}')
-        st.markdown(f'**{label}** — [open]({clause_link(h)})\n\n> {h["text"][:300]}')
+        st.markdown(f'**{label}** — `{clause_link(h)}`\n\n> {h["text"][:300]}')
 elif res:
     text, cites, rec = res["text"], res["cites"], res["rec"]
     if rec.get("pii_masked"):
@@ -108,9 +108,9 @@ elif res:
                 continue
             seen.add(key)
             name = "Credit Facilities" if c["doc_id"] == "RBI-CB-CREDIT-FAC-2025" else "Responsible Business Conduct"
-            st.markdown(f'**{name} — para {c["clause_no"]}** — [open highlighted clause]({c["source"]}) · '
-                        f'[section]({c["fallback"]})\n\n> {c["cited_text"][:300]}')
-        st.caption("If RBI's language page appears, choose English and click the link again.")
+            st.markdown(f'RBI {name} Directions, 2025 — para {c["clause_no"]}**\n\n> {c["cited_text"][:300]}')
+        st.caption("To read the full paragraph, open rbi.org.in, choose Notifications, then Master Directions, and find it by "
+                   "title and number. This app does not link to RBI's inner pages, because RBI does not permit it.")
 
     st.divider()
     rid = rec["request_id"]

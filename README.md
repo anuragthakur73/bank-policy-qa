@@ -54,8 +54,8 @@ Seven discovery interviews with branch and retail-credit staff (Nov 2026) change
   version must be in force and belong to the product. One retry, then the exact refusal
   "Not covered by the indexed documents." ([ADR-014](docs/adr/014-answer-validator.md),
   [ADR-017](docs/adr/017-named-retrieved-not-cited.md)).
-- **Links that land on the clause.** Each RBI citation opens rbi.org.in and highlights that paragraph; 972 of 975
-  links verified live ([ADR-019](docs/adr/019-citation-link-phrases.md)).
+- **Cites the clause, without a link.** Each RBI citation gives the directions, the paragraph number, the version date and the
+  quoted words. RBI does not permit links to its inner pages, so there are none ([ADR-030](docs/adr/030-no-links-to-rbi-pages.md)).
 - **Personal data masked first.** The question is masked before the embedding call, the search, the model and the
   audit log ([ADR-015](docs/adr/015-pii-masking.md), [ADR-021](docs/adr/021-name-and-address-masking.md)).
 - **Operable.** `/v1` API with OpenAPI docs, kill switch to search-only mode, audit log of every request with
@@ -66,7 +66,7 @@ Seven discovery interviews with branch and retail-credit staff (Nov 2026) change
 ## Screens
 
 A question with a made-up customer name and address: both are masked before anything leaves the machine, and the
-answer gives the bank rule, the RBI paragraph it implements, and a link that highlights that paragraph on rbi.org.in.
+answer gives the bank rule and the RBI paragraph it implements. (The picture is older: the links it shows were removed.)
 
 <img src="docs/img/answer-masked-cited.png" alt="Answer with masking notice, Demo Bank rule DB-HL-009 and RBI para 111" width="640">
 
@@ -102,7 +102,6 @@ flowchart LR
   subgraph ingest["Offline ingest"]
     RBI["RBI Master Directions<br/>(saved HTML)"] --> PARSE["parse_html<br/>versioned clauses"]
     POL["Demo Bank policy YAML<br/>4 versions, 106 rules"] --> CONF["conflict check<br/>bank rule vs RBI text"]
-    PARSE --> FRAG["link_fragments<br/>unique phrase per clause"]
   end
   subgraph qdrant["Qdrant Cloud"]
     C1[("clauses_v1<br/>RBI clauses")]
@@ -120,7 +119,7 @@ flowchart LR
     G --> V["validate<br/>citations, quotes,<br/>version, product"]
     V -->|"blocking issue, 1st try"| G
     V -->|"still failing"| RF["refuse"]
-    V --> F["finish<br/>links, notices"]
+    V --> F["finish<br/>references, notices"]
     RF --> F
   end
   C1 & C2 --> RT
@@ -148,14 +147,13 @@ copy .env.example .env                     # add ANTHROPIC_API_KEY, OPENAI_API_K
 ```
 
 First time only — build the indexes. RBI text is not redistributed: save the two Master Direction pages from
-rbi.org.in (URLs in `data/sources.yaml`) to `data/raw/` first.
+rbi.org.in to `data/raw/` first (titles and dates in `data/sources.yaml`; on the site: Notifications, then Master Directions).
 
 ```powershell
 python -m ingest.parse_html credit_facilities
 python -m ingest.parse_html responsible_business_conduct
 python -m ingest.index credit_facilities responsible_business_conduct
 python -m ingest.index_policy
-python -m ingest.link_fragments
 ```
 
 Use it:
@@ -176,7 +174,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 |---|---|---|
 | [001](docs/adr/001-langchain-boundary.md) | LangChain only for embeddings, vector store and structured output; prompt, citations and checks in plain Python | accepted |
 | [002](docs/adr/002-clause-schema.md) | Every clause carries document, version and date fields from day one | accepted |
-| [003](docs/adr/003-citation-links.md) | Citations link to the clause on rbi.org.in (text-fragment link, section-anchor fallback) | accepted; permission needed before a public launch |
+| [003](docs/adr/003-citation-links.md) | Citations link to the clause on rbi.org.in (text-fragment link, section-anchor fallback) | superseded by 030 |
 | [004](docs/adr/004-pivot-option-c.md) | After discovery: add a bank-policy layer now, test a head-office user in parallel | accepted |
 | [005](docs/adr/005-policy-collection.md) | Bank policy in its own collection, searched with RBI, each rule traced to its RBI clause | accepted |
 | [006](docs/adr/006-conflict-check.md) | Bank-vs-RBI conflict check: traced RBI text + model verdict, proven on planted fixtures, human sign-off for unstable verdicts | accepted |
@@ -192,7 +190,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 | [016](docs/adr/016-langgraph-answer-flow.md) | Run the answer flow as a LangGraph graph; old flow kept for rollback | accepted |
 | [017](docs/adr/017-named-retrieved-not-cited.md) | A retrieved source named but not cited: warning plus code-added link, not a refusal | accepted |
 | [018](docs/adr/018-clarify-product.md) | Ask which product when neither the caller nor the question says | accepted |
-| [019](docs/adr/019-citation-link-phrases.md) | Citation links use a phrase unique on RBI's page and inside one block | accepted |
+| [019](docs/adr/019-citation-link-phrases.md) | Citation links use a phrase unique on RBI's page and inside one block | superseded by 030 |
 | [020](docs/adr/020-retry-when-bank-rule-named-not-cited.md) | Retry when a bank-rule answer names a rule but cites none | deferred: measured, 0 cases so far |
 | [021](docs/adr/021-name-and-address-masking.md) | Mask person names and addresses (spaCy + rules), fail closed | accepted |
 | [022](docs/adr/022-v1-rules-and-mask.md) | `/v1` for 1B: rules by ID and date from the policy files (never search), params on chunks, `/v1/mask` | accepted |
@@ -203,6 +201,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 | [027](docs/adr/027-amounts-nobody-gave.md) | Rule examples kept from the model; an answer with an amount nobody gave is sent back | accepted |
 | [028](docs/adr/028-business-loan-closing-rules.md) | Business-loan rules from the sanction to the payout: set against published bank terms, each number with its source | accepted |
 | [029](docs/adr/029-packages-with-known-faults.md) | Two packages with known faults and no fix yet: why they stay, and the test that guards the reasons |
+| [030](docs/adr/030-no-links-to-rbi-pages.md) | No links to RBI's inner pages: RBI refused permission; citations give the paragraph and its words |
 
 ## What went wrong, and what it taught
 
@@ -213,7 +212,7 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 - **A strict check made answers worse.** "Cite every source you name" made retries name sources that were never
   retrieved, and two correct answers were refused. Block only what is actually wrong.
 - **The metric can't see the user's screen.** About 75 of 975 citation links highlighted the wrong paragraph,
-  invisible to every eval score; found by checking against RBI's page and clicking.
+  invisible to every eval score; found by checking against RBI's page and clicking. (The links are gone since ADR-030; the lesson stays.)
 - **The builder's test set shares the builder's blind spots.** Name masking scored 100% on the set its rules were
   built on and 95% on held-out questions; 7 questions by the author, a banker, found a case neither set had (a locality with
   no house number).

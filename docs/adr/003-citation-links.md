@@ -1,6 +1,7 @@
 # ADR-003: How citations link to RBI clauses
 
 Date: 22 Nov 2026 · Status: accepted (revisit before public launch, Week 8)
+**Superseded by [ADR-030](030-no-links-to-rbi-pages.md), 31 Dec 2026:** RBI does not permit links to its inner pages.
 
 ## Decision
 Each citation links to the RBI page with a text fragment (`#:~:text=<first words of the clause>`) that scrolls to

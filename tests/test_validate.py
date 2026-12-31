@@ -13,7 +13,7 @@ def pol(rid, ver, product="home_loan", text="Loans above Rs 30 lakh up to Rs 75 
 
 def rbi(no, text="111. In the case of housing loans above Rs 30 lakh and up to Rs 75 lakh, the LTV ratio shall not exceed 80 per cent."):
     return {"layer": "rbi", "doc_id": "RBI-CB-CREDIT-FAC-2025", "clause_no": no,
-            "source_url": "https://rbi.org.in/cf", "text": text}
+            "source_url": "rbi.org.in", "text": text}
 
 def cite(h, quote):
     return {"source": clause_link(h), "cited_text": quote, "layer": h["layer"], "rule_id": h.get("rule_id"),
@@ -91,14 +91,13 @@ def test_parsers():
     assert named_paras("RBI paragraphs 352 and 353; CF 111; para 4(xxxvi); paras 114-118") == {"352", "353", "111", "4", "114", "118"}
     assert figures("80%, Rs 2,500, 15 working days, 0.75 per cent, DB-HL-009, para 111") == {"80", "2500", "15", "0.75"}
 
-def test_shared_link_mapped_by_index(monkeypatch):   # r04: CF 108 and 109 share a text-fragment link
-    import app.generate as gen
-    monkeypatch.setattr(gen, "_fragments", lambda: {})  # the old 8-word links (ADR-003); ADR-019 makes them differ
+def test_clauses_that_start_alike_are_kept_apart():   # r04: CF 108 and 109 once shared a link (ADR-030: now a reference each)
     a = rbi("108", "108. The bank may grant term loans to housing intermediary agencies against the direct loans sanctioned by the latter.")
     b = rbi("109", "109. The bank may grant term loans to housing intermediary agencies against loans to NRIs also.")
-    assert clause_link(a) == clause_link(b)        # the collision itself
-    c = {**cite(b, "against loans to NRIs also"), "hit_index": 1}
-    assert validate("Yes, under para 109.", [c], [a, b], HL, JAN) == []
+    assert clause_link(a) != clause_link(b)
+    for idx in (1, None):                             # by position, and by the reference alone
+        c = {**cite(b, "against loans to NRIs also"), "hit_index": idx}
+        assert validate("Yes, under para 109.", [c], [a, b], HL, JAN) == []
 
 def test_para_implemented_by_cited_rule_is_warn_only():   # p02, 26 Nov: refused a correct answer before this
     r = pol("DB-HL-010", "1.1.0", text="Stamp duty is added to the cost only where the house costs up to Rs 10 lakh.")

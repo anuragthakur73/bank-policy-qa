@@ -1,6 +1,7 @@
 # ADR-019: Citation links use a phrase that is unique on RBI's page and inside one block
 
 Date: 27 Nov 2026 · Status: accepted 27 Nov 2026 (Week 5 S5) - live check ALL OK, 6 links highlighted correctly in a browser
+**Superseded by [ADR-030](030-no-links-to-rbi-pages.md), 31 Dec 2026:** RBI does not permit links to its inner pages.
 Supersedes the phrase rule in ADR-003 (links still go straight to the clause; Anurag's decision stands).
 
 ## Context
