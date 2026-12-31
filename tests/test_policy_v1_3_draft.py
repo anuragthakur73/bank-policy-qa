@@ -50,6 +50,6 @@ def test_the_decisions_of_31_dec():
         ("up_to_next_rupee", "down_to_1000", 2, [1, 2], False)
 
 def test_what_is_still_open_is_marked():
-    assert [rid for rid, r in R.items() if r["review"] == "needs_review"] == ["DB-HL-030", "DB-HL-036", "DB-HL-042", "DB-HL-046", "DB-HL-047"]
+    assert [rid for rid, r in R.items() if r["review"] == "needs_review"] == ["DB-HL-042"]
     for r in V13["rules"]:
         assert r["bank_discretion"] or r.get("rbi_ref") or r.get("scheme_ref"), r["rule_id"]
