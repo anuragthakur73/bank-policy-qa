@@ -237,3 +237,8 @@ $env:PRODUCT_CONTEXT = "text"; python -m eval.run_eval; Remove-Item Env:PRODUCT_
 
 Progress log: [PROGRESS.md](PROGRESS.md). Next: eval report page, CI, and the design of Project 1B, an agent that
 checks a loan file against these rules through `/v1`.
+
+## Licence
+
+[MIT](LICENSE): free to use, change and share, with the copyright notice kept. It covers this project's own code, documents and made-up data.
+RBI's text and passages quoted from bank websites are not covered and stay under their owners' terms. Installed packages keep their own licences.
