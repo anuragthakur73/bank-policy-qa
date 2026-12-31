@@ -17,13 +17,13 @@ design_basis:
   - {id: RULEBOOK, title: "Sample credit rulebook v0.1, 25 Dec 2026", url: "https://claude.ai/artifact/8XRr97H8isPZVRQSkVHSVJ"}
   - {id: IOB-MSME, title: "Indian Overseas Bank MSME policy 2025-26, sections 4.3, 4.6, 4.12", url: "https://www.iob.bank.in/documents/d/guest/msme-policy-circular-2025-26"}
   - {id: INDIAN-MSME, title: "Indian Bank MSME policy 2025-26, pages 140-141", url: "https://indianbank.bank.in/documents/d/guest/2025-26_msme-policy-with-turnaround-time"}
-  - {id: RBI-2020, title: "RBI financial parameters for COVID-related restructuring, 2020 (not for new lending)", url: "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11961&Mode=0"}
+  - {id: RBI-2020, title: "RBI financial parameters for COVID-related restructuring, 2020 (not for new lending)", url: null}
   - {id: SIDBI-DSCR, title: "SIDBI guide to DSCR (indicative)", url: "https://www.sidbi.in/blog/dscr-cma-report-msme-loan"}
-  - {id: RBI-MSME-FAQ, title: "RBI MSME FAQ, updated 29 Jul 2025", url: "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=84"}
-  - {id: RBI-MSME-2026, title: "RBI MSME (Amendment) Directions, 2026, 9 Feb 2026", url: "https://www.rbi.org.in/Scripts/FS_Notification.aspx?Id=13290"}
-  - {id: RBI-IRA, title: "RBI Interest Rates on Advances Directions for commercial banks, 2025, paras 25, 33 and 38", url: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13149"}
-  - {id: RBI-KFS, title: "RBI Key Facts Statement circular, 15 Apr 2024", url: "https://www.rbi.org.in/Scripts/FS_Notification.aspx?Id=12663"}
-  - {id: RBI-PREPAY, title: "RBI Pre-payment Charges on Loans Directions, 2025", url: "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12878"}
+  - {id: RBI-MSME-FAQ, title: "RBI MSME FAQ, updated 29 Jul 2025", url: null}
+  - {id: RBI-MSME-2026, title: "RBI MSME (Amendment) Directions, 2026, 9 Feb 2026", url: null}
+  - {id: RBI-IRA, title: "RBI Interest Rates on Advances Directions for commercial banks, 2025, paras 25, 33 and 38", url: null}
+  - {id: RBI-KFS, title: "RBI Key Facts Statement circular, 15 Apr 2024", url: null}
+  - {id: RBI-PREPAY, title: "RBI Pre-payment Charges on Loans Directions, 2025", url: null}
   - {id: BOB-RATES, title: "Bank of Baroda MSME rates, repo 6.00%, from 5 Dec 2026", url: "https://bankofbaroda.bank.in/interest-rate-and-service-charges/msme-loans-interest-rates"}
   - {id: CSB-RATES, title: "CSB Bank repo-linked non-retail rates, from 1 Jul 2026", url: "https://www.csb.bank.in/pdf/floating-rate-non-retail-loans-linked-to-repo-rate-30062026.pdf"}
   - {id: CANARA-FEES, title: "Canara Bank service charges, from 7 Jul 2026", url: "https://www.canarabank.bank.in/documents/d/guest/service-charges-to-be-updated-in-website-1-1"}

@@ -16,10 +16,10 @@ design_basis:
   - {id: RULEBOOK, title: "Sample credit rulebook v0.1, 25 Dec 2026", url: "https://claude.ai/artifact/8XRr97H8isPZVRQSkVHSVJ"}
   - {id: IOB-MSME, title: "Indian Overseas Bank MSME policy 2025-26, sections 4.3, 4.6, 4.12", url: "https://www.iob.bank.in/documents/d/guest/msme-policy-circular-2025-26"}
   - {id: INDIAN-MSME, title: "Indian Bank MSME policy 2025-26, pages 140-141", url: "https://indianbank.bank.in/documents/d/guest/2025-26_msme-policy-with-turnaround-time"}
-  - {id: RBI-2020, title: "RBI financial parameters for COVID-related restructuring, 2020 (not for new lending)", url: "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=11961&Mode=0"}
+  - {id: RBI-2020, title: "RBI financial parameters for COVID-related restructuring, 2020 (not for new lending)", url: null}
   - {id: SIDBI-DSCR, title: "SIDBI guide to DSCR (indicative)", url: "https://www.sidbi.in/blog/dscr-cma-report-msme-loan"}
-  - {id: RBI-MSME-FAQ, title: "RBI MSME FAQ, updated 29 Jul 2025", url: "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=84"}
-  - {id: RBI-MSME-2026, title: "RBI MSME (Amendment) Directions, 2026, 9 Feb 2026", url: "https://www.rbi.org.in/Scripts/FS_Notification.aspx?Id=13290"}
+  - {id: RBI-MSME-FAQ, title: "RBI MSME FAQ, updated 29 Jul 2025", url: null}
+  - {id: RBI-MSME-2026, title: "RBI MSME (Amendment) Directions, 2026, 9 Feb 2026", url: null}
 
 rules:
 

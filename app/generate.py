@@ -3,7 +3,6 @@
 # from them with native citations, refuses when they don't answer, and appends one audit record per query
 # to logs/audit.jsonl.
 import json, logging, os, time, uuid, datetime
-from urllib.parse import quote
 from dotenv import load_dotenv; load_dotenv()
 import anthropic
 from app.retrieve import CONTRACT_VERSION, RETRIES, count_sdk_retries
@@ -45,40 +44,13 @@ def is_refusal(text: str) -> bool:
     with one product 'Not covered' starts with the product name, so it is not a refusal (ADR-009)."""
     return text.replace("*", "").strip().startswith(REFUSAL.rstrip("."))
 
-LINK_FRAGMENTS = os.environ.get("LINK_FRAGMENTS", "data/parsed/link_fragments.json")   # ingest/link_fragments.py
-
-@lru_cache
-def _fragments() -> dict:
-    try:
-        with open(LINK_FRAGMENTS, encoding="utf-8") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {}
-
-def _enc(s: str) -> str:
-    return quote(s, safe="").replace("-", "%2D")     # '-' and ',' are syntax inside a text directive
-
 def clause_link(h: dict) -> str:
-    """RBI: opens the page and highlights the clause (text fragment).
-    ADR-019 (Week 5 S5): the phrase comes from ingest/link_fragments.py - unique on RBI's page and inside one page
-    block, with the para number as prefix where needed ("38.-,A bank shall not:"). Without that file: the clause's
-    first 8 words (ADR-003), which can be shared (CF 108/109) or cross a block break. Deleted paras: section anchor.
+    """Where the cited text stands: a reference, never a web address, and unique for each clause.
+    RBI: document and paragraph, "RBI-CB-CREDIT-FAC-2025#para-111" (ADR-030: RBI does not permit links to its inner pages).
     Demo Bank: the rule's place in the policy file (a fictional bank has no web page)."""
     if h.get("layer") == "policy":
         return f'{h["source_url"]}#{h["rule_id"]}'
-    f = _fragments().get(f'{h.get("doc_id")}|{h.get("clause_no")}')
-    if f and f.get("status") == "ok":
-        return h["source_url"] + "#:~:text=" + (_enc(f["prefix"]) + "-," if f.get("prefix") else "") + _enc(f["start"])
-    if f and f.get("status") == "deleted":
-        return h["source_url"] + ("#" + h["section_anchor"] if h.get("section_anchor") else "")
-    words = " ".join(h["text"].split()[1:9])
-    return h["source_url"] + "#:~:text=" + _enc(words)
-
-def section_link(h: dict) -> str:
-    """Fallback: RBI's own section anchor, e.g. #C4D."""
-    if h.get("layer") == "policy":
-        return clause_link(h)
-    return h["source_url"] + ("#" + h["section_anchor"] if h.get("section_anchor") else "")
+    return f'{h["doc_id"]}#para-{h["clause_no"]}'
 
 def _title(h: dict) -> str:
     if h.get("layer") == "policy":
@@ -136,12 +108,12 @@ def _ask(model: str, results: list, q: str, hits: list, retry_note: list | None 
             continue
         for c in (getattr(b, "citations", None) or []):
             src = getattr(c, "source", "")
-            # Map back by position, not by link: different clauses can share a link (CF 108 and 109 start with the
-            # same 8 words, so their text-fragment links are identical - r04 was mapped to the wrong para).
+            # Map back by position first: links once were web addresses that two clauses could share (r04 was mapped to
+            # the wrong para). References are unique since ADR-030, so the second way is safe too.
             idx = getattr(c, "search_result_index", None)
             h = hits[idx] if isinstance(idx, int) and 0 <= idx < len(hits) else by_source.get(src, {})
             cites.append({"title": getattr(c, "title", ""), "source": src, "hit_index": idx if h else None,
-                          "fallback": section_link(h) if h else "", "layer": h.get("layer"),
+                          "layer": h.get("layer"),
                           "doc_id": h.get("doc_id"), "clause_no": h.get("clause_no"),
                           "rule_id": h.get("rule_id"), "policy_version": h.get("policy_version"),
                           "cited_text": getattr(c, "cited_text", "")})
@@ -203,7 +175,7 @@ def _finish(ctx: dict, caller: str, msg, text: str, cites: list, usage: list, ch
     rec["linked_rbi"] = sorted({r["rbi"] for r in refs if r.get("rbi")})
     if refs:
         text += "\n\nAlso named in this answer (linked by the system, not quoted): " + " · ".join(
-            f'{r["label"]} ({r["link"]})' for r in refs)
+            r["label"] if r.get("rbi") else f'{r["label"]} ({r["link"]})' for r in refs)
     # Deterministic notices (not written by the model): product not yet in force / a rule in the answer changes soon.
     # A rule the system linked is as much in front of the reader as one the model cited, so it gets its notice too
     # (c07, 27 Nov: DB-VL-019 named but not cited, so a change to it would not have been flagged).

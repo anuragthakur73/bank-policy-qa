@@ -104,12 +104,12 @@ def test_answer_switch(fake, monkeypatch):
 
 def test_also_named_line_added_by_code(fake):         # ADR-017: named, retrieved, not cited -> warn + link, no retry
     ref = [{"severity": "warn", "check": "named_retrieved_not_cited", "detail": "names RBI para 39 (retrieved)",
-            "ref": {"label": "RBI CF para 39", "link": "https://rbi.org.in/x#39"}}]
+            "ref": {"label": "RBI CF para 39", "link": "RBI-CB-CREDIT-FAC-2025#para-39", "rbi": "RBI-CB-CREDIT-FAC-2025:39"}}]
     r = both(fake, [("12 months under para 39.", ref)])
     for name in ("plain", "graph"):
         (text, cites, rec), calls = r[name]
         assert calls["model"] == 1 and rec["validation"]["action"] == "pass", name
-        assert text.endswith("Also named in this answer (linked by the system, not quoted): RBI CF para 39 (https://rbi.org.in/x#39)")
+        assert text.endswith("Also named in this answer (linked by the system, not quoted): RBI CF para 39")
         assert rec["named_refs"] == [ref[0]["ref"]] and rec["refused"] is False
 
 def test_linked_rule_gets_its_change_notice_but_is_not_counted_as_cited(fake):
